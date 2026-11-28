@@ -552,6 +552,10 @@ public class Inventory : MonoBehaviour
     {
         plants.TryGetValue(data, out int current);
         plants[data] = current + amount;
+        if (current <= 0)
+        {
+            data.location = Location.Inventory;
+        }
         Journal.instance.DiscoverCrop(data);
         TileUpdater.instance.DrawHotBar();
     }
@@ -580,6 +584,10 @@ public class Inventory : MonoBehaviour
     public void AddSeeds(PlantData data, int amount)
     {
         seeds.TryGetValue(data, out int current);
+        if(current <= 0)
+        {
+            data.seeds.location = Location.Inventory;
+        }
         seeds[data] = current + amount;
         TileUpdater.instance.DrawHotBar();
     }

@@ -101,12 +101,14 @@ Tasks:
 - Cant select empty slots, DONE
 - Incorrect slot selected in Inventory sometimes, DONE FUCK YEAH
 - Untill when watered DONE
-- Inventory hotbar changes unclear, clicking insteasd of hotkeys would be best. NEXT
-- Hotkey menu, NEXT
-- Layering FUCKED (easy fix) NEXT
+- Inventory hotbar changes unclear, clicking insteasd of hotkeys would be best. DONE
+- Hotkey menu, DONE
+- Layering FUCKED (easy fix) DONE
 - UI overlay (?)
-- Money clears and money gets spend on seeds, FIND ROOT CAUSE FIRST
-- Got free seeds ?!?, AND SEEDS DISSAPEAR WTF I GOT 1000 SEEDS HUH
+- Money clears and money gets spend on seeds, DONE
+- Got free seeds ?!?, AND SEEDS DISSAPEAR WTF I GOT 1000 SEEDS HUH Was a duplicate
+- Hotbar slots cannot be selected DONE
+- You can delete tools
 
 # 7. Add crop experimentation and alchemy NEXT
 
@@ -128,7 +130,7 @@ Tasks:
 
 - Make hack club Readme (Next)
 - More content needed, (feedback)
-- Pause menu,
+- Pause menu, DONE
 - Goals are needed.
 - Story
 - I want to make a massive tree graph of all plants, multiple combinations can give same result,

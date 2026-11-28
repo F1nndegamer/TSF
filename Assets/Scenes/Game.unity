@@ -1649,7 +1649,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 78643700}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10131,6 +10131,9 @@ MonoBehaviour:
   activeContainer: {fileID: 21300000, guid: 2e39720d2e323561e9fef121eb38c03c, type: 3}
   inactiveContainer: {fileID: 21300000, guid: c5dfaa05c18f27150b60d7cef44d067d, type: 3}
   clsoeButton: {fileID: 14491438}
+  allPlants:
+  - {fileID: 11400000, guid: 20e4f9cda39432effb01b9559ec53386, type: 2}
+  - {fileID: 11400000, guid: 0c5ee2ec015383e90bfcb37abc903d28, type: 2}
   SelectedSeeds: 0
   SelectedPlantData: {fileID: 0}
 --- !u!1 &499147098
@@ -330606,7 +330609,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
