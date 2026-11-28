@@ -108,7 +108,7 @@ Tasks:
 - Money clears and money gets spend on seeds, DONE
 - Got free seeds ?!?, AND SEEDS DISSAPEAR WTF I GOT 1000 SEEDS HUH Was a duplicate
 - Hotbar slots cannot be selected DONE
-- You can delete tools
+- You can delete tools DONE
 
 # 7. Add crop experimentation and alchemy NEXT
 

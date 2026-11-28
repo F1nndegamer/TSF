@@ -402,7 +402,8 @@ public class Inventory : MonoBehaviour
             return;
         if (TileUpdater.instance == null || hotbarIndex < 0 || hotbarIndex >= TileUpdater.instance.barslots.Count)
             return;
-
+        if(!TileUpdater.instance.GetEmptySlots().Contains(hotbarIndex))
+            return;
         int previousSlot = heldIsSeed
             ? (heldFromHotbarSlot >= 0 ? heldFromHotbarSlot : (heldPlantData.seeds.location == Location.hotBar ? heldPlantData.seeds.HotBarSlot : -1))
             : (heldFromHotbarSlot >= 0 ? heldFromHotbarSlot : (heldPlantData.location == Location.hotBar ? heldPlantData.HotBarSlot : -1));
