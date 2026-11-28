@@ -36,7 +36,6 @@ public class Journal : MonoBehaviour
     {
         instance = this;
     }
-
     void Start()
     {
         if (closeButton != null)

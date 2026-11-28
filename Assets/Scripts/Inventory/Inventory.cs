@@ -3,18 +3,9 @@ using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
-using System.Linq;
-using System.Collections;
 using UnityEngine.UI;
 using TMPro;
-using System;
-using Unity.VisualScripting;
-using System.ComponentModel;
-using UnityEditor;
-using System.Runtime.CompilerServices;
-using UnityEngine.Rendering;
-using UnityEngine.U2D;
-using Unity.Mathematics;
+using UnityEngine.Rendering.Universal;
 public enum Tabs
 {
     All,
@@ -45,6 +36,7 @@ public class Inventory : MonoBehaviour
 
     private Dictionary<PlantData, int> seeds = new();
     private Dictionary<PlantData, int> plants = new();
+    public List<PlantData> allPlants;
     public static Inventory instance;
 
     private GameObject SelectedItem;
@@ -82,10 +74,14 @@ public class Inventory : MonoBehaviour
         dragCurorImage.gameObject.SetActive(false);
         InputManager.instance.ToggleInventory += SwitchInventory;
         InputManager.instance.MoveToHotbar += MoveToHotbar;
-        foreach (PlantData data in plants.Keys)
+        foreach (PlantData data in allPlants)
         {
-            data.seeds.location = Location.Inventory;
+            if (data == null)
+                continue;
             data.location = Location.Inventory;
+            if (data.seeds == null)
+                continue;
+            data.seeds.location = Location.Inventory;
         }
         clsoeButton.onClick.AddListener(() => SetInventory(false));
     }
@@ -258,16 +254,17 @@ public class Inventory : MonoBehaviour
         TileUpdater.instance.DrawHotBar();
         SelectSlot(Mathf.Clamp(InvSelected, 0, Mathf.Max(0, containerParent.childCount - 1)));
     }
-
     public void OnHotbarSlotClicked(int index)
     {
-        TileUpdater.instance.SelectTool(index + 1);
+        if (!UIManager.instance.IsOpen(UIPanel.Inventory))
+            return;
+        if (!isHoldingItem)
+            TileUpdater.instance.SelectTool(index + 1);
         if (isHoldingItem)
         {
             PlaceHeldItemInHotbar(index);
             return;
         }
-
         if (TileUpdater.instance == null || index < 0 || index >= TileUpdater.instance.barslots.Count)
             return;
         var barslots = TileUpdater.instance.barslots[index];
@@ -286,6 +283,8 @@ public class Inventory : MonoBehaviour
         heldSprite = sprite;
         heldFromInvSlot = -1;
         heldFromHotbarSlot = index;
+        TileUpdater.instance.SetHotbarSlotHidden(index, true);
+        TileUpdater.instance.DrawHotBar();
         if (dragCurorImage != null)
         {
             RectTransform cursorRect = dragCurorImage.rectTransform;
@@ -392,6 +391,7 @@ public class Inventory : MonoBehaviour
                 slotData[heldFromInvSlot] = existingAtTarget;
             }
         }
+
         ClearHeldState();
         TileUpdater.instance.DrawHotBar();
         InitialiseInv();
@@ -464,6 +464,11 @@ public class Inventory : MonoBehaviour
             return;
         if (heldFromInvSlot >= 0 && heldFromInvSlot < slotItems.Count && slotItems[heldFromInvSlot] != null)
             slotItems[heldFromInvSlot].Sprite.gameObject.SetActive(true);
+        if (heldFromHotbarSlot >= 0 && TileUpdater.instance != null && heldFromHotbarSlot < TileUpdater.instance.barslots.Count)
+        {
+            TileUpdater.instance.SetHotbarSlotHidden(heldFromHotbarSlot, false);
+            TileUpdater.instance.DrawHotBar();
+        }
         ClearHeldState();
     }
     private void ClearHeldState()
@@ -479,7 +484,10 @@ public class Inventory : MonoBehaviour
             dragCurorImage.sprite = null;
             dragCurorImage.gameObject.SetActive(false);
         }
-    }
+        if (heldFromHotbarSlot >= 0)
+            TileUpdater.instance.SetHotbarSlotHidden(heldFromHotbarSlot, false);
+        TileUpdater.instance.ClearHiddenHotbarSlots();
+    } 
     public void SelectSlot(int index)
     {
         if (containerParent == null || containerParent.childCount == 0)
@@ -505,7 +513,7 @@ public class Inventory : MonoBehaviour
         var selected = slotData[index].Value;
         SelectedSeeds = selected.category == Tabs.Seeds;
         SelectedPlantData = selected.data;
-        DetailText.text = SelectedPlantData.plantDetails;
+        DetailText.text = selected.details;
     }
     public void SwitchTabs(Tabs tab)
     {

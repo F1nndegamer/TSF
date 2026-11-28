@@ -27,6 +27,7 @@ public class UIManager : MonoBehaviour
 
     public UIPanel currentPanel { get; private set; } = UIPanel.None;
 
+
     void Awake()
     {
         instance = this;

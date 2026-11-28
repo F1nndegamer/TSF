@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 using UnityEngine.Categorization;
 using UnityEngine.InputSystem;
@@ -28,19 +29,20 @@ public class TileUpdater : MonoBehaviour
     public Sprite inActiveSprite;
     public List<HotBarSlot> barslots = new();
     private HotBarSlot activeBarSlot;
+    private readonly HashSet<int> hiddenHotbarSlots = new();
     void Start()
     {
         InputManager.instance.SelectHotbarSlot += SelectTool;
         InputManager.instance.MoveToInv += MoveToInv;
 
-        SelectToolType(selectedtool);
-        DrawHotBar();
+
         foreach (Transform child in hotBaritemParent)
         {
             HotBarSlot slot = child.GetComponent<HotBarSlot>();
             barslots.Add(slot);
         }
-
+        SelectToolType(selectedtool);
+        DrawHotBar();
     }
     public void OnDestroy()
     {
@@ -87,6 +89,17 @@ public class TileUpdater : MonoBehaviour
                 TileManager.instance.UntillTile(currentPosition);
                 break;
         }
+    }
+    public void SetHotbarSlotHidden(int index, bool hidden)
+    {
+        if (hidden)
+            hiddenHotbarSlots.Add(index);
+        else
+            hiddenHotbarSlots.Remove(index);
+    }
+    public void ClearHiddenHotbarSlots()
+    {
+        hiddenHotbarSlots.Clear();
     }
     public void MoveToInv()
     {
@@ -192,13 +205,20 @@ public class TileUpdater : MonoBehaviour
                         barslot.ClearSlot();
                         if (selectedtool == ToolType.Seeds && selectedPlant == barslot.data)
                             SelectToolType(ToolType.Nothing);
-
                     }
                     else
                     {
                         barslot.data.seeds.HotBarSlot = i;
-                        barslot.sprite = barslot.data.seeds.seedinventorySprite;
-                        showCount = true;
+                        if (hiddenHotbarSlots.Contains(i))
+                        {
+                            barslot.sprite = null;
+                            showCount = false;
+                        }
+                        else
+                        {
+                            barslot.sprite = barslot.data.seeds.seedinventorySprite;
+                            showCount = true;
+                        }
                     }
                 }
             }
@@ -220,12 +240,19 @@ public class TileUpdater : MonoBehaviour
                     else
                     {
                         barslot.data.HotBarSlot = i;
-                        barslot.sprite = barslot.data.inventorySprite;
-                        showCount = true;
+                        if (hiddenHotbarSlots.Contains(i))
+                        {
+                            barslot.sprite = null;
+                            showCount = false;
+                        }
+                        else
+                        {
+                            barslot.sprite = barslot.data.inventorySprite;
+                            showCount = true;
+                        }
                     }
                 }
             }
-
             slotImage.sprite = barslot.sprite;
             if (barslot.sprite == null)
             {
