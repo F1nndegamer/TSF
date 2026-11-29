@@ -92,4 +92,38 @@ public class PlantManager : MonoBehaviour
         plants.TryGetValue(position, out PlantInstance plant);
         return plant;
     }
+    #region SaveSystem
+    public void ClearAllPlants()
+    {
+        foreach(var pos in plants.Keys)
+        {
+            plantTileMap.SetTile(pos, TileManager.instance.grassTile);
+            TileManager.instance.RemoveAlarmTile(pos);
+        }
+        plants.Clear();
+    }
+    public bool RestorePlant(Vector3Int position, PlantData data, float savedProgress)
+    {
+        if(data == null || data.seeds == null || data.seeds.growStages == null || data.seeds.growStages.Length == 0)
+            return false;
+        PlantInstance plant = new PlantInstance(data)
+        {
+          growthProgress = Mathf.Max(0f, savedProgress)  
+        };
+
+        int stageCount = data.seeds.growStages.Length;
+        int stage = data.seeds.growthTime > 0f
+            ? Mathf.Clamp(Mathf.FloorToInt((plant.growthProgress / data.seeds.growthTime) * stageCount), 0, stageCount -1)
+            : 0;
+
+        plant.currentStage = stage;
+        plants[position] = plant;
+        plantTileMap.SetTile(position, data.seeds.growStages[stage]);
+
+        if(plant.IsFullyGrown())
+            TileManager.instance.AlarmTile(position);
+            
+        return true;
+    }
+    #endregion
 }

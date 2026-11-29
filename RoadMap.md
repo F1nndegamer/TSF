@@ -92,7 +92,7 @@ Tasks:
 - Add descriptions and other information to crop entries. DONE
 - Make discovering a new crop feel rewarding. DONE
 
-# Playtester feedback NEXT
+# Playtester feedback DONE
 
 - Sell/Buy difference is unclear, DONE
 - Grow finished unclear at first, DONE
@@ -104,11 +104,11 @@ Tasks:
 - Inventory hotbar changes unclear, clicking insteasd of hotkeys would be best. DONE
 - Hotkey menu, DONE
 - Layering FUCKED (easy fix) DONE
-- UI overlay (?)
 - Money clears and money gets spend on seeds, DONE
 - Got free seeds ?!?, AND SEEDS DISSAPEAR WTF I GOT 1000 SEEDS HUH Was a duplicate
 - Hotbar slots cannot be selected DONE
 - You can delete tools DONE
+- UI overlay (?) I forgot, so done!
 
 # 7. Add crop experimentation and alchemy NEXT
 
@@ -159,14 +159,14 @@ Tasks:
 
 # 10. Saving and finishing the game
 
-- Save the inventory.
-- Save the state of every farm tile.
-- Save crop growth progress.
-- Save discovered plants.
-- Save journal progress.
-- Save recipes
-- Load everything correctly when starting the game.
-- Test saving and loading in different situations.
+- Save the inventory. DONE
+- Save the state of every farm tile. DONE
+- Save crop growth progress. DONE
+- Save discovered plants. DONE
+- Save journal progress. DONE
+- Save recipes DONE
+- Load everything correctly when starting the game. DONE
+- Test saving and loading in different situations. DONE
 - Fix bugs and awkward interactions.
 - Balance crop growth times and harvest amounts.
 - Make sure the game doesn't lose progress unexpectedly.
@@ -177,12 +177,12 @@ Tasks:
 - Mouse-based tile selection. DONE
 - Tilling and watering. DONE
 - Planting and harvesting. DONE
-- A few different crops. IMPORTANT
+- A few different crops. IMPORTANT/ NEXT
 - Crops that grow over real time. DONE
 - A working inventory. DONE
 - Basic crop definitions. DONE
 - A simple botanical journal. DONE
-- Saving and loading. NEXT
+- Saving and loading. DONE
 
 # A few things to keep in mind
 

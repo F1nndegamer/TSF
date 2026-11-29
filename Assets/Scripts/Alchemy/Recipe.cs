@@ -42,6 +42,12 @@ public class Recipe : ScriptableObject
 
     public bool Matches(PlantData a, PlantData b)
     {
-        return (a == IngredientA && b == IngredientB) || (a == IngredientB && a == IngredientA);
+        return (a == IngredientA && b == IngredientB) || (a == IngredientB && b == IngredientA);
     }
+    #region SaveStystem
+    public string GetSaveId()
+    {
+        return string.IsNullOrWhiteSpace(recipeName) ? name : recipeName;
+    }
+    #endregion
 }

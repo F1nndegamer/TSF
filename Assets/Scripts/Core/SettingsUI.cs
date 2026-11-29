@@ -26,6 +26,7 @@ public class SettingsUI : MonoBehaviour
 
     public Button resumeButton;
     public Button saveGameButton;
+    public Button loadGameButton;
     public Button fullscreenToggleButton;
     public TextMeshProUGUI fullscreenButtonText;
 
@@ -55,7 +56,7 @@ public class SettingsUI : MonoBehaviour
 
     void Start()
     {
-        ResetAllHotKeys();
+        ResetAllHotKeys(); //For Testing
         if (controlsTabButton != null)
             controlsTabButton.onClick.AddListener(() => SwitchTab(showGeneral: false));
         if (generalTabButton != null)
@@ -68,6 +69,8 @@ public class SettingsUI : MonoBehaviour
             resetDefaultButton.onClick.AddListener(ResetAllHotKeys);
         if (saveGameButton != null)
             saveGameButton.onClick.AddListener(OnSaveGameClicked);
+        if (loadGameButton != null)
+            loadGameButton.onClick.AddListener(OnLoadGameClicked);
         if (fullscreenToggleButton != null)
             fullscreenToggleButton.onClick.AddListener(ToggleFullScreen);
         if (quitButton != null)
@@ -183,6 +186,7 @@ public class SettingsUI : MonoBehaviour
         sfxSlider.SetValueWithoutNotify(savedSFX);
 
         Screen.fullScreen = savedFullscreen;
+        Coordinator.instance.LoadGameIfExists();
         RefreshFullscreenLabel();
     }
     private void OnMusicVolumeChanged(float value)
@@ -208,7 +212,26 @@ public class SettingsUI : MonoBehaviour
     }
     private void OnSaveGameClicked()
     {
-        SetStatus("Save system soon");
+        SaveData data = new SaveData
+        {
+            money = GameManager.Money,
+            inventory = Inventory.instance.ExportSaveSlots(),
+            tiles = TileManager.instance.ExportTileSaves(),
+            discoveredCropIds = Journal.instance.GetDiscoveredIds(),
+            unlockedRecipeIds = Coordinator.instance.GetUnlockedRecipeIds()
+        };
+        SaveSystem.Save(data);
+        SetStatus("Saved!");
+    }
+    private void OnLoadGameClicked()
+    {
+        if(!SaveSystem.TryLoad(out _))
+        {
+            SetStatus("No save file found");
+            return;
+        }
+        Coordinator.instance.LoadGameIfExists();
+        SetStatus("Loaded!");
     }
     public void QuitGame()
     {

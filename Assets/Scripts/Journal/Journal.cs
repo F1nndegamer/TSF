@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -147,4 +148,41 @@ public class Journal : MonoBehaviour
             descriptionText.text = "Undiscovered plant. Plant more or Experiment :eyes:";
         }
     }
+    #region SaveSystem
+    private PlantData GetCropById(string id)
+    {
+        if(string.IsNullOrEmpty(id)) return null;
+        foreach(PlantData crop in allCrops)
+        {
+            if(crop != null && crop.name == id)
+                return crop;
+        }
+        return null;
+    }
+    public List<string> GetDiscoveredIds()
+    {
+        List<string> ids = new();
+        foreach(PlantData crop in discoveredCrops)
+        {
+            if(crop != null)
+                ids.Add(crop.name);
+        }
+        return ids;
+    }
+    public void LoadDiscoveredIds(List<string> savedIds)
+    {
+        discoveredCrops.Clear();
+        if(savedIds != null)
+        {
+            foreach(string id in savedIds)
+            {
+                PlantData crop = GetCropById(id);
+                if(crop !=  null)
+                    DiscoverCrop(crop, showPopup: false);
+            }
+        }
+        if(UIManager.instance.IsOpen(UIPanel.Journal))
+            RefreshJournalUI();
+    }
+    #endregion
 }

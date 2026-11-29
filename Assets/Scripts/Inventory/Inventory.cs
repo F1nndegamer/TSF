@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Rendering.Universal;
+using Mono.Cecil;
 public enum Tabs
 {
     All,
@@ -36,6 +37,7 @@ public class Inventory : MonoBehaviour
 
     private Dictionary<PlantData, int> seeds = new();
     private Dictionary<PlantData, int> plants = new();
+    private Dictionary<string, PlantData> plantLookup;
     public List<PlantData> allPlants;
     public static Inventory instance;
 
@@ -687,4 +689,88 @@ public class Inventory : MonoBehaviour
         TileUpdater.instance.DrawHotBar();
         InitialiseInv();
     }
+    #region SaveSystem
+    public PlantData GetPlantById(string id)
+    {
+        if(string.IsNullOrEmpty(id)) return null;
+        if(plantLookup == null)
+        {
+            plantLookup = new Dictionary<string, PlantData>();
+            foreach(var plant in allPlants)
+            {
+                if(plant != null && !plantLookup.ContainsKey(plant.name))
+                    plantLookup[plant.name] = plant;
+            }
+        }
+        plantLookup.TryGetValue(id, out PlantData found);
+        return found;
+    }
+    public List<InventorySlotSave> ExportSaveSlots()
+    {
+        var list = new List<InventorySlotSave>();
+
+        foreach(var kvp in seeds)
+        {
+            if(kvp.Key != null && kvp.Value > 0)
+            {
+                list.Add(new InventorySlotSave
+                {
+                    itemId = "seed:" + kvp.Key.name,
+                    count = kvp.Value
+                });
+            }
+        }
+        foreach(var kvp in plants)
+        {
+            if(kvp.Key != null && kvp.Value > 0)
+            {
+                list.Add(new InventorySlotSave
+                {
+                    itemId = "plant:" + kvp.Key.name,
+                    count = kvp.Value
+                });
+            }
+        }
+        return list;
+    }
+    public void LoadSaveSlots(List<InventorySlotSave> savedSlots)
+    {
+        seeds.Clear();
+        plants.Clear();
+
+        if(savedSlots != null)
+        {
+            foreach(var slot in savedSlots)
+            {
+                if(string.IsNullOrEmpty(slot.itemId) || slot.count <= 0) continue;
+
+                if(slot.itemId.StartsWith("seed:"))
+                {
+                    PlantData data = GetPlantById(slot.itemId.Substring(5));
+                    if(data != null)
+                    {
+                        seeds[data] = slot.count;
+                        if(data.seeds != null && data.seeds.location != Location.hotBar)
+                            data.seeds.location = Location.Inventory;
+                    }
+                }
+                else if(slot.itemId.StartsWith("plant:"))
+                {
+                    PlantData data = GetPlantById(slot.itemId.Substring(6));
+                    if(data != null)
+                    {
+                        plants[data] = slot.count;
+                        if(data.location != Location.hotBar)
+                            data.location = Location.Inventory;
+                    }
+                }
+            }
+        }
+        RefreshMoney();
+        if(UIManager.instance.IsOpen(UIPanel.Inventory))
+            InitialiseInv();
+        else
+            TileUpdater.instance.DrawHotBar();
+    }
+    #endregion
 }

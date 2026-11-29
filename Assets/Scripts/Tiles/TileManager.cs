@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Data.Common;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 
 public class TileManager : MonoBehaviour
 {
@@ -89,7 +91,7 @@ public class TileManager : MonoBehaviour
         TileData data = GetorCreateTile(position);
         if (data.hasCrop)
             return;
-        if (data.groundType != GroundType.Tilled || data.groundType != GroundType.Watered)
+        if (data.groundType != GroundType.Tilled && data.groundType != GroundType.Watered)
             return;
         data.groundType = GroundType.Grass;
         groundTilemap.SetTile(position, grassTile);
@@ -119,4 +121,83 @@ public class TileManager : MonoBehaviour
             return;
         }
     }
+    #region SaveSystem
+    public List<FarmTileSave> ExportTileSaves()
+    {
+        var result = new List<FarmTileSave>();
+        foreach(var kvp in tiles)
+        {
+            Vector3Int pos = kvp.Key;
+            TileData tile = kvp.Value;
+
+            FarmTileSave save = new FarmTileSave
+            {
+                x = pos.x,
+                y = pos.y,
+                soilState = (int)tile.groundType,
+                waterAmount = tile.waterAmount,
+                cropId = "",
+                growthProgress = 0f
+            };
+
+            if(tile.hasCrop)
+            {
+                PlantInstance plant = PlantManager.instance.GetPlant(pos);
+                if(plant != null && plant.data != null)
+                {
+                    save.cropId = plant.data.name;
+                    save.growthProgress = plant.growthProgress;
+                }
+            }
+            result.Add(save);
+        }
+        return result;
+    }
+    public void LoadTIleSaves(List<FarmTileSave> savedTiles)
+    {
+        tiles.Clear();
+        //clear all groundTilemapTiles 
+        foreach(var position in groundTilemap.cellBounds.allPositionsWithin)
+        {
+            if(groundTilemap.GetTile(position) == null) continue;
+            groundTilemap.SetTile(position, grassTile);
+        }
+        statusTileMap.ClearAllTiles();
+        PlantManager.instance.ClearAllPlants();
+
+        if(savedTiles == null) return;
+        foreach(var saved in savedTiles)
+        {
+            Vector3Int pos = new Vector3Int(saved.x, saved.y, 0);
+            GroundType ground = (GroundType)saved.soilState;
+
+            TileData data = new TileData(ground)
+            {
+                waterAmount = saved.waterAmount,
+                hasCrop = false
+            };
+            switch(ground)
+            {
+                case GroundType.Tilled:
+                    groundTilemap.SetTile(pos, tilledTile);
+                    break;
+                case GroundType.Watered:
+                    groundTilemap.SetTile(pos, wateredTile);
+                    break;
+                default:
+                    groundTilemap.SetTile(pos, grassTile);
+                    break;
+            }
+            if(!string.IsNullOrEmpty(saved.cropId))
+            {
+                PlantData plantData = Inventory.instance.GetPlantById(saved.cropId);
+                if(plantData != null && PlantManager.instance.RestorePlant(pos, plantData, saved.growthProgress))
+                {
+                    data.hasCrop = true;
+                }
+            }
+            tiles[pos] = data;
+        }
+    }
+    #endregion
 }
