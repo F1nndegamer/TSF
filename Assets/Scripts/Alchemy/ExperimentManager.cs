@@ -203,7 +203,7 @@ public class ExperimentManager : MonoBehaviour
     }
     public void TryCombine()
     {
-        if (slotAIcon == null || SlotBIcon == null)
+        if (slotA == null || slotB == null)
         {
             SetFeedback("Select 2 crops to experiment");
             return;
@@ -230,7 +230,7 @@ public class ExperimentManager : MonoBehaviour
         Recipe matched = FindMatchingRecipe(usedA, usedB);
         if (matched == null)
         {
-            SetFeedback(GetHelpfulFailureFeedback(usedB, usedB));
+            SetFeedback(GetHelpfulFailureFeedback(usedA, usedB));
             RefreshSlotsUI();
             RebuildCropPicker();
             return;

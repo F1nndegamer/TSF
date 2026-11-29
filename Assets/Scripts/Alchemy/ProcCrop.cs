@@ -11,34 +11,55 @@ public class ProcCrop : MonoBehaviour
     }
     public PlantData GetOrCreateVarient(Recipe recipe)
     {
-        string key = recipe.name + "_" + recipe.basePlantvarient + "_" + recipe.modtype;
+        PlantData source = recipe.basePlantvarient != null ? recipe.basePlantvarient : recipe.resultingSpecies;
+        if(source == null) return null;
+
+        string key = recipe.GetSaveId() + "_" + source.name + "_" + (int)recipe.varientModifier;
         if(generatedCache.TryGetValue(key, out PlantData cached) && cached != null)
             return cached;
-        PlantData varient = ScriptableObject.Instantiate(recipe.basePlantvarient);
-        varient.name = key;
-        varient.plantName = string.IsNullOrEmpty(recipe.VarientPrefix) ? recipe.basePlantvarient.plantName + " Varient" : recipe.VarientPrefix + recipe.basePlantvarient.plantName;
 
+        PlantData varient = ScriptableObject.Instantiate(source);
+        varient.name = key;
         varient.HotBarSlot = -1;
         varient.location = Location.Inventory;
-
-        switch(recipe.modtype)
+        if(varient.seeds != null)
         {
-            case VarientModifier.SwithGrooth:
-                if(varient.seeds != null)
-                {
-                    SeedData seedClone = ScriptableObject.Instantiate(varient.seeds);
-                    seedClone.growthTime = Mathf.Max(1f, Mathf.Round(varient.seeds.growthTime * recipe.growthMultipler));
-                    seedClone.HotBarSlot = -1;
-                    seedClone.location = Location.Inventory;
-                    varient.seeds = seedClone;
-                }
-                varient.plantDetails = "A quick varient of " + recipe.basePlantvarient.plantName;
-                break;
-            case VarientModifier.BountifulYield:
-                varient.harvestYield += Mathf.Max(1, recipe.bonusYield);
-                varient.plantDetails = "A more sustainable varient of " + recipe.basePlantvarient.plantName;
-                break;
+            SeedData seedClone = ScriptableObject.Instantiate(varient.seeds);
+            seedClone.name = key + "_Seed";
+            seedClone.HotBarSlot = -1;
+            seedClone.location = Location.Inventory;
+            varient.seeds = seedClone;
         }
+
+        string prefix = string.IsNullOrWhiteSpace(recipe.VarientPrefix) ? "" : recipe.VarientPrefix;
+        varient.plantName = prefix + source.plantName;
+
+        List<string> notes = new();
+        var mods = recipe.varientModifier;
+
+        if((mods & VarientModifier.FastGrow) != 0 && varient.seeds != null)
+        {
+            varient.seeds.growthTime = Mathf.Max(1f, Mathf.Round(varient.seeds.growthTime * recipe.growthMultipler));
+            notes.Add("faster growth");
+        }
+        if ((mods & VarientModifier.MoreYield) != 0)
+        {
+            int extra = Mathf.Max(1, recipe.bonusYield);
+            varient.harvestYield += extra;
+            notes.Add("+" + extra + " yield");
+        }
+        if ((mods & VarientModifier.MoreMoney) != 0)
+        {
+            varient.sellPrice = Mathf.Max(1, Mathf.RoundToInt(varient.sellPrice * recipe.sellPriceMultiplier));
+            notes.Add("higher value");
+        }
+        if ((mods & VarientModifier.LessWater) != 0 && varient.seeds != null)
+        {
+            varient.seeds.waterCost = Mathf.Max(0.1f, Mathf.Round(varient.seeds.waterCost * recipe.waterCostMultiplier));
+            notes.Add("less water");
+        }
+        string modSummary = notes.Count > 0 ? " (" + string.Join(", ", notes) + ")" : "";
+        varient.plantDetails = source.plantDetails + modSummary;
 
         generatedCache[key] = varient;
         return varient;

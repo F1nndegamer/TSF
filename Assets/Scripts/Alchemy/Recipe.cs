@@ -8,11 +8,14 @@ public enum ExperimentResultType
     NewSpecies,
     NewTypeVarient
 }
+[Flags]
 public enum VarientModifier
 {
-    SwithGrooth,
-    BountifulYield,
-    HighYield
+    None = 0,
+    FastGrow = 1 << 0,
+    MoreYield = 1 << 1,
+    MoreMoney = 1 << 2,
+    LessWater = 1 << 3,
 }
 
 [CreateAssetMenu(fileName = "New recipe", menuName = "Farming/Experiment", order = 2)]
@@ -27,14 +30,14 @@ public class Recipe : ScriptableObject
     public string clueHint = "Hint or smt idk yet";
 
     public PlantData resultingSpecies;
-    public PlantData basePlantvarient;
 
-    public VarientModifier modtype = VarientModifier.SwithGrooth;
+    public VarientModifier varientModifier = VarientModifier.FastGrow;
     public string VarientPrefix = "Swift";
-    public Color varientTint = new Color(0.85f, 1.0f, 0.75f, 1f);
+    public PlantData basePlantvarient;
     [Range(0.25f, 1f)] public float growthMultipler = 0.75f;
-    public int bonusYield;
-    public float sellPriceMultiplier = 1.35f;
+    public int bonusYield = 1;
+    [Range(1f, 3f)] public float sellPriceMultiplier = 1.35f;
+    [Range(0.25f, 1f)] public float waterCostMultiplier = 0.75f;
 
     public int craftCropCostA;
     public int craftCostCostB;

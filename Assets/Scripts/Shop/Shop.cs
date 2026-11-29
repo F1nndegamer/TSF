@@ -71,14 +71,14 @@ public class Shop : MonoBehaviour
     }
     public void ToggleShop()
     {
-        if(UIManager.instance.TogglePanel(UIPanel.Shop))
+        if (UIManager.instance.TogglePanel(UIPanel.Shop))
             RefreshShop();
     }
     public void SetShopOpen(bool open)
     {
         if (open)
         {
-            if(!UIManager.instance.OpenPanel(UIPanel.Shop))
+            if (!UIManager.instance.OpenPanel(UIPanel.Shop))
                 return;
             RefreshShop();
         }
@@ -93,8 +93,14 @@ public class Shop : MonoBehaviour
         RefreshMoneyUI();
         RebuildList();
 
-        if(shopitems.Count > 0)
-            SelectItem(shopitems[0]);
+        if(listContentParent.childCount > 0)
+        {
+            ShopItemRow firstRow = listContentParent.GetChild(0).GetComponent<ShopItemRow>();
+            if(firstRow != null)
+                SelectItem(firstRow.data);
+            else
+                ClearDetails();
+        }
         else
             ClearDetails();
     }
@@ -102,9 +108,18 @@ public class Shop : MonoBehaviour
     {
         IsSellingMode = sellMode;
         Quantity = 1;
+        SelectedItem = null;
         RebuildList();
-        if (SelectedItem != null)
-            SelectItem(SelectedItem);
+        if(listContentParent.childCount > 0)
+        {
+            ShopItemRow firstRow = listContentParent.GetChild(0).GetComponent<ShopItemRow>();
+            if(firstRow != null)
+            {
+                firstRow.RowButton.onClick.Invoke();
+                return;
+            }
+        }
+        ClearDetails();
     }
     public void RebuildList()
     {
@@ -115,6 +130,12 @@ public class Shop : MonoBehaviour
         }
         foreach (ShopData item in shopitems)
         {
+            if (item == null || item.plantData == null)
+                continue;
+            bool isValidForMode = IsSellingMode ? !item.sellsSeeds : item.sellsSeeds;
+            if (!isValidForMode)
+                continue;
+
             GameObject rowObj = Instantiate(shopRowPrefab, listContentParent);
             ShopItemRow row = rowObj.GetComponent<ShopItemRow>();
             if (row != null)
@@ -150,7 +171,7 @@ public class Shop : MonoBehaviour
             return 1;
         if (!IsSellingMode)
         {
-            int buyPrice = SelectedItem.sellsSeeds ? SelectedItem.plantData.seeds.buyPrice : SelectedItem.plantData.buyPrice;
+            int buyPrice = SelectedItem.plantData.seeds.buyPrice;
             if (buyPrice <= 0) return 99;
             return Mathf.Max(1, GameManager.Money / buyPrice);
         }
@@ -180,10 +201,10 @@ public class Shop : MonoBehaviour
         if (!string.IsNullOrEmpty(SelectedItem.customDescripton))
             detailDescriptionText.text = SelectedItem.customDescripton;
         else
-            detailCatagoryText.text = isSeed ? pData.seeds.seedDetails : pData.plantDetails;
+            detailDescriptionText.text = isSeed ? pData.seeds.seedDetails : pData.plantDetails;
 
-        int SellPrice = SelectedItem.sellsSeeds ? SelectedItem.plantData.seeds.sellPrice : SelectedItem.plantData.sellPrice;
-        int BuyPrice = SelectedItem.sellsSeeds ? SelectedItem.plantData.seeds.buyPrice : SelectedItem.plantData.buyPrice;
+        int SellPrice = SelectedItem.plantData.sellPrice;
+        int BuyPrice = SelectedItem.plantData.seeds.buyPrice;
 
         int unitPrice = IsSellingMode ? SellPrice : BuyPrice;
         int totalPrice = unitPrice * Quantity;
@@ -222,7 +243,7 @@ public class Shop : MonoBehaviour
         bool isSeed = SelectedItem.sellsSeeds;
         if (!IsSellingMode)
         {
-            int BuyPrice = isSeed ? SelectedItem.plantData.seeds.buyPrice : SelectedItem.plantData.buyPrice;
+            int BuyPrice = SelectedItem.plantData.seeds.buyPrice;
             int cost = BuyPrice * Quantity;
             if (GameManager.Money < cost)
                 return;
@@ -241,7 +262,7 @@ public class Shop : MonoBehaviour
                 Inventory.instance.RemoveSeeds(pData, Quantity);
             else
                 Inventory.instance.RemovePlant(pData, Quantity);
-            int SellPrice = isSeed ? SelectedItem.plantData.seeds.sellPrice : SelectedItem.plantData.sellPrice;
+            int SellPrice = SelectedItem.plantData.sellPrice;
             GameManager.Money += SellPrice * Quantity;
         }
         RefreshMoneyUI();
@@ -256,9 +277,5 @@ public class Shop : MonoBehaviour
         string formatted = GameManager.Money.ToString("D3") + "g";
         if (moneyText != null)
             moneyText.text = formatted;
-        if (moneyText != null)
-        {
-            moneyText.text = formatted;
-        }
     }
 }

@@ -9,7 +9,7 @@ public class ShopItemRow : MonoBehaviour
     public TextMeshProUGUI priceText;
     public Button RowButton;
 
-    private ShopData data;
+    public ShopData data;
     private Shop ownerShop;
 
     public void Setup(ShopData shopData, Shop shop)
@@ -18,8 +18,8 @@ public class ShopItemRow : MonoBehaviour
         ownerShop = shop;
         icon.sprite = data.sellsSeeds ? data.plantData.seeds.seedinventorySprite : data.plantData.inventorySprite;
         nameText.text = string.IsNullOrEmpty(data.itemName) ? (data.sellsSeeds ? data.plantData.seeds.SeedName : data.plantData.plantName) : data.itemName;
-        int buyPrice = data.sellsSeeds ? data.plantData.seeds.buyPrice : data.plantData.buyPrice;
-        int sellPrice = data.sellsSeeds ? data.plantData.seeds.sellPrice : data.plantData.sellPrice;
+        int buyPrice = data.plantData.seeds.buyPrice;
+        int sellPrice = data.plantData.sellPrice;
         int price = ownerShop.IsSellingMode ? sellPrice : buyPrice;
         priceText.text = price + "g";
 

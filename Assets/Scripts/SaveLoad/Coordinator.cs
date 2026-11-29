@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using UnityEditor.Build;
 using UnityEngine;
 
 public class Coordinator : MonoBehaviour
@@ -13,14 +11,15 @@ public class Coordinator : MonoBehaviour
     {
         instance = this;
     }
-    private void Start() {
+    private void Start()
+    {
         LoadGameIfExists();
     }
     public void LoadGameIfExists()
     {
-        if(!SaveSystem.TryLoad(out SaveData loaded))
+        if (!SaveSystem.TryLoad(out SaveData loaded))
             return;
-        
+
         GameManager.Money = loaded.money;
 
         Inventory.instance.LoadSaveSlots(loaded.inventory);
@@ -31,9 +30,9 @@ public class Coordinator : MonoBehaviour
     public List<string> GetUnlockedRecipeIds()
     {
         List<string> ids = new();
-        foreach(Recipe recipe in unlockedRecipes)
+        foreach (Recipe recipe in unlockedRecipes)
         {
-            if(recipe != null)
+            if (recipe != null)
                 ids.Add(recipe.GetSaveId());
         }
         return ids;
@@ -41,25 +40,25 @@ public class Coordinator : MonoBehaviour
     public void LoadUnlockedRecipeIds(List<string> savedIds)
     {
         unlockedRecipes.Clear();
-        if(savedIds == null) return;
+        if (savedIds == null) return;
 
         Dictionary<string, Recipe> lookup = new();
-        foreach(Recipe recipe in allRecipe)
+        foreach (Recipe recipe in allRecipe)
         {
-            if(recipe == null) continue;
+            if (recipe == null) continue;
             string id = recipe.GetSaveId();
-            if(!lookup.ContainsKey(id))
+            if (!lookup.ContainsKey(id))
                 lookup[id] = recipe;
         }
-        foreach(string id in savedIds)
+        foreach (string id in savedIds)
         {
-            if(!string.IsNullOrEmpty(id) && lookup.TryGetValue(id, out Recipe recipe))
+            if (!string.IsNullOrEmpty(id) && lookup.TryGetValue(id, out Recipe recipe))
                 unlockedRecipes.Add(recipe);
         }
     }
     public void UnlockRecipe(Recipe recipe)
     {
-        if(recipe != null)
+        if (recipe != null)
             unlockedRecipes.Add(recipe);
     }
     public bool IsRecipeUnlocked(Recipe recipe)
