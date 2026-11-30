@@ -11,7 +11,6 @@ public class TileManager : MonoBehaviour
     public Tilemap groundTilemap;
 
     public Tilemap statusTileMap;
-
     private Dictionary<Vector3Int, TileData> tiles = new();
 
     //TileAssets

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45cc9b4a37090382eb10305f33d355dd, type: 3}
+  m_Name: StrawberryRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: Strawberry
+  resultType: 0
+  IngredientA: {fileID: 11400000, guid: f6072dd5a16805a7b88684bb850ff6c8, type: 2}
+  IngredientB: {fileID: 11400000, guid: 1fd506f10dcd93ae283cc5fdcc49f9c7, type: 2}
+  clueHint: Sweetness and blossom form a bright berry.
+  resultingSpecies: {fileID: 11400000, guid: acb8dee4eaa78c2ed8524888c9b191a6, type: 2}
+  varientModifier: 1
+  VarientPrefix: Swift
+  basePlantvarient: {fileID: 0}
+  growthMultipler: 0.75
+  bonusYield: 1
+  sellPriceMultiplier: 1.35
+  waterCostMultiplier: 0.75
+  craftCropCostA: 2
+  craftCostCostB: 1
+  craftOutputAmount: 2

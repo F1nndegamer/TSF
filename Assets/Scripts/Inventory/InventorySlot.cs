@@ -14,8 +14,4 @@ public class InventorySlot : MonoBehaviour
             }
         }
     }
-    void Update()
-    {
-
-    }
 }

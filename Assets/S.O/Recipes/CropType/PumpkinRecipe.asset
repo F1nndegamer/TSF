@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45cc9b4a37090382eb10305f33d355dd, type: 3}
+  m_Name: PumpkinRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: Pumpkin
+  resultType: 0
+  IngredientA: {fileID: 11400000, guid: ee5645d0d6dd454ff8dac7774b439607, type: 2}
+  IngredientB: {fileID: 11400000, guid: 3213bab7347b5b1c78521c9617dfdc23, type: 2}
+  clueHint: Golden grain and heavy leaves swell huge.
+  resultingSpecies: {fileID: 11400000, guid: ef6d44e01e81fcc46a0e15647576a5d1, type: 2}
+  varientModifier: 1
+  VarientPrefix: Swift
+  basePlantvarient: {fileID: 0}
+  growthMultipler: 0.75
+  bonusYield: 1
+  sellPriceMultiplier: 1.35
+  waterCostMultiplier: 0.75
+  craftCropCostA: 2
+  craftCostCostB: 1
+  craftOutputAmount: 2

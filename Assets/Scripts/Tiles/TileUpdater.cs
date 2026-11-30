@@ -253,6 +253,7 @@ public class TileUpdater : MonoBehaviour
                     }
                 }
             }
+        
             slotImage.sprite = barslot.sprite;
             if (barslot.sprite == null)
             {

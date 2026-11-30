@@ -122,7 +122,7 @@ Tasks:
 - Recipe book DONE
 - To get more of the new crop, use the recipe book/ crafting menu seperate from experimenting DONE
 - Make sure combinations aren't completely random or impossible to figure out. KINDA
-- New species are like pumpkins, turnips NEED ART
+- New species are like pumpkins, turnips NEED ART (In progress)
 - New types are like orange turnips or modified turnips with quicker grow time NEED ART
 - A lot should be procedural NEXT
 
@@ -135,7 +135,7 @@ Tasks:
 - Story
 - I want to make a massive tree graph of all plants, multiple combinations can give same result,
 - Hint for Journal items, like BuyInShop or a sweet veggetable
-- Make tile store water amount, not just binary (could be another mutation) DONE (Not mutation) 
+- Make tile store water amount, not just binary (could be another mutation) DONE 
 - Create the world layout.
 - Add more areas to explore.
 - Add decorations and environmental details.
@@ -167,9 +167,9 @@ Tasks:
 - Save recipes DONE
 - Load everything correctly when starting the game. DONE
 - Test saving and loading in different situations. DONE
-- Fix bugs and awkward interactions.
-- Balance crop growth times and harvest amounts.
-- Make sure the game doesn't lose progress unexpectedly.
+- Fix bugs and awkward interactions. NEEDS MORE TESTING
+- Balance crop growth times and harvest amounts. DONE, BUT NEEDS TESTING
+- Make sure the game doesn't lose progress unexpectedly. HSOULD BE DONE
 
 # What I want the first playable version to include
 
@@ -177,7 +177,7 @@ Tasks:
 - Mouse-based tile selection. DONE
 - Tilling and watering. DONE
 - Planting and harvesting. DONE
-- A few different crops. IMPORTANT/ NEXT
+- A few different crops. DONE Needs art
 - Crops that grow over real time. DONE
 - A working inventory. DONE
 - Basic crop definitions. DONE

@@ -1,1 +1,2 @@
-Setup for readme of thsi project
+Setup for readme of this project
+
