@@ -30,7 +30,9 @@ public class SettingsUI : MonoBehaviour
     public Button saveGameButton;
     public Button loadGameButton;
     public Button fullscreenToggleButton;
+    public Button mouseModeToggleButton;
     public TextMeshProUGUI fullscreenButtonText;
+    public TextMeshProUGUI mouseModeButtonText;
 
     public Slider musicSlider;
     public Slider sfxSlider;
@@ -45,6 +47,7 @@ public class SettingsUI : MonoBehaviour
     private const string MusicVolKey = "MusicVolume";
     private const string SfxVolKey = "SfxVolume";
     private const string FullscreenKey = "FullscreenEnabled";
+    private const string MouseModeKey = "RelativeMouse";
 
     [ContextMenu("Get hotkeys")]
     private void FindHotKeyRows()
@@ -58,7 +61,6 @@ public class SettingsUI : MonoBehaviour
 
     void Start()
     {
-        ResetAllHotKeys(); //For Testing
         if (controlsTabButton != null)
             controlsTabButton.onClick.AddListener(() => SwitchTab(showGeneral: false));
         if (generalTabButton != null)
@@ -75,6 +77,8 @@ public class SettingsUI : MonoBehaviour
             loadGameButton.onClick.AddListener(OnLoadGameClicked);
         if (fullscreenToggleButton != null)
             fullscreenToggleButton.onClick.AddListener(ToggleFullScreen);
+        if (mouseModeToggleButton != null)
+            mouseModeToggleButton.onClick.AddListener(ToggleMouseMode);
         if (quitButton != null)
             quitButton.onClick.AddListener(QuitGame);
 
@@ -95,22 +99,24 @@ public class SettingsUI : MonoBehaviour
     }
     public void ToggleSettings()
     {
-        if(UIManager.instance.TogglePanel(UIPanel.Settings))
+        if (UIManager.instance.TogglePanel(UIPanel.Settings))
         {
             SwitchTab(showGeneral: false);
             RefreshAllHotkeys();
             RefreshFullscreenLabel();
+            RefreshMouseMode();
         }
     }
     public void SetSettingsOpen(bool open)
     {
         if (open)
         {
-            if(!UIManager.instance.OpenPanel(UIPanel.Settings))
+            if (!UIManager.instance.OpenPanel(UIPanel.Settings))
                 return;
             SwitchTab(showGeneral: false);
             RefreshAllHotkeys();
             RefreshFullscreenLabel();
+            RefreshMouseMode();
         }
         else
         {
@@ -184,13 +190,16 @@ public class SettingsUI : MonoBehaviour
         float savedMusic = PlayerPrefs.GetFloat(MusicVolKey, 0.8f);
         float savedSFX = PlayerPrefs.GetFloat(SfxVolKey, 0.8f);
         bool savedFullscreen = PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) == 1;
+        bool savedMouseMode = PlayerPrefs.GetInt(MouseModeKey, MouseToGrid.Instance.RelativeMovement ? 1 : 0) == 1;
 
         musicSlider.SetValueWithoutNotify(savedMusic);
         sfxSlider.SetValueWithoutNotify(savedSFX);
 
         Screen.fullScreen = savedFullscreen;
+        MouseToGrid.Instance.RelativeMovement = savedMouseMode;
         Coordinator.instance.LoadGameIfExists();
         RefreshFullscreenLabel();
+        RefreshMouseMode();
     }
     private void OnMusicVolumeChanged(float value)
     {
@@ -209,9 +218,20 @@ public class SettingsUI : MonoBehaviour
         PlayerPrefs.Save();
         RefreshFullscreenLabel();
     }
+    private void ToggleMouseMode()
+    {
+        MouseToGrid.Instance.RelativeMovement = !MouseToGrid.Instance.RelativeMovement;
+        PlayerPrefs.SetInt(MouseModeKey, MouseToGrid.Instance.RelativeMovement ? 1 : 0);
+        PlayerPrefs.Save();
+        RefreshMouseMode();
+    }
     private void RefreshFullscreenLabel()
     {
         fullscreenButtonText.text = Screen.fullScreen ? "Fullscreen: ON" : "Fullscreen: OFF";
+    }
+    private void RefreshMouseMode()
+    {
+        mouseModeButtonText.text = MouseToGrid.Instance.RelativeMovement ? "MOUSEMODE: RELATIVE" : "MOUSEMODE: ABSOLUTE";
     }
     private void OnSaveGameClicked()
     {
@@ -228,7 +248,7 @@ public class SettingsUI : MonoBehaviour
     }
     private void OnLoadGameClicked()
     {
-        if(!SaveSystem.TryLoad(out _))
+        if (!SaveSystem.TryLoad(out _))
         {
             SetStatus("No save file found");
             return;
