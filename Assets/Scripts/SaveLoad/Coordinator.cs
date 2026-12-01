@@ -19,7 +19,6 @@ public class Coordinator : MonoBehaviour
     {
         if (!SaveSystem.TryLoad(out SaveData loaded))
             return;
-
         GameManager.Money = loaded.money;
 
         Inventory.instance.LoadSaveSlots(loaded.inventory);
