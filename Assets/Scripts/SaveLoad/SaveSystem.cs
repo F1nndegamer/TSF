@@ -25,4 +25,9 @@ public static class SaveSystem
         data = JsonUtility.FromJson<SaveData>(json);
         return data != null;
     }
+    public static void Reset()
+    {
+        if (File.Exists(SavePath))
+            File.Delete(SavePath);
+    }
 }

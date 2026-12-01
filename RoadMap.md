@@ -122,7 +122,7 @@ Tasks:
 - Recipe book DONE
 - To get more of the new crop, use the recipe book/ crafting menu seperate from experimenting DONE
 - Make sure combinations aren't completely random or impossible to figure out. KINDA
-- New species are like pumpkins, turnips NEED ART (In progress)
+- New species are like pumpkins, turnips DONE
 - New types are like orange turnips or modified turnips with quicker grow time NEED ART
 - A lot should be procedural NEXT
 

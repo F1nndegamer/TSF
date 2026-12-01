@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Data.Common;
+using System.IO;
 using System.Security.Cryptography;
 using TMPro;
 using Unity.VisualScripting;
@@ -174,6 +176,7 @@ public class SettingsUI : MonoBehaviour
     {
         InputManager.instance.ResetBinding();
         RefreshAllHotkeys();
+        SaveSystem.Reset(); //Testing
         SetStatus("Controlls reset to default");
     }
     public void LoadGeneralSettings()

@@ -16,8 +16,12 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   growthTime: 24
-  growStages: []
+  growStages:
+  - {fileID: 11400000, guid: 58dfd723c2a1a2bcd860d9a6c26e3a0c, type: 2}
+  - {fileID: 11400000, guid: 4bb7a2a05a73d5b5592aaff6f4696fac, type: 2}
+  - {fileID: 11400000, guid: c6421f808fa91f0239199b7fb5539390, type: 2}
+  - {fileID: 11400000, guid: f2c3d39c965ea432aa73dca4489b5c71, type: 2}
   waterCost: 1.2
-  seedinventorySprite: {fileID: 0}
+  seedinventorySprite: {fileID: 1941144807, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   seedDetails: 
   buyPrice: 8

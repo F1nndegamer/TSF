@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SpinachPlant
   m_EditorClassIdentifier: Assembly-CSharp::PlantData
   plantName: Spinach
-  inventorySprite: {fileID: 0}
+  inventorySprite: {fileID: 2139947569, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   location: 0
   HotBarSlot: -1
   plantDetails: Fast leafy upgrade

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AwenbloomPlant
   m_EditorClassIdentifier: Assembly-CSharp::PlantData
   plantName: Awenbloom
-  inventorySprite: {fileID: 0}
+  inventorySprite: {fileID: 100757060, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   location: 0
   HotBarSlot: -1
   plantDetails: Signature endgame blossom

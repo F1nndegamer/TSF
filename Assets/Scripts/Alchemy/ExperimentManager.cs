@@ -74,7 +74,7 @@ public class ExperimentManager : MonoBehaviour
     }
     public void ToggleExperiment()
     {
-        if(UIManager.instance.TogglePanel(UIPanel.Experiment))
+        if (UIManager.instance.TogglePanel(UIPanel.Experiment))
         {
             SwitchSubTab(showRecipeBook: false);
             RebuildCropPicker();
@@ -85,7 +85,7 @@ public class ExperimentManager : MonoBehaviour
     {
         if (open)
         {
-            if(!UIManager.instance.OpenPanel(UIPanel.Experiment))
+            if (!UIManager.instance.OpenPanel(UIPanel.Experiment))
                 return;
             SwitchSubTab(showRecipeBook: false);
             RebuildCropPicker();
@@ -138,14 +138,14 @@ public class ExperimentManager : MonoBehaviour
             if (available <= 0)
                 continue;
 
-            GameObject slotObj = Instantiate(pickerSlotPrefab, pickerGridParent);
-            InventoryItem itemUI = slotObj.GetComponent<InventoryItem>();
+            GameObject slotrecObj = Instantiate(pickerSlotPrefab, pickerGridParent);
+            InventoryItem itemUI = slotrecObj.GetComponentInChildren<InventoryItem>();
             if (itemUI != null)
             {
                 itemUI.Sprite.sprite = plant.inventorySprite;
                 itemUI.countText.text = available.ToString();
             }
-            Button btn = slotObj.GetComponent<Button>();
+            Button btn = slotrecObj.GetComponent<Button>();
             if (btn != null)
             {
                 PlantData captureplant = plant;
@@ -248,8 +248,6 @@ public class ExperimentManager : MonoBehaviour
         bool isNewRecipe = unlockedRecipes.Add(matched);
         Inventory.instance.AddSeeds(resultPlant, 1);
 
-        Journal.instance.DiscoverCrop(resultPlant);
-
         resultPreviewIcon.enabled = true;
         resultPreviewIcon.sprite = resultPlant.inventorySprite;
         string Label = matched.resultType == ExperimentResultType.NewSpecies ? "New Species" : "New Type";
@@ -346,7 +344,7 @@ public class ExperimentManager : MonoBehaviour
         List<string> ids = new();
         foreach (Recipe recipe in unlockedRecipes)
         {
-            if(recipe != null)
+            if (recipe != null)
                 ids.Add(recipe.GetSaveId());
         }
         return ids;
@@ -354,19 +352,19 @@ public class ExperimentManager : MonoBehaviour
     public void LoadUnlockedRecipeIds(List<string> savedIds)
     {
         unlockedRecipes.Clear();
-        if(savedIds == null) return;
+        if (savedIds == null) return;
 
         Dictionary<string, Recipe> lookup = new();
-        foreach(Recipe recipe in allRecipes)
+        foreach (Recipe recipe in allRecipes)
         {
-            if(recipe == null) continue;
+            if (recipe == null) continue;
             string id = recipe.GetSaveId();
-            if(!lookup.ContainsKey(id))
+            if (!lookup.ContainsKey(id))
                 lookup[id] = recipe;
         }
-        foreach(string id in savedIds)
+        foreach (string id in savedIds)
         {
-            if(!string.IsNullOrEmpty(id) && lookup.TryGetValue(id, out Recipe recipe))
+            if (!string.IsNullOrEmpty(id) && lookup.TryGetValue(id, out Recipe recipe))
                 unlockedRecipes.Add(recipe);
         }
     }
