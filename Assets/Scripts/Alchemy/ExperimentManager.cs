@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine.InputSystem;
 using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime;
+using UnityEngine.InputSystem.Composites;
 public class ExperimentManager : MonoBehaviour
 {
     public static ExperimentManager instance;
@@ -41,6 +42,11 @@ public class ExperimentManager : MonoBehaviour
     public GameObject recipeRowPrefab;
 
     private HashSet<Recipe> unlockedRecipes = new();
+
+    public float waterThreshold = 0.6f;
+    public float growthTimeThreshokd = 0.5f;
+    public float yieldThreshold = 0.01f; //If yield is different, it should always default to this
+    public float moneyThreshold = 10;
     void Awake()
     {
         instance = this;
@@ -205,7 +211,7 @@ public class ExperimentManager : MonoBehaviour
     {
         if (slotA == null || slotB == null)
         {
-            SetFeedback("Select 2 crops to experiment");
+            SetFeedback("Select 2 crops to experiment :)");
             return;
         }
         int countA = Inventory.instance.TryGetPlant(slotA);
@@ -214,7 +220,7 @@ public class ExperimentManager : MonoBehaviour
         bool hasEnough = (slotA == slotB) ? (countA >= 2) : (countA >= 1 && countB >= 1);
         if (!hasEnough)
         {
-            SetFeedback("You dont have enough in your inventory");
+            SetFeedback("You dont have enough in your inventory.. Get more!");
             slotA = null;
             slotB = null;
             RefreshSlotsUI();
@@ -224,10 +230,11 @@ public class ExperimentManager : MonoBehaviour
         PlantData usedA = slotA;
         PlantData usedB = slotB;
 
-        Inventory.instance.RemovePlant(usedA, 1);
-        Inventory.instance.RemovePlant(usedB, 1);
-
         Recipe matched = FindMatchingRecipe(usedA, usedB);
+
+        if (matched == null && CloseRecipeExists(usedA, usedB))
+            matched = MakeProcRecipe(usedA, usedB);
+
         if (matched == null)
         {
             SetFeedback(GetHelpfulFailureFeedback(usedA, usedB));
@@ -235,6 +242,9 @@ public class ExperimentManager : MonoBehaviour
             RebuildCropPicker();
             return;
         }
+
+        Inventory.instance.RemovePlant(usedA, 1);
+        Inventory.instance.RemovePlant(usedB, 1);
 
         PlantData resultPlant = matched.resultType == ExperimentResultType.NewSpecies ? matched.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(matched);
 
@@ -263,6 +273,122 @@ public class ExperimentManager : MonoBehaviour
                 return recipe;
         }
         return null;
+    }
+    private bool CloseRecipeExists(PlantData a, PlantData b)
+    {
+        foreach (Recipe recipe in allRecipes)
+        {
+            if (recipe != null && recipe.halfMatches(a, b))
+                return true;
+        }
+        return false;
+    }
+    private Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
+    {
+        Recipe madeRecipe = ScriptableObject.CreateInstance<Recipe>();
+        madeRecipe.resultType = ExperimentResultType.NewTypeVarient;
+
+        madeRecipe.IngredientA = plantA;
+        madeRecipe.IngredientB = plantB;
+
+        madeRecipe.craftCropCostA = 1;
+        madeRecipe.craftCostCostB = 1;
+        madeRecipe.craftOutputAmount = 2;
+
+        float waterValue = Mathf.Abs(plantA.seeds.waterCost - plantB.seeds.waterCost);
+        float yieldValue = Mathf.Abs(plantA.harvestYield - plantB.harvestYield);
+        float moneyValue = Mathf.Abs(plantA.sellPrice - plantB.sellPrice);
+        float growValue = Mathf.Abs(plantA.seeds.growthTime - plantB.seeds.growthTime);
+
+        waterValue /= waterThreshold;
+        yieldValue /= yieldThreshold;
+        moneyValue /= moneyThreshold;
+        growValue /= growthTimeThreshokd;
+
+        //Now I have 4 floats and i need to determine which one is the highest.
+        Dictionary<float, string> values = new Dictionary<float, string>();
+
+        values.Add(waterValue, "water");
+        values.Add(yieldValue, "yield");
+        values.Add(moneyValue, "money");
+        values.Add(growValue, "grow");
+
+        float highestValue = -1;
+        foreach (var kvp in values)
+        {
+            if (kvp.Key > highestValue)
+                highestValue = kvp.Key;
+        }
+        string modifier;
+        if (values.TryGetValue(highestValue, out modifier))
+        {
+            // switch (modifier)
+            // {
+            //     case "water":
+            //         madeRecipe.basePlantvarient = plantA.seeds.waterCost < plantB.seeds.waterCost ? plantB : plantA;
+            //         madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
+            //         madeRecipe.varientModifier = VarientModifier.LessWater;
+            //         madeRecipe.waterCostMultiplier = 0.75f;
+            //         break;
+            //     case "yield":
+            //         madeRecipe.basePlantvarient = plantA.harvestYield > plantB.harvestYield ? plantB : plantA;
+            //         madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
+            //         madeRecipe.varientModifier = VarientModifier.MoreYield;
+            //         madeRecipe.bonusYield = Random.Range(0, 1) == 0 ? 1 : 2;
+            //         break;
+            //     case "money":
+            //         madeRecipe.basePlantvarient = plantA.sellPrice > plantB.sellPrice ? plantB : plantA;
+            //         madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
+            //         madeRecipe.varientModifier = VarientModifier.MoreMoney;
+            //         madeRecipe.sellPriceMultiplier = 1.45f;
+            //         break;
+            //     case "grow":
+            //         madeRecipe.basePlantvarient = plantA.seeds.growthTime < plantB.seeds.growthTime ? plantB : plantA;
+            //         madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
+            //         madeRecipe.varientModifier = VarientModifier.FastGrow;
+            //         madeRecipe.growthMultipler = 0.75f;
+            //         break;
+            // }
+            //Different approach, instead give the other plant the better quality
+            switch (modifier)
+            {
+                case "water":
+                    madeRecipe.basePlantvarient = plantA.seeds.waterCost > plantB.seeds.waterCost ? plantB : plantA;
+                    madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
+                    madeRecipe.varientModifier = VarientModifier.LessWater;
+                    madeRecipe.waterCostMultiplier = plantA.seeds.waterCost > plantB.seeds.waterCost
+                    ? plantA.seeds.waterCost / plantB.seeds.waterCost
+                    : plantB.seeds.waterCost / plantA.seeds.waterCost; //10, 5 should be 0.5
+                    break;
+                case "yield":
+                    madeRecipe.basePlantvarient = plantA.harvestYield < plantB.harvestYield ? plantB : plantA;
+                    madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
+                    madeRecipe.varientModifier = VarientModifier.MoreYield;
+                    madeRecipe.bonusYield = plantA.harvestYield < plantB.harvestYield
+                   ? plantB.harvestYield
+                   : plantA.harvestYield;
+                    break;
+                case "money":
+                    madeRecipe.basePlantvarient = plantA.sellPrice < plantB.sellPrice ? plantB : plantA;
+                    madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
+                    madeRecipe.varientModifier = VarientModifier.MoreMoney;
+                    madeRecipe.sellPriceMultiplier = plantA.seeds.growthTime < plantB.sellPrice
+                    ? plantB.sellPrice / plantA.sellPrice
+                    : plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
+                    break;
+                case "grow":
+                    madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantB : plantA;
+                    madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
+                    madeRecipe.varientModifier = VarientModifier.FastGrow;
+                    madeRecipe.growthMultipler = plantA.seeds.growthTime > plantB.seeds.growthTime
+                    ? plantB.seeds.growthTime / plantA.seeds.growthTime
+                    : plantA.seeds.growthTime / plantB.seeds.growthTime; //example plant has 2 and 1, should be 1,5
+                    break;
+            }
+        }
+
+        return madeRecipe;
+
     }
     private string GetHelpfulFailureFeedback(PlantData a, PlantData b)
     {
