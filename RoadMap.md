@@ -110,8 +110,7 @@ Tasks:
 - You can delete tools DONE
 - UI overlay (?) I forgot, so done!
 
-# 7. Add crop experimentation and alchemy NEXT
-
+# 7. Add crop experimentation and alchemy DONE
 - Decide how crop combinations should work. DONE
 - Create a system for defining combinations. DONE
 - Add a way to combine or experiment with crops. DONE
@@ -121,20 +120,43 @@ Tasks:
 - 2 Types of experiment results: New species, and New types. DONE
 - Recipe book DONE
 - To get more of the new crop, use the recipe book/ crafting menu seperate from experimenting DONE
-- Make sure combinations aren't completely random or impossible to figure out. KINDA
+- Make sure combinations aren't completely random or impossible to figure out. I think DONE
 - New species are like pumpkins, turnips DONE
 - New types are like orange turnips or modified turnips with quicker grow time SCRAPPED
-- A lot should be procedural NEXT
+- A lot should be procedural DONE
+
+# Playtester feedback P2
+
+- Scroll wheel for inventory
+- Gold doesnt match between Overlay and shop 
+- Duplicate shop items (Fixed)
+- Input number at shop
+- Inventory count wraps DONE
+- Tutorial needed
+- ADD LEEK
+- Shop should not shop selling items before unlocked
+- Inventory shift click
+- Sort Modes, value, quantity, type, date etc.
+- UI overlaps in recipe book.
+- Experiment tab gets cluttered aswell
+- Journal reports incorrect discovered amounts
+- You cannot sell modified crops..
+- You cannot experiment to types with modified crops 
+- 
+
+(Maybe make shop sell window based on inventory instead of a list)
 
 # 8. Expand the world
 
-- Make hack club Readme (Next)
+- Icon for crop modifier
+- Combined crops should go to output, not inv first
+- Make hack club Readme (DONE, for a bit)
 - More content needed, (feedback)
 - Pause menu, DONE
 - Goals are needed.
 - Story
 - I want to make a massive tree graph of all plants, multiple combinations can give same result,
-- Hint for Journal items, like BuyInShop or a sweet veggetable
+- Hint for Journal items, like BuyInShop or a sweet veggetable DONE
 - Make tile store water amount, not just binary (could be another mutation) DONE 
 - Create the world layout.
 - Add more areas to explore.
@@ -169,15 +191,21 @@ Tasks:
 - Test saving and loading in different situations. DONE
 - Fix bugs and awkward interactions. NEEDS MORE TESTING
 - Balance crop growth times and harvest amounts. DONE, BUT NEEDS TESTING
-- Make sure the game doesn't lose progress unexpectedly. HSOULD BE DONE
+- Make sure the game doesn't lose progress unexpectedly. SHOULD BE DONE
 
+# Actually Finishing
+
+- Main Menu
+- Itch.io Page
+- Finalize README
+- 
 # What I want the first playable version to include
 
 - A working grid and farm. DONE
 - Mouse-based tile selection. DONE
 - Tilling and watering. DONE
 - Planting and harvesting. DONE
-- A few different crops. DONE Needs art
+- A few different crops. DONE
 - Crops that grow over real time. DONE
 - A working inventory. DONE
 - Basic crop definitions. DONE

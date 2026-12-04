@@ -7608,9 +7608,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c600663316e84e5c97e04b83d6ccfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotBarSlot
-  function: 5
+  function: 8
   data: {fileID: 0}
-  sprite: {fileID: -1836950383047586972, guid: 792596465cb47938c80e0fb7a4dac933, type: 3}
+  sprite: {fileID: 0}
   index: 0
   count: {fileID: 1241909005}
 --- !u!1 &428505464
@@ -12157,9 +12157,9 @@ RectTransform:
   - {fileID: 301053344}
   m_Father: {fileID: 1365478785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 31, y: -8}
   m_SizeDelta: {x: 62, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &637158112
@@ -17718,9 +17718,9 @@ RectTransform:
   m_Father: {fileID: 162500087}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -7, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1112968094
 MonoBehaviour:
@@ -18359,7 +18359,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 7.1900024, y: -0.000034283432}
-  m_SizeDelta: {x: -7.8099976, y: 0}
+  m_SizeDelta: {x: -7.8099976, y: 10}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1209603762
 MonoBehaviour:
@@ -23041,7 +23041,7 @@ RectTransform:
   m_Father: {fileID: 2035702941}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -24081,9 +24081,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c600663316e84e5c97e04b83d6ccfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HotBarSlot
-  function: 6
+  function: 8
   data: {fileID: 0}
-  sprite: {fileID: -4672112968413162530, guid: 792596465cb47938c80e0fb7a4dac933, type: 3}
+  sprite: {fileID: 0}
   index: 0
   count: {fileID: 823105218}
 --- !u!1 &1561138636
@@ -325812,7 +325812,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1729752472
 RectTransform:
   m_ObjectHideFlags: 0
@@ -331007,9 +331007,9 @@ RectTransform:
   - {fileID: 144678472}
   m_Father: {fileID: 1365478785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 99, y: -8}
   m_SizeDelta: {x: 62, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2083113474

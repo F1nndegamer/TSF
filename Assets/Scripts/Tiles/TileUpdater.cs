@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 using UnityEngine.Categorization;
@@ -30,11 +31,11 @@ public class TileUpdater : MonoBehaviour
     public List<HotBarSlot> barslots = new();
     private HotBarSlot activeBarSlot;
     private readonly HashSet<int> hiddenHotbarSlots = new();
+    private int selectedSlotIndex = 0;
     void Start()
     {
         InputManager.instance.SelectHotbarSlot += SelectTool;
         InputManager.instance.MoveToInv += MoveToInv;
-
 
         foreach (Transform child in hotBaritemParent)
         {
@@ -58,12 +59,27 @@ public class TileUpdater : MonoBehaviour
     {
         Mouse mouse = Mouse.current;
 
+
+        if (mouse != null)
+        {
+            float scroll = mouse.scroll.ReadValue().y;
+            if (scroll != 0)
+            {
+                int currentIndex = activeBarSlot != null
+                    ? activeBarSlot.transform.GetSiblingIndex()
+                    : selectedSlotIndex;
+
+                int direction = scroll > 0 ? -1 : 1;
+                int nextIndex = (currentIndex + direction + hotBaritemParent.childCount)
+                                % hotBaritemParent.childCount;
+                SelectTool(nextIndex + 1);
+            }
+        }
         if (mouse == null || !mouse.leftButton.isPressed)
         {
             lastTilePosition = new Vector3Int(int.MinValue, int.MinValue);
             return;
         }
-
         Vector3Int currentPosition = GameManager.MousePosition;
 
         if (currentPosition == lastTilePosition)
@@ -118,7 +134,7 @@ public class TileUpdater : MonoBehaviour
         invIndex = invIndex == 0 ? 9 : invIndex - 1;
         if (invIndex < 0 || invIndex >= hotBarContainerParent.childCount || invIndex >= hotBaritemParent.childCount)
             return;
-
+        selectedSlotIndex = invIndex;
         foreach (Transform child in hotBarContainerParent)
             child.GetComponent<Image>().sprite = inActiveSprite;
 
@@ -253,7 +269,7 @@ public class TileUpdater : MonoBehaviour
                     }
                 }
             }
-        
+
             slotImage.sprite = barslot.sprite;
             if (barslot.sprite == null)
             {
