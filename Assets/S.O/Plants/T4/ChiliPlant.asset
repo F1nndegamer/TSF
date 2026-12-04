@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: 'High-heat alchemy crop '
+  journalHint: Intense taste meets intense taste.
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 17063fc1a2945687a8228b654b395fea, type: 2}
   sellPrice: 55

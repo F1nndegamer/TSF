@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Earthy root hybrid
+  journalHint: Hmm, what would you do with a carrot and a Turnip?
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 5f0bb3ac2b8388b3bbc98b335819bec7, type: 2}
   sellPrice: 18

@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Heavy high-value autumn crop
+  journalHint: 'Gold like the sun and with a tasty vegetable. '
   harvestYield: 2
   seeds: {fileID: 11400000, guid: f4c80c16a1081bd29b037e7355eedf19, type: 2}
   sellPrice: 68

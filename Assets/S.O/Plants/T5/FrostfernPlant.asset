@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Chill-infused frond
+  journalHint: This is a really fresh plant.
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 77c6c3669810be44bb1b88c127454bac, type: 2}
   sellPrice: 88

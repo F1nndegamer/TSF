@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Fastest crop, quick cycles
+  journalHint: Take a look in the shop!
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 637bda2e22ea550a2ad731fa3b2705fe, type: 2}
   sellPrice: 5

@@ -145,8 +145,8 @@ public class Journal : MonoBehaviour
             previewIcon.color = new Color(0.18f, 0.11f, 0.08f, 0.85f);
             titleText.text = "???";
             statsText.text = "Grow: ??? | Yield: ???";
-            descriptionText.text = "Undiscovered plant. Plant more or Experiment :eyes:";
-        }
+            descriptionText.text = selectedCrop.journalHint;
+        };
     }
     #region SaveSystem
     private PlantData GetCropById(string id)

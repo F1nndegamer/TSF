@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Herb bridge crop
+  journalHint: 'Kinda reminds me of... A red onion? I dont know '
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 9cda17930058302c29e13d6734329a37, type: 2}
   sellPrice: 19

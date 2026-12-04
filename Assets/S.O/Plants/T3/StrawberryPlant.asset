@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Sweet berry hybrid
+  journalHint: Wow! A golden carrot
   harvestYield: 3
   seeds: {fileID: 11400000, guid: 153f13d2cf6abd738afa6f81c48441d1, type: 2}
   sellPrice: 36

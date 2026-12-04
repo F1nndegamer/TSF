@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Savory bulb base
+  journalHint: 2 Ground crops, make this plant
   harvestYield: 2
   seeds: {fileID: 11400000, guid: b3f7ddffcd03641ac8efe3009b7d99ae, type: 2}
   sellPrice: 16

@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Sun and moon condensed into living crystal.
+  journalHint: Its spicy! And... orange ig?
   harvestYield: 1
   seeds: {fileID: 11400000, guid: 5df25445d37ddd405ae89a219aff4ed8, type: 2}
   sellPrice: 145

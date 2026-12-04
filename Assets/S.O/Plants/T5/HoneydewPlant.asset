@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Sweet nectar melon
+  journalHint: Fresh and sweet!
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 0fd43e1db06374274b73330bf820df6c, type: 2}
   sellPrice: 92

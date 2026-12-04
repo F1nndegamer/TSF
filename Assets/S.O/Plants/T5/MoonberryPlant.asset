@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Nocturnal rare berry
+  journalHint: Round like the moon, and sweet like berries
   harvestYield: 2
   seeds: {fileID: 11400000, guid: b4489924dcb4d5403948c60bbcd5a66f, type: 2}
   sellPrice: 95

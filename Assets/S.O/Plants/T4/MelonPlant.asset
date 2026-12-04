@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Juicy high-value fruit
+  journalHint: This plant needs a really sweet, and a yellow crop
   harvestYield: 1
   seeds: {fileID: 11400000, guid: 656fc465cbbf6dcb586485f663f44fa2, type: 2}
   sellPrice: 62

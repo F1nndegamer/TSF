@@ -11,7 +11,9 @@ public class PlantData : ScriptableObject
     public Location location = Location.Inventory;
     public int HotBarSlot = -1;
     [TextArea(5, 15)]
-    public String plantDetails;
+    public string plantDetails;
+    [TextArea(5, 15)]
+    public string journalHint;
     public int harvestYield = 2;
     public SeedData seeds;
     public int sellPrice;

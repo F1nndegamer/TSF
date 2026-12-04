@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Rich purple hybrid
+  journalHint: Purple is kinda red right? And this tastes like salad IMO
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 1df6b49010c133a0dab2f11683be982e, type: 2}
   sellPrice: 52

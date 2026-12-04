@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Fast staple, low risk
+  journalHint: Take a look in the shop!
   harvestYield: 2
   seeds: {fileID: 11400000, guid: aeab14ea71b938f5f9c91659c811bac7, type: 2}
   sellPrice: 4

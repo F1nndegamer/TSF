@@ -17,6 +17,7 @@ MonoBehaviour:
   location: 0
   HotBarSlot: -1
   plantDetails: Spicy bright hybrid
+  journalHint: You need some redness, and something with a good taste
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 699e1cf55777b94d1abe3b32613e7300, type: 2}
   sellPrice: 30
