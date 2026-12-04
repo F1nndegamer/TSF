@@ -127,9 +127,9 @@ Tasks:
 
 # Playtester feedback P2
 
-- Scroll wheel for inventory
-- Gold doesnt match between Overlay and shop 
-- Duplicate shop items (Fixed)
+- Scroll wheel for inventory  DONE
+- Gold doesnt match between Overlay and shop DONE
+- Duplicate shop items DONE
 - Input number at shop
 - Inventory count wraps DONE
 - Tutorial needed

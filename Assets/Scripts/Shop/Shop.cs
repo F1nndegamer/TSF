@@ -93,10 +93,10 @@ public class Shop : MonoBehaviour
         RefreshMoneyUI();
         RebuildList();
 
-        if(listContentParent.childCount > 0)
+        if (listContentParent.childCount > 0)
         {
             ShopItemRow firstRow = listContentParent.GetChild(0).GetComponent<ShopItemRow>();
-            if(firstRow != null)
+            if (firstRow != null)
                 SelectItem(firstRow.data);
             else
                 ClearDetails();
@@ -110,10 +110,10 @@ public class Shop : MonoBehaviour
         Quantity = 1;
         SelectedItem = null;
         RebuildList();
-        if(listContentParent.childCount > 0)
+        if (listContentParent.childCount > 0)
         {
             ShopItemRow firstRow = listContentParent.GetChild(0).GetComponent<ShopItemRow>();
-            if(firstRow != null)
+            if (firstRow != null)
             {
                 firstRow.RowButton.onClick.Invoke();
                 return;
@@ -277,5 +277,7 @@ public class Shop : MonoBehaviour
         string formatted = GameManager.Money.ToString("D3") + "g";
         if (moneyText != null)
             moneyText.text = formatted;
+
+        Inventory.instance.RefreshMoney();
     }
 }
