@@ -160,6 +160,7 @@ public class MouseToGrid : MonoBehaviour
         else
             Cursor.visible = ShowMouse;
     }
+
     void OnDisable()
     {
         ClearTile();

@@ -243,8 +243,6 @@ public class ExperimentManager : MonoBehaviour
             return;
         }
 
-        Inventory.instance.RemovePlant(usedA, 1);
-        Inventory.instance.RemovePlant(usedB, 1);
 
         PlantData resultPlant = matched.resultType == ExperimentResultType.NewSpecies ? matched.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(matched);
 
@@ -255,6 +253,12 @@ public class ExperimentManager : MonoBehaviour
             RebuildCropPicker();
             return;
         }
+        
+        ClearSlot(true);
+        ClearSlot(false);
+        Inventory.instance.RemovePlant(usedA, 1);
+        Inventory.instance.RemovePlant(usedB, 1);
+
         bool isNewRecipe = unlockedRecipes.Add(matched);
         Inventory.instance.AddSeeds(resultPlant, 1);
 
@@ -306,89 +310,84 @@ public class ExperimentManager : MonoBehaviour
         growValue /= growthTimeThreshokd;
 
         //Now I have 4 floats and i need to determine which one is the highest.
-        Dictionary<float, string> values = new Dictionary<float, string>();
 
-        values.Add(waterValue, "water");
-        values.Add(yieldValue, "yield");
-        values.Add(moneyValue, "money");
-        values.Add(growValue, "grow");
-
-        float highestValue = -1;
-        foreach (var kvp in values)
-        {
-            if (kvp.Key > highestValue)
-                highestValue = kvp.Key;
-        }
         string modifier;
-        if (values.TryGetValue(highestValue, out modifier))
+        float highestValue = Mathf.Max(waterValue, yieldValue, moneyValue, growValue);
+        if (highestValue == waterValue)
+            modifier = "water";
+        else if (highestValue == yieldValue)
+            modifier = "yield";
+        else if (highestValue == moneyValue)
+            modifier = "money";
+        else
+            modifier = "grow";
+
+            
+        // switch (modifier)
+        // {
+        //     case "water":
+        //         madeRecipe.basePlantvarient = plantA.seeds.waterCost < plantB.seeds.waterCost ? plantB : plantA;
+        //         madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
+        //         madeRecipe.varientModifier = VarientModifier.LessWater;
+        //         madeRecipe.waterCostMultiplier = 0.75f;
+        //         break;
+        //     case "yield":
+        //         madeRecipe.basePlantvarient = plantA.harvestYield > plantB.harvestYield ? plantB : plantA;
+        //         madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
+        //         madeRecipe.varientModifier = VarientModifier.MoreYield;
+        //         madeRecipe.bonusYield = Random.Range(0, 2) == 0 ? 1 : 2;
+        //         break;
+        //     case "money":
+        //         madeRecipe.basePlantvarient = plantA.sellPrice > plantB.sellPrice ? plantB : plantA;
+        //         madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
+        //         madeRecipe.varientModifier = VarientModifier.MoreMoney;
+        //         madeRecipe.sellPriceMultiplier = 1.45f;
+        //         break;
+        //     case "grow":
+        //         madeRecipe.basePlantvarient = plantA.seeds.growthTime < plantB.seeds.growthTime ? plantB : plantA;
+        //         madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
+        //         madeRecipe.varientModifier = VarientModifier.FastGrow;
+        //         madeRecipe.growthMultipler = 0.75f;
+        //         break;
+        // }
+        //Different approach, instead give the other plant the better quality
+        switch (modifier)
         {
-            // switch (modifier)
-            // {
-            //     case "water":
-            //         madeRecipe.basePlantvarient = plantA.seeds.waterCost < plantB.seeds.waterCost ? plantB : plantA;
-            //         madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
-            //         madeRecipe.varientModifier = VarientModifier.LessWater;
-            //         madeRecipe.waterCostMultiplier = 0.75f;
-            //         break;
-            //     case "yield":
-            //         madeRecipe.basePlantvarient = plantA.harvestYield > plantB.harvestYield ? plantB : plantA;
-            //         madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
-            //         madeRecipe.varientModifier = VarientModifier.MoreYield;
-            //         madeRecipe.bonusYield = Random.Range(0, 1) == 0 ? 1 : 2;
-            //         break;
-            //     case "money":
-            //         madeRecipe.basePlantvarient = plantA.sellPrice > plantB.sellPrice ? plantB : plantA;
-            //         madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
-            //         madeRecipe.varientModifier = VarientModifier.MoreMoney;
-            //         madeRecipe.sellPriceMultiplier = 1.45f;
-            //         break;
-            //     case "grow":
-            //         madeRecipe.basePlantvarient = plantA.seeds.growthTime < plantB.seeds.growthTime ? plantB : plantA;
-            //         madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
-            //         madeRecipe.varientModifier = VarientModifier.FastGrow;
-            //         madeRecipe.growthMultipler = 0.75f;
-            //         break;
-            // }
-            //Different approach, instead give the other plant the better quality
-            switch (modifier)
-            {
-                case "water":
-                    madeRecipe.basePlantvarient = plantA.seeds.waterCost > plantB.seeds.waterCost ? plantB : plantA;
-                    madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
-                    madeRecipe.varientModifier = VarientModifier.LessWater;
-                    madeRecipe.waterCostMultiplier = plantA.seeds.waterCost > plantB.seeds.waterCost
-                    ? plantA.seeds.waterCost / plantB.seeds.waterCost
-                    : plantB.seeds.waterCost / plantA.seeds.waterCost; //10, 5 should be 0.5
-                    break;
-                case "yield":
-                    madeRecipe.basePlantvarient = plantA.harvestYield < plantB.harvestYield ? plantB : plantA;
-                    madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
-                    madeRecipe.varientModifier = VarientModifier.MoreYield;
-                    madeRecipe.bonusYield = plantA.harvestYield < plantB.harvestYield
-                   ? plantB.harvestYield
-                   : plantA.harvestYield;
-                    break;
-                case "money":
-                    madeRecipe.basePlantvarient = plantA.sellPrice < plantB.sellPrice ? plantB : plantA;
-                    madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
-                    madeRecipe.varientModifier = VarientModifier.MoreMoney;
-                    madeRecipe.sellPriceMultiplier = plantA.seeds.growthTime < plantB.sellPrice
-                    ? plantB.sellPrice / plantA.sellPrice
-                    : plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
-                    break;
-                case "grow":
-                    madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantB : plantA;
-                    madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
-                    madeRecipe.varientModifier = VarientModifier.FastGrow;
-                    madeRecipe.growthMultipler = plantA.seeds.growthTime > plantB.seeds.growthTime
-                    ? plantB.seeds.growthTime / plantA.seeds.growthTime
-                    : plantA.seeds.growthTime / plantB.seeds.growthTime; //example plant has 2 and 1, should be 1,5
-                    break;
-            }
+            case "water":
+                madeRecipe.basePlantvarient = plantA.seeds.waterCost > plantB.seeds.waterCost ? plantB : plantA;
+                madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
+                madeRecipe.varientModifier = VarientModifier.LessWater;
+                madeRecipe.waterCostMultiplier = plantA.seeds.waterCost > plantB.seeds.waterCost
+                ? plantA.seeds.waterCost / plantB.seeds.waterCost
+                : plantB.seeds.waterCost / plantA.seeds.waterCost; //10, 5 should be 0.5
+                break;
+            case "yield":
+                madeRecipe.basePlantvarient = plantA.harvestYield < plantB.harvestYield ? plantB : plantA;
+                madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
+                madeRecipe.varientModifier = VarientModifier.MoreYield;
+                madeRecipe.bonusYield = plantA.harvestYield < plantB.harvestYield
+               ? plantB.harvestYield
+               : plantA.harvestYield;
+                break;
+            case "money":
+                madeRecipe.basePlantvarient = plantA.sellPrice < plantB.sellPrice ? plantB : plantA;
+                madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
+                madeRecipe.varientModifier = VarientModifier.MoreMoney;
+                madeRecipe.sellPriceMultiplier = plantA.sellPrice < plantB.sellPrice
+                ? plantB.sellPrice / plantA.sellPrice
+                : plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
+                break;
+            case "grow":
+                madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantB : plantA;
+                madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
+                madeRecipe.varientModifier = VarientModifier.FastGrow;
+                madeRecipe.growthMultipler = plantA.seeds.growthTime > plantB.seeds.growthTime
+                ? plantB.seeds.growthTime / plantA.seeds.growthTime
+                : plantA.seeds.growthTime / plantB.seeds.growthTime; //example plant has 2 and 1, should be 1,5
+                break;
         }
 
         return madeRecipe;
-
     }
     private string GetHelpfulFailureFeedback(PlantData a, PlantData b)
     {

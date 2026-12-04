@@ -47,6 +47,10 @@ public class Recipe : ScriptableObject
     {
         return (a == IngredientA && b == IngredientB) || (a == IngredientB && b == IngredientA);
     }
+    public bool halfMatches(PlantData a, PlantData b)
+    {
+        return a == IngredientA || b == IngredientB || a == IngredientB || b == IngredientA;
+    }
     #region SaveStystem
     public string GetSaveId()
     {

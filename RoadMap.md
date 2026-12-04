@@ -44,7 +44,7 @@ Now that the grid works, I can start making the actual farm.
 - Give the player the correct amount of produce after harvesting. DONE 
 - Make sure harvested crops leave the soil in the correct state. DONE
 
-The first crop will be the turnip: Kinda done IG
+The first crop will be the turnip: DONE
 
 - Growth time: 24 seconds.
 - Growth stages: 6.
@@ -123,7 +123,7 @@ Tasks:
 - To get more of the new crop, use the recipe book/ crafting menu seperate from experimenting DONE
 - Make sure combinations aren't completely random or impossible to figure out. KINDA
 - New species are like pumpkins, turnips DONE
-- New types are like orange turnips or modified turnips with quicker grow time NEED ART
+- New types are like orange turnips or modified turnips with quicker grow time SCRAPPED
 - A lot should be procedural NEXT
 
 # 8. Expand the world
