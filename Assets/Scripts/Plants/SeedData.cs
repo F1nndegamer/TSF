@@ -15,7 +15,7 @@ public class SeedData : ScriptableObject
     public float waterCost;
     public Sprite seedinventorySprite;
     [TextArea(5, 15)]
-    public String seedDetails;
+    public string seedDetails;
     public int buyPrice = 1;
 }
 

@@ -432,25 +432,26 @@ public class ExperimentManager : MonoBehaviour
         for (int i = recipeListParent.childCount - 1; i >= 0; i--)
         {
             GameObject oldRow = recipeListParent.GetChild(i).gameObject;
-            oldRow.SetActive(false);
             Destroy(recipeListParent.GetChild(i).gameObject);
         }
         foreach (Recipe recipe in unlockedRecipes)
         {
-            GameObject row = Instantiate(recipeRowPrefab, recipeListParent);
-            TextMeshProUGUI label = row.GetComponentInChildren<TextMeshProUGUI>();
-            Button btn = row.GetComponentInChildren<Button>();
-            Debug.Log(btn == null);
-            Debug.Log(label == null);
+            GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);
+            RecipeRow row = rowObj.GetComponent<RecipeRow>();
+
             string costStr = recipe.craftCropCostA + "x " + (recipe.IngredientA ? recipe.IngredientA.plantName : "None") + " + " +
                             recipe.craftCostCostB + "x " + (recipe.IngredientB ? recipe.IngredientB.plantName : "None");
 
             PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
-            label.text = result.plantName + costStr;
-            if (btn != null)
+
+            row.titleText.text = result.plantName;
+            row.recipeText.text = costStr;
+
+            row.image.sprite = result.seeds.seedinventorySprite;
+            if (row.btn != null)
             {
                 Recipe captured = recipe;
-                btn.onClick.AddListener(() =>
+                row.btn.onClick.AddListener(() =>
                 {
                     CraftFromRecipeBook(captured);
                     RebuildRecipeBook();

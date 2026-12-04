@@ -545,6 +545,7 @@ GameObject:
   - component: {fileID: 8322002865513921957}
   - component: {fileID: 9091795154228739699}
   - component: {fileID: 2631422785600462964}
+  - component: {fileID: 2888123278261007997}
   m_Layer: 5
   m_Name: Recipe
   m_TagString: Untagged
@@ -559,7 +560,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7617748957800282458}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -613,6 +614,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2888123278261007997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7617748957800282458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01e70e48b85863fd97a9a1492283b64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeRow
+  btn: {fileID: 1751735676989610526}
+  titleText: {fileID: 1542048769000657070}
+  recipeText: {fileID: 2977262716566958422}
+  image: {fileID: 4522643254216425796}
 --- !u!1 &9187184775306321434
 GameObject:
   m_ObjectHideFlags: 0
