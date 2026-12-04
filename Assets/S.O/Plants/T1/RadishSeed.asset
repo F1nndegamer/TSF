@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 94a0e4f861adaf006a8847d2eb8f1d72, type: 2}
   waterCost: 0.8
   seedinventorySprite: {fileID: 2126179495, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
-  seedDetails: 
+  seedDetails: Fastest crop, quick cycles
   buyPrice: 6

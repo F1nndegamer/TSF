@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3e0760a6b5ddbd9f9bdf942507fe2a31, type: 2}
   waterCost: 1.3
   seedinventorySprite: {fileID: 361189614, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
-  seedDetails: 
+  seedDetails: Sweet pale root
   buyPrice: 1

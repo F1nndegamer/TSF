@@ -9,6 +9,7 @@ public class PlantManager : MonoBehaviour
     public static PlantManager instance;
     public Tilemap plantTileMap;
     private Dictionary<Vector3Int, PlantInstance> plants = new();
+    public bool debugPlants;
 
     void Awake()
     {
@@ -72,17 +73,19 @@ public class PlantManager : MonoBehaviour
                 continue;
 
             plant.growthProgress += Time.deltaTime;
-            int newstage = Mathf.Clamp(Mathf.FloorToInt(plant.growthProgress / plant.data.seeds.growthTime * plant.data.seeds.growStages.Length), 0, plant.data.seeds.growStages.Length - 1);
+
+            float growthTime = debugPlants ? 0.0001f : plant.data.seeds.growthTime;
+            int newstage = Mathf.Clamp(Mathf.FloorToInt(plant.growthProgress / growthTime * plant.data.seeds.growStages.Length - 1), 0, plant.data.seeds.growStages.Length - 1);
             if (newstage != plant.currentStage)
             {
                 float water = plant.data.seeds.waterCost / plant.data.seeds.growStages.Length; ;
                 TileManager.instance.UnWaterTile(position, water);
                 plant.currentStage = newstage;
                 plantTileMap.SetTile(position, plant.data.seeds.growStages[newstage]);
-                if (plant.IsFullyGrown())
-                {
-                    TileManager.instance.AlarmTile(position);
-                }
+            }
+            if (plant.IsFullyGrown())
+            {
+                TileManager.instance.AlarmTile(position);
             }
         }
     }

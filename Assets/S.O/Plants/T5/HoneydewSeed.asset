@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8f9ede129b3cd53a9917b5123671eedd, type: 2}
   waterCost: 2.1
   seedinventorySprite: {fileID: -1308472414, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
-  seedDetails: 
+  seedDetails: Sweet nectar melon
   buyPrice: 1

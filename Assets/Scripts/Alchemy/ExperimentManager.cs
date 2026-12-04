@@ -243,7 +243,6 @@ public class ExperimentManager : MonoBehaviour
             return;
         }
 
-
         PlantData resultPlant = matched.resultType == ExperimentResultType.NewSpecies ? matched.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(matched);
 
         if (resultPlant == null)
@@ -253,7 +252,7 @@ public class ExperimentManager : MonoBehaviour
             RebuildCropPicker();
             return;
         }
-        
+
         ClearSlot(true);
         ClearSlot(false);
         Inventory.instance.RemovePlant(usedA, 1);
@@ -289,6 +288,7 @@ public class ExperimentManager : MonoBehaviour
     }
     private Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
     {
+        if (plantA == plantB) return null;
         Recipe madeRecipe = ScriptableObject.CreateInstance<Recipe>();
         madeRecipe.resultType = ExperimentResultType.NewTypeVarient;
 
@@ -322,7 +322,7 @@ public class ExperimentManager : MonoBehaviour
         else
             modifier = "grow";
 
-            
+
         // switch (modifier)
         // {
         //     case "water":
@@ -350,6 +350,7 @@ public class ExperimentManager : MonoBehaviour
         //         madeRecipe.growthMultipler = 0.75f;
         //         break;
         // }
+
         //Different approach, instead give the other plant the better quality
         switch (modifier)
         {
@@ -362,12 +363,12 @@ public class ExperimentManager : MonoBehaviour
                 : plantB.seeds.waterCost / plantA.seeds.waterCost; //10, 5 should be 0.5
                 break;
             case "yield":
-                madeRecipe.basePlantvarient = plantA.harvestYield < plantB.harvestYield ? plantB : plantA;
+                madeRecipe.basePlantvarient = plantA.harvestYield > plantB.harvestYield ? plantB : plantA;
                 madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.MoreYield;
                 madeRecipe.bonusYield = plantA.harvestYield < plantB.harvestYield
-               ? plantB.harvestYield
-               : plantA.harvestYield;
+               ? plantB.harvestYield - plantA.harvestYield
+               : plantA.harvestYield - plantB.harvestYield;
                 break;
             case "money":
                 madeRecipe.basePlantvarient = plantA.sellPrice < plantB.sellPrice ? plantB : plantA;
@@ -378,7 +379,7 @@ public class ExperimentManager : MonoBehaviour
                 : plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
                 break;
             case "grow":
-                madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantB : plantA;
+                madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantA : plantB;
                 madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.FastGrow;
                 madeRecipe.growthMultipler = plantA.seeds.growthTime > plantB.seeds.growthTime

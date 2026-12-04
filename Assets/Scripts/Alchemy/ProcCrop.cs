@@ -12,17 +12,17 @@ public class ProcCrop : MonoBehaviour
     public PlantData GetOrCreateVarient(Recipe recipe)
     {
         PlantData source = recipe.basePlantvarient != null ? recipe.basePlantvarient : recipe.resultingSpecies;
-        if(source == null) return null;
+        if (source == null) return null;
 
         string key = recipe.GetSaveId() + "_" + source.name + "_" + (int)recipe.varientModifier;
-        if(generatedCache.TryGetValue(key, out PlantData cached) && cached != null)
+        if (generatedCache.TryGetValue(key, out PlantData cached) && cached != null)
             return cached;
 
         PlantData varient = ScriptableObject.Instantiate(source);
         varient.name = key;
         varient.HotBarSlot = -1;
         varient.location = Location.Inventory;
-        if(varient.seeds != null)
+        if (varient.seeds != null)
         {
             SeedData seedClone = ScriptableObject.Instantiate(varient.seeds);
             seedClone.name = key + "_Seed";
@@ -37,7 +37,7 @@ public class ProcCrop : MonoBehaviour
         List<string> notes = new();
         var mods = recipe.varientModifier;
 
-        if((mods & VarientModifier.FastGrow) != 0 && varient.seeds != null)
+        if ((mods & VarientModifier.FastGrow) != 0 && varient.seeds != null)
         {
             varient.seeds.growthTime = Mathf.Max(1f, Mathf.Round(varient.seeds.growthTime * recipe.growthMultipler));
             notes.Add("faster growth");
@@ -60,8 +60,9 @@ public class ProcCrop : MonoBehaviour
         }
         string modSummary = notes.Count > 0 ? " (" + string.Join(", ", notes) + ")" : "";
         varient.plantDetails = source.plantDetails + modSummary;
+        varient.seeds.seedDetails = source.seeds.seedDetails + modSummary;
 
         generatedCache[key] = varient;
         return varient;
-    }    
+    }
 }

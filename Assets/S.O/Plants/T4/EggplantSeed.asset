@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3e0eec1688dfdd5c0af53143b53ad3eb, type: 2}
   waterCost: 1.7
   seedinventorySprite: {fileID: 320348834, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
-  seedDetails: 
+  seedDetails: Rich purple hybrid
   buyPrice: 1

@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c15f3d6727ac5a9529c1a272205473ab, type: 2}
   waterCost: 2.5
   seedinventorySprite: {fileID: 897805614, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
-  seedDetails: 
+  seedDetails: Signature endgame blossom
   buyPrice: 1
