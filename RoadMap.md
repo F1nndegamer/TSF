@@ -142,7 +142,7 @@ Tasks:
 - Journal reports incorrect discovered amounts
 - You cannot sell modified crops..
 - You cannot experiment to types with modified crops 
-- 
+- Display always swift
 
 (Maybe make shop sell window based on inventory instead of a list)
 
@@ -198,7 +198,7 @@ Tasks:
 - Main Menu
 - Itch.io Page
 - Finalize README
-- 
+
 # What I want the first playable version to include
 
 - A working grid and farm. DONE

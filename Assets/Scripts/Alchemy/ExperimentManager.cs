@@ -29,11 +29,13 @@ public class ExperimentManager : MonoBehaviour
 
     public PlantData slotA;
     public PlantData slotB;
+    public PlantData slotC;
     public Image slotAIcon;
     public Image SlotBIcon;
+    public Image SlotCIcon;
     public Button slotAButton;
     public Button slotBButton;
-    public Image resultPreviewIcon;
+    public Button slotCButton;
     public Sprite unknownResultSprite;
     public TextMeshProUGUI feedbackText;
     public Button combineButton;
@@ -69,9 +71,11 @@ public class ExperimentManager : MonoBehaviour
         if (recipeTab != null)
             recipeTab.onClick.AddListener(() => SwitchSubTab(showRecipeBook: true));
         if (slotAButton != null)
-            slotAButton.onClick.AddListener(() => ClearSlot(isSlotA: true));
+            slotAButton.onClick.AddListener(() => ClearSlot(1));
         if (slotBButton != null)
-            slotBButton.onClick.AddListener(() => ClearSlot(isSlotA: false));
+            slotBButton.onClick.AddListener(() => ClearSlot(2));
+        if (slotCButton != null)
+            slotCButton.onClick.AddListener(() => ClearSlot(3));
         if (experimentPanel != null) experimentPanel.SetActive(false);
 
         InputManager.instance.ToggleExperiment += ToggleExperiment;
@@ -86,6 +90,10 @@ public class ExperimentManager : MonoBehaviour
             RebuildCropPicker();
             RefreshSlotsUI();
         }
+        else
+        {
+            ClearAllSlots();
+        }
     }
     public void SetExperimentOpen(bool open)
     {
@@ -99,6 +107,7 @@ public class ExperimentManager : MonoBehaviour
         }
         else
         {
+            ClearAllSlots();
             UIManager.instance.ClosePanel(UIPanel.Experiment);
         }
     }
@@ -168,25 +177,31 @@ public class ExperimentManager : MonoBehaviour
         else
             slotB = plata;
 
-        if (resultPreviewIcon != null)
+        RefreshSlotsUI();
+        RebuildCropPicker();
+    }
+    public void ClearSlot(int slot)
+    {
+        if (slot == 1)
+            slotA = null;
+        else if (slot == 2)
+            slotB = null;
+        else if (slot == 3)
         {
-            resultPreviewIcon.sprite = unknownResultSprite;
-            resultPreviewIcon.enabled = unknownResultSprite != null;
+            if (slotC != null) Inventory.instance.AddSeeds(slotC, 1);
+            slotC = null;
         }
         RefreshSlotsUI();
         RebuildCropPicker();
     }
-    public void ClearSlot(bool isSlotA)
+    public void ClearAllSlots()
     {
-        if (isSlotA)
-            slotA = null;
-        else
-            slotB = null;
-
-        if (resultPreviewIcon != null)
+        slotA = null;
+        slotB = null;
+        if (slotC != null)
         {
-            resultPreviewIcon.sprite = unknownResultSprite;
-            resultPreviewIcon.enabled = unknownResultSprite != null;
+            Inventory.instance.AddSeeds(slotC, 1);
+            slotC = null;
         }
         RefreshSlotsUI();
         RebuildCropPicker();
@@ -205,7 +220,20 @@ public class ExperimentManager : MonoBehaviour
             SlotBIcon.color = SlotBIcon.enabled ? Color.white : Color.clear;
             if (SlotBIcon.enabled) SlotBIcon.sprite = slotB.inventorySprite;
         }
-        combineButton.interactable = (slotA != null && slotB != null);
+        combineButton.interactable = slotA != null && slotB != null;
+
+        SlotCIcon.sprite = unknownResultSprite;
+
+        if (!combineButton.interactable) //If both arent filled, set to null
+        {
+            SlotCIcon.sprite = null;
+        }
+        if (slotC != null) //If SlotC has plantData, always use that
+        {
+            SlotCIcon.sprite = slotC.seeds.seedinventorySprite;
+        }
+        SlotCIcon.enabled = SlotCIcon.sprite != null;
+        SlotCIcon.color = SlotCIcon.enabled ? Color.white : Color.clear;
     }
     public void TryCombine()
     {
@@ -253,16 +281,14 @@ public class ExperimentManager : MonoBehaviour
             return;
         }
 
-        ClearSlot(true);
-        ClearSlot(false);
+        ClearSlot(1);
+        ClearSlot(2);
         Inventory.instance.RemovePlant(usedA, 1);
         Inventory.instance.RemovePlant(usedB, 1);
 
         bool isNewRecipe = unlockedRecipes.Add(matched);
-        Inventory.instance.AddSeeds(resultPlant, 1);
+        slotC = resultPlant;
 
-        resultPreviewIcon.enabled = true;
-        resultPreviewIcon.sprite = resultPlant.inventorySprite;
         string Label = matched.resultType == ExperimentResultType.NewSpecies ? "New Species" : "New Type";
         SetFeedback(isNewRecipe ? "Success! Unlocked " + Label + ": " + resultPlant.plantName : "Combined again into " + resultPlant.plantName);
         RefreshSlotsUI();
@@ -358,7 +384,7 @@ public class ExperimentManager : MonoBehaviour
                 madeRecipe.basePlantvarient = plantA.seeds.waterCost > plantB.seeds.waterCost ? plantB : plantA;
                 madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.LessWater;
-                madeRecipe.waterCostMultiplier = plantA.seeds.waterCost > plantB.seeds.waterCost
+                madeRecipe.waterCostMultiplier = plantA.seeds.waterCost < plantB.seeds.waterCost
                 ? plantA.seeds.waterCost / plantB.seeds.waterCost
                 : plantB.seeds.waterCost / plantA.seeds.waterCost; //10, 5 should be 0.5
                 break;
