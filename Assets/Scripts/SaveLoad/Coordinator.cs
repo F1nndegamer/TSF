@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
 public class Coordinator : MonoBehaviour
 {
@@ -7,12 +8,24 @@ public class Coordinator : MonoBehaviour
 
     public List<Recipe> allRecipe = new();
     private HashSet<Recipe> unlockedRecipes = new();
+    [SerializeField] private float autoSaveInterval = 30f;
+    private float autoSaveTimer;
     void Awake()
     {
         instance = this;
     }
-    private void Start()
+    void Update()
     {
+        autoSaveTimer += Time.unscaledDeltaTime;
+        if (autoSaveTimer >= autoSaveInterval)
+        {
+            autoSaveTimer = 0f;
+            AutoSave();
+        }
+    }
+    private IEnumerator Start()
+    {
+        yield return null;
         LoadGameIfExists();
     }
     public void LoadGameIfExists()
@@ -60,8 +73,34 @@ public class Coordinator : MonoBehaviour
         if (recipe != null)
             unlockedRecipes.Add(recipe);
     }
+    public void AutoSave()
+    {
+        SaveData data = new SaveData
+        {
+            money = GameManager.Money,
+            inventory = Inventory.instance.ExportSaveSlots(),
+            tiles = TileManager.instance.ExportTileSaves(),
+            discoveredCropIds = Journal.instance.GetDiscoveredIds(),
+            unlockedRecipeIds = Coordinator.instance.GetUnlockedRecipeIds()
+        };
+        SaveSystem.Save(data);
+    }
     public bool IsRecipeUnlocked(Recipe recipe)
     {
         return recipe != null && unlockedRecipes.Contains(recipe);
+    }
+    void OnApplicationPause(bool pause)
+    {
+        if (pause)
+            AutoSave();
+    }
+    void OnApplicationFocus(bool focus)
+    {
+        if (!focus)
+            AutoSave();
+    }
+    void OnApplicationQuit()
+    {
+        AutoSave();
     }
 }

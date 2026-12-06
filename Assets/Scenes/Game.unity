@@ -929,7 +929,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coordinator
   allRecipe:
-  - {fileID: 11400000, guid: 6a64dfd9d4d58bbf3afed5c64649e77f, type: 2}
+  - {fileID: 11400000, guid: 8f73bc8158feec9b49f2c65ddcb65448, type: 2}
+  - {fileID: 11400000, guid: b19784425c3b928c5b135388a298b33b, type: 2}
+  - {fileID: 11400000, guid: 91039c4932c1f07c1a949548bfc5d663, type: 2}
+  - {fileID: 11400000, guid: 807be11374a5eff3dad9705f4174010d, type: 2}
+  - {fileID: 11400000, guid: faac04b8733e40822b949df66c1e1e9e, type: 2}
+  - {fileID: 11400000, guid: bc935d1757bf2e0c1a8ea4b3dcf1ec00, type: 2}
+  - {fileID: 11400000, guid: 79d8082a19437c7a1947ae6918295382, type: 2}
+  - {fileID: 11400000, guid: 99c7f629e28ca63e2bde08e239c933e2, type: 2}
+  - {fileID: 11400000, guid: 40d545e4c559d46379b3ce876c7f26c7, type: 2}
+  - {fileID: 11400000, guid: 48854239eaca036f693c3c1a59d1d4e8, type: 2}
+  - {fileID: 11400000, guid: 389b68c0f95b5fef794b310bf6b5081a, type: 2}
+  - {fileID: 11400000, guid: c870fedba926c4c16a4beb858aceb690, type: 2}
+  - {fileID: 11400000, guid: 01f80e771e6c29cfd817280f3587c621, type: 2}
+  - {fileID: 11400000, guid: a357b02ec8805651590cbf6b8e76eddd, type: 2}
+  - {fileID: 11400000, guid: c61b35f8934b9eab28c6dc883ad33279, type: 2}
+  - {fileID: 11400000, guid: 81daf6a5db288af9c88ba96bd03ff303, type: 2}
+  - {fileID: 11400000, guid: 356a9b09b4f545492ba4e3bd1a28ce29, type: 2}
+  - {fileID: 11400000, guid: 173e126479070b47eac7b23a1dda1bc0, type: 2}
+  - {fileID: 11400000, guid: 11a7ecb94bf3c8fb493218527ca0d8ca, type: 2}
+  - {fileID: 11400000, guid: fd685f36f57ec4d46a50e65d121033aa, type: 2}
+  - {fileID: 11400000, guid: a9841a02f7ce5a46b95e8371e0c252af, type: 2}
+  - {fileID: 11400000, guid: 5876c1c9415b73518a6ab470cbb128f0, type: 2}
+  - {fileID: 11400000, guid: 84419ebb1954c2e4fbe87f7fa1566263, type: 2}
+  - {fileID: 11400000, guid: 845fa47d615713d51ae44fc2ec1723c3, type: 2}
+  autoSaveInterval: 30
 --- !u!1 &49986442
 GameObject:
   m_ObjectHideFlags: 0
@@ -9499,8 +9523,36 @@ MonoBehaviour:
   inactiveContainer: {fileID: 21300000, guid: c5dfaa05c18f27150b60d7cef44d067d, type: 3}
   clsoeButton: {fileID: 14491438}
   allPlants:
-  - {fileID: 11400000, guid: 20e4f9cda39432effb01b9559ec53386, type: 2}
-  - {fileID: 11400000, guid: 0c5ee2ec015383e90bfcb37abc903d28, type: 2}
+  - {fileID: 11400000, guid: ca0d4369cad08273195e897becc0f973, type: 2}
+  - {fileID: 11400000, guid: 9a6fb8e1d9f21c646995f8ec6aab7adf, type: 2}
+  - {fileID: 11400000, guid: 57888ee44bfcd38fe8761252dbc0241d, type: 2}
+  - {fileID: 11400000, guid: 8fbfefe57eb5f38948a96753b2d76b82, type: 2}
+  - {fileID: 11400000, guid: f6072dd5a16805a7b88684bb850ff6c8, type: 2}
+  - {fileID: 11400000, guid: 1fd506f10dcd93ae283cc5fdcc49f9c7, type: 2}
+  - {fileID: 11400000, guid: b188c6005ebde532ebfaeae68c5e184f, type: 2}
+  - {fileID: 11400000, guid: 0f721670e639c4134a47d8ab0fd224d4, type: 2}
+  - {fileID: 11400000, guid: 795b9e7647e648f75bb4bc1b99d29a4c, type: 2}
+  - {fileID: 11400000, guid: 01b5a8551b7944615b3c46391aa0810a, type: 2}
+  - {fileID: 11400000, guid: 5edab4bda75747831ae83a4d35a698a5, type: 2}
+  - {fileID: 11400000, guid: f59d256a911ad9fb2b053b8a9f180a11, type: 2}
+  - {fileID: 11400000, guid: 8798bb82523334c9b946aa908f7509da, type: 2}
+  - {fileID: 11400000, guid: ee5645d0d6dd454ff8dac7774b439607, type: 2}
+  - {fileID: 11400000, guid: ddf75d6d4359f9101b09b9d24768d336, type: 2}
+  - {fileID: 11400000, guid: 3213bab7347b5b1c78521c9617dfdc23, type: 2}
+  - {fileID: 11400000, guid: acb8dee4eaa78c2ed8524888c9b191a6, type: 2}
+  - {fileID: 11400000, guid: 779e182ce22593943adad4046a30fd51, type: 2}
+  - {fileID: 11400000, guid: ef6d44e01e81fcc46a0e15647576a5d1, type: 2}
+  - {fileID: 11400000, guid: c53f6952b85b289bb921247455c40ed1, type: 2}
+  - {fileID: 11400000, guid: 40080566d439a21398fcd82e1d71355d, type: 2}
+  - {fileID: 11400000, guid: 206a3623010c740fd88a4faf03094198, type: 2}
+  - {fileID: 11400000, guid: 99126ad31e16c1a34a0a37eac8d772df, type: 2}
+  - {fileID: 11400000, guid: a4af17be245571a5da980ada42bd0ce2, type: 2}
+  - {fileID: 11400000, guid: 74d6eaa6fc0ebb5a6bc6b7c241f6c225, type: 2}
+  - {fileID: 11400000, guid: 3d763d392ce6bfe2da1ba97b86056d37, type: 2}
+  - {fileID: 11400000, guid: 1a2120242d4971f6abd361401b72d817, type: 2}
+  - {fileID: 11400000, guid: 0a31021960f4abd4eb57a4d80f684074, type: 2}
+  - {fileID: 11400000, guid: bee353ad2cae55dccaf9446c5c90888c, type: 2}
+  - {fileID: 11400000, guid: 618c68cdbcaa18e7cae397fb4b28a1c0, type: 2}
   SelectedSeeds: 0
   SelectedPlantData: {fileID: 0}
 --- !u!1 &499147098

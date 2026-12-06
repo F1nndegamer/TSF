@@ -12,10 +12,12 @@ public class SaveData
     public List<string> unlockedRecipeIds = new();
 }
 [System.Serializable]
-public struct InventorySlotSave
+public class InventorySlotSave
 {
     public string itemId;
     public int count;
+    public int slotIndex = -1;
+    public int hotbarSlot = -1;
 }
 [System.Serializable]
 public struct FarmTileSave

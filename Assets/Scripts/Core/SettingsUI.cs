@@ -182,7 +182,6 @@ public class SettingsUI : MonoBehaviour
     {
         InputManager.instance.ResetBinding();
         RefreshAllHotkeys();
-        SaveSystem.Reset(); //Testing
         SetStatus("Controlls reset to default");
     }
     public void LoadGeneralSettings()
@@ -197,7 +196,6 @@ public class SettingsUI : MonoBehaviour
 
         Screen.fullScreen = savedFullscreen;
         MouseToGrid.Instance.RelativeMovement = savedMouseMode;
-        Coordinator.instance.LoadGameIfExists();
         RefreshFullscreenLabel();
         RefreshMouseMode();
     }
@@ -235,15 +233,7 @@ public class SettingsUI : MonoBehaviour
     }
     private void OnSaveGameClicked()
     {
-        SaveData data = new SaveData
-        {
-            money = GameManager.Money,
-            inventory = Inventory.instance.ExportSaveSlots(),
-            tiles = TileManager.instance.ExportTileSaves(),
-            discoveredCropIds = Journal.instance.GetDiscoveredIds(),
-            unlockedRecipeIds = Coordinator.instance.GetUnlockedRecipeIds()
-        };
-        SaveSystem.Save(data);
+        Coordinator.instance.AutoSave();
         SetStatus("Saved!");
     }
     private void OnLoadGameClicked()
