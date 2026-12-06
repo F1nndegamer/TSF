@@ -1,12 +1,9 @@
 
-using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
-using JetBrains.Annotations;
 public enum Tabs
 {
     All,
@@ -164,27 +161,6 @@ public class Inventory : MonoBehaviour
         }
 
     }
-    private void SellPlants(PlantData data)
-    {
-        int amount = TryGetPlant(data);
-        if (amount <= 0)
-            return;
-        GameManager.Money += amount * data.sellPrice;
-        SetPlant(data, 0);
-        RefreshMoney();
-    }
-
-    private void BuySeeds(PlantData data)
-    {
-        if (data.seeds.buyPrice <= 0)
-            return;
-        int amount = GameManager.Money / data.seeds.buyPrice;
-        if (amount <= 0)
-            return;
-        AddSeeds(data, amount);
-        GameManager.Money -= amount * data.seeds.buyPrice;
-        RefreshMoney();
-    }
     public void RefreshMoney()
     {
         string formatted = GameManager.Money.ToString("D3");
@@ -209,6 +185,7 @@ public class Inventory : MonoBehaviour
     {
         if (entry.data == null || GetItemCount(entry) <= 0)
             return false;
+
         if (entry.isSeed)
         {
             if (currentTab != Tabs.All && currentTab != Tabs.Seeds)
@@ -219,13 +196,15 @@ public class Inventory : MonoBehaviour
         {
             if (currentTab != Tabs.All && currentTab != Tabs.Plants)
                 return false;
-            return entry.data.seeds.location == Location.Inventory;
+            return entry.data.location == Location.Inventory;
         }
     }
+
     private void SyncOrder()
     {
         int maxSlots = containerParent != null ? containerParent.childCount : 0;
         if (maxSlots <= 0) return;
+
         if (slotOrder.Count != maxSlots)
         {
             var resized = new List<InventorySlotEntry>(maxSlots);
@@ -238,11 +217,12 @@ public class Inventory : MonoBehaviour
             if (!IsEntryAllowed(slotOrder[i]))
                 slotOrder[i] = default;
         }
+
         HashSet<(PlantData, bool)> present = new();
         for (int i = 0; i < slotOrder.Count; i++)
         {
-            if (!IsEntryAllowed(slotOrder[i]))
-                slotOrder[i] = default;
+            if (slotOrder[i].data != null)
+                present.Add((slotOrder[i].data, slotOrder[i].isSeed));
         }
         void AppendMissing<T>(Dictionary<T, int> dict, bool isSeed) where T : PlantData
         {
@@ -251,6 +231,7 @@ public class Inventory : MonoBehaviour
                 if (kvp.Key == null || kvp.Value <= 0) continue;
                 var candidate = new InventorySlotEntry(kvp.Key, isSeed);
                 if (!IsEntryAllowed(candidate)) continue;
+                if (present.Contains((kvp.Key, isSeed))) continue;
 
                 int emptyId = slotOrder.FindIndex(e => e.data == null);
                 if (emptyId >= 0)
@@ -317,18 +298,39 @@ public class Inventory : MonoBehaviour
     {
         if (!UIManager.instance.IsOpen(UIPanel.Inventory))
             return;
+        if (index < 0 || index >= TileUpdater.instance.barslots.Count)
+            return;
+        bool shiftPressed = Keyboard.current != null &&
+            (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
+
+        if (shiftPressed)
+        {
+            if (isHoldingItem)
+                CancelItemHeld();
+
+            var slot = TileUpdater.instance.barslots[index];
+            if (slot != null && slot.data != null)
+            {
+                if (slot.function == Function.Seeds)
+                    MoveSeedToInv(slot.data);
+                else if (slot.function == Function.Plant)
+                    MovePlantToInv(slot.data);
+            }
+            return;
+        }
         if (!isHoldingItem)
             TileUpdater.instance.SelectTool(index + 1);
+
         if (isHoldingItem)
         {
             PlaceHeldItemInHotbar(index);
             return;
         }
-        if (TileUpdater.instance == null || index < 0 || index >= TileUpdater.instance.barslots.Count)
-            return;
+
         var barslots = TileUpdater.instance.barslots[index];
         if (barslots == null || barslots.data == null)
             return;
+
         bool isSeed = barslots.function == Function.Seeds;
         Sprite sprite = barslots.sprite != null
             ? barslots.sprite
@@ -368,21 +370,29 @@ public class Inventory : MonoBehaviour
     public void OnInventorySlotClicked(int index)
     {
         SelectSlot(index);
+        Debug.Log("01 Slot selected");
 
-        if (index <= 0 || index >= slotData.Count || !slotData[index].HasValue)
+        if (index < 0 || index >= slotData.Count)
             return;
+        Debug.Log("02 SlotData checks passed");
+        bool shiftPressed = Keyboard.current != null &&
+            (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
 
-        if (Keyboard.current.leftShiftKey.isPressed)
+        if (shiftPressed)
         {
+            if (!slotData[index].HasValue)
+                return;
+
             if (isHoldingItem)
                 CancelItemHeld();
+
             var clicked = slotData[index].Value;
             bool isSeed = clicked.category == Tabs.Seeds;
             PlantData data = clicked.data;
 
             if (isSeed)
             {
-                if (data.location == Location.hotBar)
+                if (data.seeds.location == Location.hotBar)
                     MoveSeedToInv(data);
                 else
                     MoveSeedToHotBar(data);
@@ -396,12 +406,15 @@ public class Inventory : MonoBehaviour
             }
             return;
         }
+        Debug.Log("03Shift not pressed");
         if (isHoldingItem)
         {
+            Debug.Log("04Moving to inventory");
             PlaceHeldItemInInventorySlot(index);
             return;
         }
-
+        if (!slotData[index].HasValue)
+            return;
         var picked = slotData[index].Value;
 
         isHoldingItem = true;
@@ -444,15 +457,23 @@ public class Inventory : MonoBehaviour
             CancelItemHeld();
             return;
         }
+        Debug.Log("11PlantData not null");
         if (heldFromInvSlot < 0)
         {
+
+            Debug.Log("12Holding from hotbar");
             if (heldIsSeed)
             {
+
+                Debug.Log("13Holding seed");
                 int oldHotbar = heldFromHotbarSlot >= 0 ? heldFromHotbarSlot : heldPlantData.seeds.HotBarSlot;
                 heldPlantData.seeds.location = Location.Inventory;
                 heldPlantData.seeds.HotBarSlot = -1;
                 if (oldHotbar >= 0 && oldHotbar < TileUpdater.instance.barslots.Count)
+                {
+                    Debug.Log("14Clearing old slot");
                     TileUpdater.instance.barslots[oldHotbar].ClearSlot();
+                }
             }
             else
             {
@@ -463,14 +484,14 @@ public class Inventory : MonoBehaviour
                     TileUpdater.instance.barslots[oldHotbar].ClearSlot();
             }
         }
-        if (targetindex >= 0 && targetindex < slotData.Count)
+        if (targetindex >= 0 && targetindex < slotOrder.Count)
         {
             InventorySlotEntry movedEntry = new InventorySlotEntry(heldPlantData, heldIsSeed);
             InventorySlotEntry previousAtTarget = slotOrder[targetindex];
 
             slotOrder[targetindex] = movedEntry;
 
-            if (heldFromInvSlot >= 0 && heldFromInvSlot < slotData.Count && heldFromInvSlot != targetindex)
+            if (heldFromInvSlot >= 0 && heldFromInvSlot < slotOrder.Count && heldFromInvSlot != targetindex)
             {
                 slotOrder[heldFromInvSlot] = previousAtTarget;
             }
@@ -486,8 +507,9 @@ public class Inventory : MonoBehaviour
             return;
         if (TileUpdater.instance == null || hotbarIndex < 0 || hotbarIndex >= TileUpdater.instance.barslots.Count)
             return;
-        if (!TileUpdater.instance.GetEmptySlots().Contains(hotbarIndex))
-            return;
+
+        bool isSameSlot = heldFromHotbarSlot == hotbarIndex;
+
         int previousSlot = heldIsSeed
             ? (heldFromHotbarSlot >= 0 ? heldFromHotbarSlot : (heldPlantData.seeds.location == Location.hotBar ? heldPlantData.seeds.HotBarSlot : -1))
             : (heldFromHotbarSlot >= 0 ? heldFromHotbarSlot : (heldPlantData.location == Location.hotBar ? heldPlantData.HotBarSlot : -1));
@@ -496,7 +518,7 @@ public class Inventory : MonoBehaviour
         {
             TileUpdater.instance.barslots[previousSlot].ClearSlot();
         }
-        if (TileUpdater.instance.barslots[hotbarIndex].data != heldPlantData)
+        if (!isSameSlot && TileUpdater.instance.barslots[hotbarIndex].data != heldPlantData)
         {
             ReleaseHotbarSlotItem(hotbarIndex);
         }
@@ -517,7 +539,7 @@ public class Inventory : MonoBehaviour
             TileUpdater.instance.barslots[hotbarIndex].data = heldPlantData;
             TileUpdater.instance.barslots[hotbarIndex].sprite = heldPlantData.inventorySprite;
         }
-
+        TileUpdater.instance.SetHotbarSlotHidden(hotbarIndex, false);
         ClearHeldState();
         TileUpdater.instance.DrawHotBar();
         InitialiseInv();
@@ -732,6 +754,7 @@ public class Inventory : MonoBehaviour
         TileUpdater.instance.barslots[position].function = Function.Seeds;
         TileUpdater.instance.barslots[position].data = data;
         TileUpdater.instance.barslots[position].sprite = data.seeds.seedinventorySprite;
+        TileUpdater.instance.DrawHotBar();
         InitialiseInv();
     }
     public void MovePlantToHotBar(PlantData data)
@@ -746,6 +769,7 @@ public class Inventory : MonoBehaviour
         TileUpdater.instance.barslots[position].function = Function.Plant;
         TileUpdater.instance.barslots[position].data = data;
         TileUpdater.instance.barslots[position].sprite = data.inventorySprite;
+        TileUpdater.instance.DrawHotBar();
         InitialiseInv();
     }
     public void MoveSeedToInv(PlantData data)
