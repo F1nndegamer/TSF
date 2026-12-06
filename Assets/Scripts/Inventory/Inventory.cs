@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
+using JetBrains.Annotations;
 public enum Tabs
 {
     All,
@@ -12,6 +14,7 @@ public enum Tabs
     Seeds,
     Other,
 }
+
 public class Inventory : MonoBehaviour
 {
     public TextMeshProUGUI moneyText;
@@ -44,7 +47,7 @@ public class Inventory : MonoBehaviour
     public PlantData SelectedPlantData;
     private List<(string details, Tabs category, PlantData data)?> slotData = new();
     private List<InventoryItem> slotItems = new();
-
+    private List<InventorySlotEntry> slotOrder = new();
     private int InvSelected;
 
     private bool isHoldingItem;
@@ -187,6 +190,81 @@ public class Inventory : MonoBehaviour
         string formatted = GameManager.Money.ToString("D3");
         moneyText.text = formatted + "g";
     }
+    private struct InventorySlotEntry
+    {
+        public PlantData data;
+        public bool isSeed;
+        public InventorySlotEntry(PlantData data, bool isSeed)
+        {
+            this.data = data;
+            this.isSeed = isSeed;
+        }
+    }
+    private int GetItemCount(InventorySlotEntry entry)
+    {
+        if (entry.data == null) return 0;
+        return entry.isSeed ? TryGetSeeds(entry.data) : TryGetPlant(entry.data);
+    }
+    private bool IsEntryAllowed(InventorySlotEntry entry)
+    {
+        if (entry.data == null || GetItemCount(entry) <= 0)
+            return false;
+        if (entry.isSeed)
+        {
+            if (currentTab != Tabs.All && currentTab != Tabs.Seeds)
+                return false;
+            return entry.data.seeds != null && entry.data.seeds.location == Location.Inventory;
+        }
+        else
+        {
+            if (currentTab != Tabs.All && currentTab != Tabs.Plants)
+                return false;
+            return entry.data.seeds.location == Location.Inventory;
+        }
+    }
+    private void SyncOrder()
+    {
+        int maxSlots = containerParent != null ? containerParent.childCount : 0;
+        if (maxSlots <= 0) return;
+        if (slotOrder.Count != maxSlots)
+        {
+            var resized = new List<InventorySlotEntry>(maxSlots);
+            for (int i = 0; i < maxSlots; i++)
+                resized.Add(i < slotOrder.Count ? slotOrder[i] : default);
+            slotOrder = resized;
+        }
+        for (int i = 0; i < slotOrder.Count; i++)
+        {
+            if (!IsEntryAllowed(slotOrder[i]))
+                slotOrder[i] = default;
+        }
+        HashSet<(PlantData, bool)> present = new();
+        for (int i = 0; i < slotOrder.Count; i++)
+        {
+            if (!IsEntryAllowed(slotOrder[i]))
+                slotOrder[i] = default;
+        }
+        void AppendMissing<T>(Dictionary<T, int> dict, bool isSeed) where T : PlantData
+        {
+            foreach (var kvp in dict)
+            {
+                if (kvp.Key == null || kvp.Value <= 0) continue;
+                var candidate = new InventorySlotEntry(kvp.Key, isSeed);
+                if (!IsEntryAllowed(candidate)) continue;
+
+                int emptyId = slotOrder.FindIndex(e => e.data == null);
+                if (emptyId >= 0)
+                {
+                    slotOrder[emptyId] = candidate;
+                    present.Add((kvp.Key, isSeed));
+                }
+            }
+        }
+        if (currentTab == Tabs.All || currentTab == Tabs.Seeds)
+            AppendMissing(seeds, true);
+        if (currentTab == Tabs.All || currentTab == Tabs.Plants)
+            AppendMissing(plants, false);
+    }
     public void InitialiseInv()
     {
         for (int i = activeSlots.Count - 1; i >= 0; i--)
@@ -201,47 +279,28 @@ public class Inventory : MonoBehaviour
         slotData.Clear();
         slotItems.Clear();
 
-        List<(string details, Tabs category, PlantData data, int count, Sprite sprite)> entries = new();
-        void CollectEntries<T>(Dictionary<T, int> dictionary, Tabs itemCatagory) where T : PlantData
-        {
-            if (currentTab != Tabs.All && currentTab != itemCatagory)
-                return;
-            foreach (var kvp in dictionary)
-            {
-                if (kvp.Value <= 0) continue;
-                if (itemCatagory == Tabs.Seeds) if (kvp.Key.seeds.location != Location.Inventory) continue;
-                if (itemCatagory == Tabs.Plants) if (kvp.Key.location != Location.Inventory) continue;
-
-                string details = itemCatagory == Tabs.Seeds ? kvp.Key.seeds.seedDetails : kvp.Key.plantDetails;
-                Sprite sprite = itemCatagory == Tabs.Seeds ? kvp.Key.seeds.seedinventorySprite : kvp.Key.inventorySprite;
-                entries.Add((details, itemCatagory, kvp.Key, kvp.Value, sprite));
-            }
-        }
-        if (currentTab == Tabs.All || currentTab == Tabs.Seeds)
-        {
-            CollectEntries(seeds, Tabs.Seeds);
-        }
-        if (currentTab == Tabs.All || currentTab == Tabs.Plants)
-        {
-            CollectEntries(plants, Tabs.Plants);
-        }
+        SyncOrder();
 
         for (int i = 0; i < containerParent.childCount; i++)
         {
             Transform slotContainer = containerParent.GetChild(i);
-            if (i < entries.Count)
+            InventorySlotEntry entry = i < slotOrder.Count ? slotOrder[i] : default;
+
+            if (entry.data != null)
             {
-                var entry = entries[i];
+                int count = GetItemCount(entry);
+                string details = entry.isSeed ? entry.data.seeds.seedDetails : entry.data.plantDetails;
+
+                Sprite sprite = entry.isSeed ? entry.data.seeds.seedinventorySprite : entry.data.inventorySprite;
+
                 GameObject slotObj = Instantiate(slotPrefab, slotContainer);
-                // slotObj.transform.localPosition = Vector3.zero;
-                // slotObj.transform.localScale = Vector3.one;
 
                 activeSlots.Add(slotObj);
-                slotData.Add((entry.details, entry.category, entry.data));
+                slotData.Add((details, entry.isSeed ? Tabs.Seeds : Tabs.Plants, entry.data));
 
                 InventoryItem item = slotObj.GetComponent<InventoryItem>();
-                item.countText.text = entry.count.ToString();
-                item.Sprite.sprite = entry.sprite;
+                item.countText.text = count.ToString();
+                item.Sprite.sprite = sprite;
                 item.Sprite.gameObject.SetActive(true);
                 slotItems.Add(item);
             }
@@ -309,46 +368,73 @@ public class Inventory : MonoBehaviour
     public void OnInventorySlotClicked(int index)
     {
         SelectSlot(index);
-        if (!isHoldingItem)
+
+        if (index <= 0 || index >= slotData.Count || !slotData[index].HasValue)
+            return;
+
+        if (Keyboard.current.leftShiftKey.isPressed)
         {
-            if (index < 0 || index >= slotData.Count || !slotData[index].HasValue)
-                return;
+            if (isHoldingItem)
+                CancelItemHeld();
             var clicked = slotData[index].Value;
-            isHoldingItem = true;
-            heldPlantData = clicked.data;
-            heldIsSeed = clicked.category == Tabs.Seeds;
-            heldFromInvSlot = index;
+            bool isSeed = clicked.category == Tabs.Seeds;
+            PlantData data = clicked.data;
 
-            InventoryItem itemView = slotItems[index];
-            heldSprite = itemView != null ? itemView.Sprite.sprite : null;
-            if (itemView != null && itemView.Sprite != null)
+            if (isSeed)
             {
-                itemView.Sprite.gameObject.SetActive(false);
+                if (data.location == Location.hotBar)
+                    MoveSeedToInv(data);
+                else
+                    MoveSeedToHotBar(data);
             }
-            if (dragCurorImage != null)
+            else
             {
-                RectTransform sourceRect = itemView.Sprite.rectTransform;
-                RectTransform cursorRect = dragCurorImage.rectTransform;
-
-                Vector3[] corners = new Vector3[4];
-                sourceRect.GetWorldCorners(corners);
-
-                float width = Vector3.Distance(corners[0], corners[3]);
-                float height = Vector3.Distance(corners[0], corners[1]);
-
-                cursorRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
-                cursorRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
-                dragCurorImage.sprite = heldSprite;
-                dragCurorImage.gameObject.SetActive(heldSprite != null);
-                if (Pointer.current != null)
-                {
-                    MoveDragCursor();
-                }
+                if (data.location == Location.hotBar)
+                    MovePlantToInv(data);
+                else
+                    MovePlantToHotBar(data);
             }
+            return;
         }
-        else
+        if (isHoldingItem)
         {
             PlaceHeldItemInInventorySlot(index);
+            return;
+        }
+
+        var picked = slotData[index].Value;
+
+        isHoldingItem = true;
+        heldPlantData = picked.data;
+        heldIsSeed = picked.category == Tabs.Seeds;
+        heldFromInvSlot = index;
+
+        InventoryItem itemView = slotItems[index];
+        heldSprite = itemView != null ? itemView.Sprite.sprite : null;
+
+        if (itemView != null && itemView.Sprite != null)
+        {
+            itemView.Sprite.gameObject.SetActive(false);
+        }
+        if (dragCurorImage != null && itemView != null && itemView.Sprite != null)
+        {
+            RectTransform sourceRect = itemView.Sprite.rectTransform;
+            RectTransform cursorRect = dragCurorImage.rectTransform;
+
+            Vector3[] corners = new Vector3[4];
+            sourceRect.GetWorldCorners(corners);
+
+            float width = Vector3.Distance(corners[0], corners[3]);
+            float height = Vector3.Distance(corners[0], corners[1]);
+
+            cursorRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            cursorRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            dragCurorImage.sprite = heldSprite;
+            dragCurorImage.gameObject.SetActive(heldSprite != null);
+            if (Pointer.current != null)
+            {
+                MoveDragCursor();
+            }
         }
     }
     private void PlaceHeldItemInInventorySlot(int targetindex)
@@ -379,16 +465,14 @@ public class Inventory : MonoBehaviour
         }
         if (targetindex >= 0 && targetindex < slotData.Count)
         {
-            var existingAtTarget = slotData[targetindex];
-            slotData[targetindex] = (
-                heldIsSeed ? heldPlantData.seeds.seedDetails : heldPlantData.plantDetails,
-                heldIsSeed ? Tabs.Seeds : Tabs.Plants,
-                heldPlantData
-            );
+            InventorySlotEntry movedEntry = new InventorySlotEntry(heldPlantData, heldIsSeed);
+            InventorySlotEntry previousAtTarget = slotOrder[targetindex];
+
+            slotOrder[targetindex] = movedEntry;
 
             if (heldFromInvSlot >= 0 && heldFromInvSlot < slotData.Count && heldFromInvSlot != targetindex)
             {
-                slotData[heldFromInvSlot] = existingAtTarget;
+                slotOrder[heldFromInvSlot] = previousAtTarget;
             }
         }
 
@@ -402,7 +486,7 @@ public class Inventory : MonoBehaviour
             return;
         if (TileUpdater.instance == null || hotbarIndex < 0 || hotbarIndex >= TileUpdater.instance.barslots.Count)
             return;
-        if(!TileUpdater.instance.GetEmptySlots().Contains(hotbarIndex))
+        if (!TileUpdater.instance.GetEmptySlots().Contains(hotbarIndex))
             return;
         int previousSlot = heldIsSeed
             ? (heldFromHotbarSlot >= 0 ? heldFromHotbarSlot : (heldPlantData.seeds.location == Location.hotBar ? heldPlantData.seeds.HotBarSlot : -1))
@@ -474,6 +558,8 @@ public class Inventory : MonoBehaviour
     }
     private void ClearHeldState()
     {
+        if (heldFromHotbarSlot >= 0)
+            TileUpdater.instance.SetHotbarSlotHidden(heldFromHotbarSlot, false);
         isHoldingItem = false;
         heldPlantData = null;
         heldIsSeed = false;
@@ -485,10 +571,8 @@ public class Inventory : MonoBehaviour
             dragCurorImage.sprite = null;
             dragCurorImage.gameObject.SetActive(false);
         }
-        if (heldFromHotbarSlot >= 0)
-            TileUpdater.instance.SetHotbarSlotHidden(heldFromHotbarSlot, false);
         TileUpdater.instance.ClearHiddenHotbarSlots();
-    } 
+    }
     public void SelectSlot(int index)
     {
         if (containerParent == null || containerParent.childCount == 0)
@@ -585,7 +669,7 @@ public class Inventory : MonoBehaviour
     public void AddSeeds(PlantData data, int amount)
     {
         seeds.TryGetValue(data, out int current);
-        if(current <= 0)
+        if (current <= 0)
         {
             data.seeds.location = Location.Inventory;
         }
@@ -635,7 +719,7 @@ public class Inventory : MonoBehaviour
         }
         return -1;
     }
-
+    #region Movement
     public void MoveSeedToHotBar(PlantData data)
     {
         if (data.seeds.location == Location.hotBar)
@@ -687,16 +771,17 @@ public class Inventory : MonoBehaviour
         TileUpdater.instance.DrawHotBar();
         InitialiseInv();
     }
+    #endregion
     #region SaveSystem
     public PlantData GetPlantById(string id)
     {
-        if(string.IsNullOrEmpty(id)) return null;
-        if(plantLookup == null)
+        if (string.IsNullOrEmpty(id)) return null;
+        if (plantLookup == null)
         {
             plantLookup = new Dictionary<string, PlantData>();
-            foreach(var plant in allPlants)
+            foreach (var plant in allPlants)
             {
-                if(plant != null && !plantLookup.ContainsKey(plant.name))
+                if (plant != null && !plantLookup.ContainsKey(plant.name))
                     plantLookup[plant.name] = plant;
             }
         }
@@ -707,9 +792,9 @@ public class Inventory : MonoBehaviour
     {
         var list = new List<InventorySlotSave>();
 
-        foreach(var kvp in seeds)
+        foreach (var kvp in seeds)
         {
-            if(kvp.Key != null && kvp.Value > 0)
+            if (kvp.Key != null && kvp.Value > 0)
             {
                 list.Add(new InventorySlotSave
                 {
@@ -718,9 +803,9 @@ public class Inventory : MonoBehaviour
                 });
             }
         }
-        foreach(var kvp in plants)
+        foreach (var kvp in plants)
         {
-            if(kvp.Key != null && kvp.Value > 0)
+            if (kvp.Key != null && kvp.Value > 0)
             {
                 list.Add(new InventorySlotSave
                 {
@@ -736,36 +821,36 @@ public class Inventory : MonoBehaviour
         seeds.Clear();
         plants.Clear();
 
-        if(savedSlots != null)
+        if (savedSlots != null)
         {
-            foreach(var slot in savedSlots)
+            foreach (var slot in savedSlots)
             {
-                if(string.IsNullOrEmpty(slot.itemId) || slot.count <= 0) continue;
+                if (string.IsNullOrEmpty(slot.itemId) || slot.count <= 0) continue;
 
-                if(slot.itemId.StartsWith("seed:"))
+                if (slot.itemId.StartsWith("seed:"))
                 {
                     PlantData data = GetPlantById(slot.itemId.Substring(5));
-                    if(data != null)
+                    if (data != null)
                     {
                         seeds[data] = slot.count;
-                        if(data.seeds != null && data.seeds.location != Location.hotBar)
+                        if (data.seeds != null && data.seeds.location != Location.hotBar)
                             data.seeds.location = Location.Inventory;
                     }
                 }
-                else if(slot.itemId.StartsWith("plant:"))
+                else if (slot.itemId.StartsWith("plant:"))
                 {
                     PlantData data = GetPlantById(slot.itemId.Substring(6));
-                    if(data != null)
+                    if (data != null)
                     {
                         plants[data] = slot.count;
-                        if(data.location != Location.hotBar)
+                        if (data.location != Location.hotBar)
                             data.location = Location.Inventory;
                     }
                 }
             }
         }
         RefreshMoney();
-        if(UIManager.instance.IsOpen(UIPanel.Inventory))
+        if (UIManager.instance.IsOpen(UIPanel.Inventory))
             InitialiseInv();
         else
             TileUpdater.instance.DrawHotBar();
