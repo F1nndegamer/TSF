@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
+using Unity.VectorGraphics;
+using UnityEngine.SceneManagement;
 
 public class Coordinator : MonoBehaviour
 {
@@ -84,6 +86,13 @@ public class Coordinator : MonoBehaviour
             unlockedRecipeIds = Coordinator.instance.GetUnlockedRecipeIds()
         };
         SaveSystem.Save(data);
+    }
+    public void ResetAndRestart()
+    {
+        autoSaveTimer = 0f;
+        
+        SaveSystem.Reset();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
     public bool IsRecipeUnlocked(Recipe recipe)
     {

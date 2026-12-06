@@ -23,7 +23,8 @@ public class SettingsUI : MonoBehaviour
     public Sprite inactiveTabSprite;
     public Button closeButton;
 
-    public Button resetDefaultButton;
+    public Button resetHotkeysButton;
+    public Button resetSaveButton;
     public InputRebind[] hotkeyRows;
 
     public Button resumeButton;
@@ -69,8 +70,10 @@ public class SettingsUI : MonoBehaviour
             closeButton.onClick.AddListener(() => SetSettingsOpen(false));
         if (resumeButton != null)
             resumeButton.onClick.AddListener(() => SetSettingsOpen(false));
-        if (resetDefaultButton != null)
-            resetDefaultButton.onClick.AddListener(ResetAllHotKeys);
+        if (resetHotkeysButton != null)
+            resetHotkeysButton.onClick.AddListener(ResetAllHotKeys);
+        if (resetSaveButton != null)
+            resetSaveButton.onClick.AddListener(ResetSave);
         if (saveGameButton != null)
             saveGameButton.onClick.AddListener(OnSaveGameClicked);
         if (loadGameButton != null)
@@ -184,6 +187,12 @@ public class SettingsUI : MonoBehaviour
         RefreshAllHotkeys();
         SetStatus("Controlls reset to default");
     }
+    public void ResetSave()
+    {
+        Coordinator.instance.ResetAndRestart();
+        SetStatus("Reset Save");
+    }
+
     public void LoadGeneralSettings()
     {
         float savedMusic = PlayerPrefs.GetFloat(MusicVolKey, 0.8f);

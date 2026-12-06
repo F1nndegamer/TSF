@@ -9,7 +9,7 @@ public class ProcCrop : MonoBehaviour
     {
         instance = this;
     }
-    public PlantData GetOrCreateVarient(Recipe recipe)
+    public PlantData GetOrCreateVarient(Recipe recipe) //Main goal to fix, Plantname is not correct
     {
         PlantData source = recipe.basePlantvarient != null ? recipe.basePlantvarient : recipe.resultingSpecies;
         if (source == null) return null;
@@ -32,6 +32,8 @@ public class ProcCrop : MonoBehaviour
         }
 
         string prefix = string.IsNullOrWhiteSpace(recipe.VarientPrefix) ? "" : recipe.VarientPrefix;
+        Debug.Log("Proc" + prefix);
+        Debug.Log("Proc" + source.plantName);
         varient.plantName = prefix + source.plantName;
 
         List<string> notes = new();

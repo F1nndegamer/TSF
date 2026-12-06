@@ -287,10 +287,13 @@ public class ExperimentManager : MonoBehaviour
         Inventory.instance.RemovePlant(usedB, 1);
 
         bool isNewRecipe = unlockedRecipes.Add(matched);
+        if (slotC != null) ClearSlot(3);
+
         slotC = resultPlant;
 
         string Label = matched.resultType == ExperimentResultType.NewSpecies ? "New Species" : "New Type";
         SetFeedback(isNewRecipe ? "Success! Unlocked " + Label + ": " + resultPlant.plantName : "Combined again into " + resultPlant.plantName);
+        Debug.Log(resultPlant.plantName);
         RefreshSlotsUI();
         RebuildCropPicker();
     }
@@ -384,6 +387,7 @@ public class ExperimentManager : MonoBehaviour
                 madeRecipe.basePlantvarient = plantA.seeds.waterCost > plantB.seeds.waterCost ? plantB : plantA;
                 madeRecipe.recipeName = "Water rich " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.LessWater;
+                madeRecipe.VarientPrefix = "Efficient";
                 madeRecipe.waterCostMultiplier = plantA.seeds.waterCost < plantB.seeds.waterCost
                 ? plantA.seeds.waterCost / plantB.seeds.waterCost
                 : plantB.seeds.waterCost / plantA.seeds.waterCost; //10, 5 should be 0.5
@@ -392,6 +396,7 @@ public class ExperimentManager : MonoBehaviour
                 madeRecipe.basePlantvarient = plantA.harvestYield > plantB.harvestYield ? plantB : plantA;
                 madeRecipe.recipeName = "High yield " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.MoreYield;
+                madeRecipe.VarientPrefix = "Bountiful";
                 madeRecipe.bonusYield = plantA.harvestYield < plantB.harvestYield
                ? plantB.harvestYield - plantA.harvestYield
                : plantA.harvestYield - plantB.harvestYield;
@@ -400,6 +405,7 @@ public class ExperimentManager : MonoBehaviour
                 madeRecipe.basePlantvarient = plantA.sellPrice < plantB.sellPrice ? plantB : plantA;
                 madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.MoreMoney;
+                madeRecipe.VarientPrefix = "Expensive";
                 madeRecipe.sellPriceMultiplier = plantA.sellPrice < plantB.sellPrice
                 ? plantB.sellPrice / plantA.sellPrice
                 : plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
@@ -408,6 +414,7 @@ public class ExperimentManager : MonoBehaviour
                 madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantA : plantB;
                 madeRecipe.recipeName = "Fast growing " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.FastGrow;
+                madeRecipe.VarientPrefix = "Swift";
                 madeRecipe.growthMultipler = plantA.seeds.growthTime > plantB.seeds.growthTime
                 ? plantB.seeds.growthTime / plantA.seeds.growthTime
                 : plantA.seeds.growthTime / plantB.seeds.growthTime; //example plant has 2 and 1, should be 1,5

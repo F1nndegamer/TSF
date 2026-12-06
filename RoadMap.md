@@ -130,19 +130,19 @@ Tasks:
 - Scroll wheel for inventory  DONE
 - Gold doesnt match between Overlay and shop DONE
 - Duplicate shop items DONE
-- Input number at shop
 - Inventory count wraps DONE
+- Inventory shift click DONE
+- Display always swift DONE
+- Shop should not shop selling items before unlocked
+- You cannot sell modified crops..
+- Input number at shop
 - Tutorial needed
 - ADD LEEK
-- Shop should not shop selling items before unlocked
-- Inventory shift click
 - Sort Modes, value, quantity, type, date etc.
 - UI overlaps in recipe book.
 - Experiment tab gets cluttered aswell
 - Journal reports incorrect discovered amounts
-- You cannot sell modified crops..
 - You cannot experiment to types with modified crops 
-- Display always swift
 
 (Maybe make shop sell window based on inventory instead of a list)
 
