@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Unity.VisualScripting;
-using UnityEngine.InputSystem;
+using System.Linq;
+using System.Data;
 public class Shop : MonoBehaviour
 {
     public static Shop instance;
@@ -24,12 +24,12 @@ public class Shop : MonoBehaviour
     public TextMeshProUGUI detailCatagoryText;
     public TextMeshProUGUI detailDescriptionText;
     public TextMeshProUGUI detailUnitPriceText;
-    public TextMeshProUGUI QuantityText;
     public TextMeshProUGUI totalPriceText;
     public Button minusButton;
     public Button plusButton;
     public Button maxButton;
     public Button confirmButton;
+    public TMP_InputField amountinput;
 
     public TextMeshProUGUI confirmButtonLabel;
     public bool IsSellingMode { get; private set; } = false;
@@ -55,6 +55,8 @@ public class Shop : MonoBehaviour
             minusButton.onClick.AddListener(() => ChangeQuantity(-1));
         if (plusButton != null)
             plusButton.onClick.AddListener(() => ChangeQuantity(1));
+        if (amountinput != null)
+            amountinput.onEndEdit.AddListener((text) => SetQuantity(text));
         if (maxButton != null)
             maxButton.onClick.AddListener(() => MaxQuantity());
         if (confirmButton != null)
@@ -165,6 +167,19 @@ public class Shop : MonoBehaviour
         Quantity = Mathf.Clamp(Quantity + delta, 1, maxAllowed);
         RefreshDetails();
     }
+    public void SetQuantity(string value)
+    {
+        string numbers = new string(value.Where(char.IsDigit).ToArray());
+        if (SelectedItem == null)
+            return;
+        if(!int.TryParse(numbers, out int val))
+        {
+            val =1;
+        }
+        int maxAllowed = Mathf.Max(1, GetMaxAffordableorOwned());
+        Quantity = Mathf.Clamp(val, 1, maxAllowed);
+        RefreshDetails();
+    }
     private int GetMaxAffordableorOwned()
     {
         if (SelectedItem == null || SelectedItem.plantData == null)
@@ -210,7 +225,7 @@ public class Shop : MonoBehaviour
         int totalPrice = unitPrice * Quantity;
 
         detailUnitPriceText.text = unitPrice + "g each";
-        QuantityText.text = Quantity.ToString();
+        amountinput.text = Quantity.ToString();
         totalPriceText.text = "Total: " + totalPrice + "g";
         confirmButtonLabel.text = IsSellingMode ? "SELL" : "BUY";
         if (!IsSellingMode)
@@ -230,7 +245,7 @@ public class Shop : MonoBehaviour
         detailTitleText.text = "";
         detailDescriptionText.text = "";
         detailUnitPriceText.text = "";
-        QuantityText.text = "0";
+        amountinput.text = "0";
         totalPriceText.text = "";
         confirmButton.interactable = false;
     }
