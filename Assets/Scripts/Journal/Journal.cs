@@ -75,10 +75,15 @@ public class Journal : MonoBehaviour
     }
     public bool isDiscovered(PlantData data)
     {
+        while (data.basePlantData != null)
+            data = data.basePlantData;
         return data != null && discoveredCrops.Contains(data);
     }
     public void DiscoverCrop(PlantData plata, bool showPopup = true)
     {
+        while(plata.basePlantData != null)
+            plata = plata.basePlantData;
+
         if (plata == null || discoveredCrops.Contains(plata))
             return;
 

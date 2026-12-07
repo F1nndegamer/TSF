@@ -25,7 +25,7 @@ Most annoying problems I got were:
 
 ## What I used.
 Pixel font: https://managore.itch.io/m5x7
-AI Disclosure: I used a bit of generative AI to help reformat and organize my roadmap (all the actual tasks and ideas were thought of by me, my original formatting and wording were just messy and this readme is completely human made). No AI-generated code or assets were used in the actual game.
+AI Disclosure: I used a bit of generative AI to help reformat and organize my roadmap (all the actual tasks and ideas were thought of by me, my original formatting and wording were just messy and this readme is completely human made). No AI-generated code or assets were used in the actual game. Though not all code is mine. Some comes from unity c# threads/ forums, this is a minor part though with maybe 20 lines in total (the drag-cursor rect maths, GetWorldCorners sizing, Forcebuild of canvas/layout and hotkeys) None of these are straight copy pasted ofc :)
 
 ## Screenshots & Demo.w
 

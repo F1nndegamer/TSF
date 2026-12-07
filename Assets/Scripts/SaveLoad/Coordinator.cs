@@ -33,7 +33,10 @@ public class Coordinator : MonoBehaviour
     public void LoadGameIfExists()
     {
         if (!SaveSystem.TryLoad(out SaveData loaded))
+        {
+            GameManager.Money = 20;
             return;
+        }
         GameManager.Money = loaded.money;
 
         Inventory.instance.LoadSaveSlots(loaded.inventory);
@@ -90,7 +93,7 @@ public class Coordinator : MonoBehaviour
     public void ResetAndRestart()
     {
         autoSaveTimer = 0f;
-        
+
         SaveSystem.Reset();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

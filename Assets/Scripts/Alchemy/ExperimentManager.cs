@@ -299,6 +299,14 @@ public class ExperimentManager : MonoBehaviour
     }
     private Recipe FindMatchingRecipe(PlantData a, PlantData b)
     {
+        while (a.basePlantData != null)
+        {
+            a = a.basePlantData;
+        }
+        while (b.basePlantData != null)
+        {
+            b = b.basePlantData;
+        }
         foreach (Recipe recipe in allRecipes)
         {
             if (recipe != null && recipe.Matches(a, b))
@@ -350,7 +358,6 @@ public class ExperimentManager : MonoBehaviour
             modifier = "money";
         else
             modifier = "grow";
-
 
         // switch (modifier)
         // {

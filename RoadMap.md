@@ -133,16 +133,16 @@ Tasks:
 - Inventory count wraps DONE
 - Inventory shift click DONE
 - Display always swift DONE
-- Shop should not shop selling items before unlocked
-- You cannot sell modified crops..
-- Input number at shop
-- Tutorial needed
+- Input number at shop  DONE
+- Shop should not shop selling items before unlocked DONE
+- You cannot sell modified crops.. DONE
+- You cannot experiment to types with modified crops DONE
+- Journal reports incorrect discovered amounts DONE
 - ADD LEEK
 - Sort Modes, value, quantity, type, date etc.
 - UI overlaps in recipe book.
 - Experiment tab gets cluttered aswell
-- Journal reports incorrect discovered amounts
-- You cannot experiment to types with modified crops 
+- Tutorial needed
 
 (Maybe make shop sell window based on inventory instead of a list)
 

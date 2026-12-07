@@ -330778,27 +330778,21 @@ MonoBehaviour:
   shopitems:
   - itemName: Turnip
     plantData: {fileID: 11400000, guid: ca0d4369cad08273195e897becc0f973, type: 2}
-    sellsSeeds: 1
     customDescripton: 
   - itemName: Radish
     plantData: {fileID: 11400000, guid: 9a6fb8e1d9f21c646995f8ec6aab7adf, type: 2}
-    sellsSeeds: 1
     customDescripton: 
   - itemName: Lettuce
     plantData: {fileID: 11400000, guid: 57888ee44bfcd38fe8761252dbc0241d, type: 2}
-    sellsSeeds: 1
     customDescripton: 
   - itemName: Potato
     plantData: {fileID: 11400000, guid: 8fbfefe57eb5f38948a96753b2d76b82, type: 2}
-    sellsSeeds: 1
     customDescripton: 
   - itemName: Carrot
     plantData: {fileID: 11400000, guid: f6072dd5a16805a7b88684bb850ff6c8, type: 2}
-    sellsSeeds: 1
     customDescripton: 
   - itemName: Marigold
     plantData: {fileID: 11400000, guid: 1fd506f10dcd93ae283cc5fdcc49f9c7, type: 2}
-    sellsSeeds: 1
     customDescripton: 
   moneyText: {fileID: 885756213}
   closeButton: {fileID: 89665378}

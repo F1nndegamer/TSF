@@ -33,8 +33,9 @@ public class Shop : MonoBehaviour
 
     public TextMeshProUGUI confirmButtonLabel;
     public bool IsSellingMode { get; private set; } = false;
-
+    private readonly List<ShopItemRow> activeRows = new();
     private ShopData SelectedItem;
+    private bool SelectedIsSeed;
     private int Quantity = 1;
     void Awake()
     {
@@ -42,9 +43,9 @@ public class Shop : MonoBehaviour
     }
     void Start()
     {
-        GameManager.Money = 1000;
         RefreshMoneyUI();
         Inventory.instance.RefreshMoney();
+
         if (closeButton != null)
             closeButton.onClick.AddListener(() => SetShopOpen(false));
         if (buyTabButton != null)
@@ -68,7 +69,6 @@ public class Shop : MonoBehaviour
     }
     private void OnDestroy()
     {
-
         InputManager.instance.ToggleShop -= ToggleShop;
     }
     public void ToggleShop()
@@ -112,14 +112,11 @@ public class Shop : MonoBehaviour
         Quantity = 1;
         SelectedItem = null;
         RebuildList();
-        if (listContentParent.childCount > 0)
+
+       if(activeRows.Count > 0 && activeRows[0] != null && activeRows[0].RowButton != null)
         {
-            ShopItemRow firstRow = listContentParent.GetChild(0).GetComponent<ShopItemRow>();
-            if (firstRow != null)
-            {
-                firstRow.RowButton.onClick.Invoke();
-                return;
-            }
+            activeRows[0].RowButton.onClick.Invoke();
+            return;
         }
         ClearDetails();
     }
@@ -130,25 +127,49 @@ public class Shop : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        foreach (ShopData item in shopitems)
+        if (!IsSellingMode)
         {
-            if (item == null || item.plantData == null)
-                continue;
-            bool isValidForMode = IsSellingMode ? !item.sellsSeeds : item.sellsSeeds;
-            if (!isValidForMode)
-                continue;
-
-            GameObject rowObj = Instantiate(shopRowPrefab, listContentParent);
-            ShopItemRow row = rowObj.GetComponent<ShopItemRow>();
-            if (row != null)
+            foreach (ShopData item in shopitems)
             {
-                row.Setup(item, this);
+                if (item == null || item.plantData == null)
+                    continue;
+                GameObject rowObj = Instantiate(shopRowPrefab, listContentParent);
+                ShopItemRow row = rowObj.GetComponent<ShopItemRow>();
+                if (row != null)
+                {
+                    row.Setup(item, this, true);
+                    activeRows.Add(row);
+                }
+            }
+        }
+        else
+        {
+            foreach (var kvp in Inventory.instance.GetAllPlants())
+            {
+                PlantData data = kvp.Key;
+                int count = kvp.Value;
+                if (data == null || count <= 0)
+                    continue;
+                ShopData item = new ShopData
+                {
+                    plantData = data,
+                    itemName = data.plantName
+                };
+
+                GameObject rowObj = Instantiate(shopRowPrefab, listContentParent);
+                ShopItemRow row = rowObj.GetComponent<ShopItemRow>();
+                if (row != null)
+                {
+                    row.Setup(item, this, false);
+                    activeRows.Add(row);
+                }
             }
         }
     }
     public void SelectItem(ShopData item)
     {
         SelectedItem = item;
+        SelectedIsSeed = !IsSellingMode;
         Quantity = Mathf.Clamp(Quantity, 1, GetMaxAffordableorOwned());
         RefreshDetails();
     }
@@ -172,18 +193,20 @@ public class Shop : MonoBehaviour
         string numbers = new string(value.Where(char.IsDigit).ToArray());
         if (SelectedItem == null)
             return;
-        if(!int.TryParse(numbers, out int val))
+        if (!int.TryParse(numbers, out int val))
         {
-            val =1;
+            val = 1;
         }
         int maxAllowed = Mathf.Max(1, GetMaxAffordableorOwned());
         Quantity = Mathf.Clamp(val, 1, maxAllowed);
         RefreshDetails();
     }
+
     private int GetMaxAffordableorOwned()
     {
         if (SelectedItem == null || SelectedItem.plantData == null)
             return 1;
+
         if (!IsSellingMode)
         {
             int buyPrice = SelectedItem.plantData.seeds.buyPrice;
@@ -192,7 +215,7 @@ public class Shop : MonoBehaviour
         }
         else
         {
-            int owned = SelectedItem.sellsSeeds ? Inventory.instance.TryGetSeeds(SelectedItem.plantData) : Inventory.instance.TryGetPlant(SelectedItem.plantData);
+            int owned = SelectedIsSeed ? Inventory.instance.TryGetSeeds(SelectedItem.plantData) : Inventory.instance.TryGetPlant(SelectedItem.plantData);
             return Mathf.Max(1, owned);
         }
     }
@@ -204,24 +227,27 @@ public class Shop : MonoBehaviour
             return;
         }
         PlantData pData = SelectedItem.plantData;
-        bool isSeed = SelectedItem.sellsSeeds;
-
+        int owned = SelectedIsSeed ? Inventory.instance.TryGetSeeds(pData)
+                                    : Inventory.instance.TryGetPlant(pData);
+        if (IsSellingMode && owned <= 0)
+        {
+            SelectedItem = null;
+            ClearDetails();
+            return;
+        }
         previewIcon.enabled = true;
-        previewIcon.sprite = isSeed ? pData.seeds.seedinventorySprite : pData.inventorySprite;
+        previewIcon.sprite = SelectedIsSeed ? pData.seeds.seedinventorySprite : pData.inventorySprite;
 
-        detailTitleText.text = string.IsNullOrEmpty(SelectedItem.itemName) ? (isSeed ? pData.seeds.SeedName : pData.plantName) : SelectedItem.itemName;
+        detailTitleText.text = string.IsNullOrEmpty(SelectedItem.itemName) ? (SelectedIsSeed ? pData.seeds.SeedName : pData.plantName) : SelectedItem.itemName;
 
-        detailCatagoryText.text = isSeed ? "Seed" : "Crop";
+        detailCatagoryText.text = SelectedIsSeed ? "Seed" : "Crop";
 
         if (!string.IsNullOrEmpty(SelectedItem.customDescripton))
             detailDescriptionText.text = SelectedItem.customDescripton;
         else
-            detailDescriptionText.text = isSeed ? pData.seeds.seedDetails : pData.plantDetails;
+            detailDescriptionText.text = SelectedIsSeed ? pData.seeds.seedDetails : pData.plantDetails;
 
-        int SellPrice = SelectedItem.plantData.sellPrice;
-        int BuyPrice = SelectedItem.plantData.seeds.buyPrice;
-
-        int unitPrice = IsSellingMode ? SellPrice : BuyPrice;
+        int unitPrice = IsSellingMode ? pData.sellPrice : pData.seeds.buyPrice;
         int totalPrice = unitPrice * Quantity;
 
         detailUnitPriceText.text = unitPrice + "g each";
@@ -234,7 +260,6 @@ public class Shop : MonoBehaviour
         }
         else
         {
-            int owned = isSeed ? Inventory.instance.TryGetSeeds(pData) : Inventory.instance.TryGetPlant(pData);
             confirmButton.interactable = owned >= Quantity && Quantity > 0;
         }
     }
@@ -255,7 +280,7 @@ public class Shop : MonoBehaviour
             return;
 
         PlantData pData = SelectedItem.plantData;
-        bool isSeed = SelectedItem.sellsSeeds;
+
         if (!IsSellingMode)
         {
             int BuyPrice = SelectedItem.plantData.seeds.buyPrice;
@@ -263,17 +288,18 @@ public class Shop : MonoBehaviour
             if (GameManager.Money < cost)
                 return;
             GameManager.Money -= cost;
-            if (isSeed)
+
+            if (SelectedIsSeed)
                 Inventory.instance.AddSeeds(pData, Quantity);
             else
                 Inventory.instance.AddPlant(pData, Quantity);
         }
         else
         {
-            int owned = isSeed ? Inventory.instance.TryGetSeeds(pData) : Inventory.instance.TryGetPlant(pData);
+            int owned = SelectedIsSeed ? Inventory.instance.TryGetSeeds(pData) : Inventory.instance.TryGetPlant(pData);
             if (owned < Quantity)
                 return;
-            if (isSeed)
+            if (SelectedIsSeed)
                 Inventory.instance.RemoveSeeds(pData, Quantity);
             else
                 Inventory.instance.RemovePlant(pData, Quantity);

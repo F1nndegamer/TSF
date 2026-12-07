@@ -9,7 +9,7 @@ public class ProcCrop : MonoBehaviour
     {
         instance = this;
     }
-    public PlantData GetOrCreateVarient(Recipe recipe) //Main goal to fix, Plantname is not correct
+    public PlantData GetOrCreateVarient(Recipe recipe) 
     {
         PlantData source = recipe.basePlantvarient != null ? recipe.basePlantvarient : recipe.resultingSpecies;
         if (source == null) return null;
@@ -19,6 +19,7 @@ public class ProcCrop : MonoBehaviour
             return cached;
 
         PlantData varient = ScriptableObject.Instantiate(source);
+        varient.basePlantData = source;
         varient.name = key;
         varient.HotBarSlot = -1;
         varient.location = Location.Inventory;
