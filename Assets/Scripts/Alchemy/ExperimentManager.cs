@@ -138,7 +138,8 @@ public class ExperimentManager : MonoBehaviour
         }
 
         Dictionary<PlantData, int> ownedPlants = Inventory.instance.GetAllPlants();
-        foreach (var kvp in ownedPlants.OrderBy(x => x.Key.basePlantData.plantName))
+
+        foreach (var kvp in ownedPlants.OrderBy(x => x.Key.basePlantData != null ? x.Key.basePlantData.plantName : x.Key.plantName))
         {
             PlantData plant = kvp.Key;
             int totalOwned = kvp.Value;
