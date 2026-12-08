@@ -1020,31 +1020,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dda819bd4edba60b49cabd688d9ffe5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coordinator
-  allRecipe:
-  - {fileID: 11400000, guid: 8f73bc8158feec9b49f2c65ddcb65448, type: 2}
-  - {fileID: 11400000, guid: b19784425c3b928c5b135388a298b33b, type: 2}
-  - {fileID: 11400000, guid: 91039c4932c1f07c1a949548bfc5d663, type: 2}
-  - {fileID: 11400000, guid: 807be11374a5eff3dad9705f4174010d, type: 2}
-  - {fileID: 11400000, guid: faac04b8733e40822b949df66c1e1e9e, type: 2}
-  - {fileID: 11400000, guid: bc935d1757bf2e0c1a8ea4b3dcf1ec00, type: 2}
-  - {fileID: 11400000, guid: 79d8082a19437c7a1947ae6918295382, type: 2}
-  - {fileID: 11400000, guid: 99c7f629e28ca63e2bde08e239c933e2, type: 2}
-  - {fileID: 11400000, guid: 40d545e4c559d46379b3ce876c7f26c7, type: 2}
-  - {fileID: 11400000, guid: 48854239eaca036f693c3c1a59d1d4e8, type: 2}
-  - {fileID: 11400000, guid: 389b68c0f95b5fef794b310bf6b5081a, type: 2}
-  - {fileID: 11400000, guid: c870fedba926c4c16a4beb858aceb690, type: 2}
-  - {fileID: 11400000, guid: 01f80e771e6c29cfd817280f3587c621, type: 2}
-  - {fileID: 11400000, guid: a357b02ec8805651590cbf6b8e76eddd, type: 2}
-  - {fileID: 11400000, guid: c61b35f8934b9eab28c6dc883ad33279, type: 2}
-  - {fileID: 11400000, guid: 81daf6a5db288af9c88ba96bd03ff303, type: 2}
-  - {fileID: 11400000, guid: 356a9b09b4f545492ba4e3bd1a28ce29, type: 2}
-  - {fileID: 11400000, guid: 173e126479070b47eac7b23a1dda1bc0, type: 2}
-  - {fileID: 11400000, guid: 11a7ecb94bf3c8fb493218527ca0d8ca, type: 2}
-  - {fileID: 11400000, guid: fd685f36f57ec4d46a50e65d121033aa, type: 2}
-  - {fileID: 11400000, guid: a9841a02f7ce5a46b95e8371e0c252af, type: 2}
-  - {fileID: 11400000, guid: 5876c1c9415b73518a6ab470cbb128f0, type: 2}
-  - {fileID: 11400000, guid: 84419ebb1954c2e4fbe87f7fa1566263, type: 2}
-  - {fileID: 11400000, guid: 845fa47d615713d51ae44fc2ec1723c3, type: 2}
   autoSaveInterval: 30
 --- !u!1 &49986442
 GameObject:
@@ -10692,7 +10667,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &550821679
 RectTransform:
   m_ObjectHideFlags: 0
@@ -332638,7 +332613,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 70.575, y: -18.65}
+  m_AnchoredPosition: {x: 70.575, y: -18.650002}
   m_SizeDelta: {x: 128.97, y: 27.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2103522266

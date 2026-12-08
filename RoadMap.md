@@ -138,24 +138,25 @@ Tasks:
 - You cannot sell modified crops.. DONE
 - You cannot experiment to types with modified crops DONE
 - Journal reports incorrect discovered amounts DONE
-- ADD LEEK
-- Sort Modes, value, quantity, type, date etc.
-- UI overlaps in recipe book.
-- Experiment tab gets cluttered aswell
-- Tutorial needed
+- UI overlaps in recipe book. DONE
+- Experiment tab gets cluttered aswell DONE(For now)
+- ADD LEEK (Will do when I have art motivation)
+- Sort Modes, value, quantity, type, date etc. (Not a big deal, and complicated)
+- Tutorial needed Moved to main roadmap
 
 # 8. Expand the world
 
-- Icon for crop modifier
-- Combined crops should go to output, not inv first
+- Combined crops should go to output, not inv first DONE
 - Make hack club Readme (DONE, for a bit)
-- More content needed, (feedback)
-- Pause menu, DONE
-- Goals are needed.
-- Story
-- I want to make a massive tree graph of all plants, multiple combinations can give same result,
 - Hint for Journal items, like BuyInShop or a sweet veggetable DONE
 - Make tile store water amount, not just binary (could be another mutation) DONE 
+- Pause menu, DONE
+- Icon for crop modifier (Needs art)
+- Limit Area
+- Tutorial
+- Goals are needed.
+- Story
+- I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all)
 - Create the world layout.
 - Add more areas to explore.
 - Add decorations and environmental details.
@@ -165,14 +166,14 @@ Tasks:
 - Add optional characters or other interactions if they fit the game.
 
 # 9. Improve the visuals and sound
-
+ 
+- Add sprites for the crops and their growth stages. DONE
+- Improve the inventory and journal interfaces. DONE
 - UI Updating, align everything and new assets
 - Water fade in would be cool,
 - Settle on a consistent art style.
 - Make the ground and soil tiles look good.
-- Add sprites for the crops and their growth stages.
 - Add animations where they make sense.
-- Improve the inventory and journal interfaces.
 - Add sound effects for planting, watering, and harvesting.
 - Add background music.
 - Add small visual details that make the world feel alive.

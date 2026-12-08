@@ -7,9 +7,6 @@ using UnityEngine.SceneManagement;
 public class Coordinator : MonoBehaviour
 {
     public static Coordinator instance;
-
-    public List<Recipe> allRecipe = new();
-    private HashSet<Recipe> unlockedRecipes = new();
     [SerializeField] private float autoSaveInterval = 30f;
     private float autoSaveTimer;
     void Awake()
@@ -42,41 +39,7 @@ public class Coordinator : MonoBehaviour
         Inventory.instance.LoadSaveSlots(loaded.inventory);
         TileManager.instance.LoadTIleSaves(loaded.tiles);
         Journal.instance.LoadDiscoveredIds(loaded.discoveredCropIds);
-        LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);
-    }
-    public List<string> GetUnlockedRecipeIds()
-    {
-        List<string> ids = new();
-        foreach (Recipe recipe in unlockedRecipes)
-        {
-            if (recipe != null)
-                ids.Add(recipe.GetSaveId());
-        }
-        return ids;
-    }
-    public void LoadUnlockedRecipeIds(List<string> savedIds)
-    {
-        unlockedRecipes.Clear();
-        if (savedIds == null) return;
-
-        Dictionary<string, Recipe> lookup = new();
-        foreach (Recipe recipe in allRecipe)
-        {
-            if (recipe == null) continue;
-            string id = recipe.GetSaveId();
-            if (!lookup.ContainsKey(id))
-                lookup[id] = recipe;
-        }
-        foreach (string id in savedIds)
-        {
-            if (!string.IsNullOrEmpty(id) && lookup.TryGetValue(id, out Recipe recipe))
-                unlockedRecipes.Add(recipe);
-        }
-    }
-    public void UnlockRecipe(Recipe recipe)
-    {
-        if (recipe != null)
-            unlockedRecipes.Add(recipe);
+        ExperimentManager.instance.LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);
     }
     public void AutoSave()
     {
@@ -86,7 +49,7 @@ public class Coordinator : MonoBehaviour
             inventory = Inventory.instance.ExportSaveSlots(),
             tiles = TileManager.instance.ExportTileSaves(),
             discoveredCropIds = Journal.instance.GetDiscoveredIds(),
-            unlockedRecipeIds = Coordinator.instance.GetUnlockedRecipeIds()
+            unlockedRecipeIds = ExperimentManager.instance.GetUnlockedRecipeIds()
         };
         SaveSystem.Save(data);
     }
@@ -96,10 +59,6 @@ public class Coordinator : MonoBehaviour
 
         SaveSystem.Reset();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-    public bool IsRecipeUnlocked(Recipe recipe)
-    {
-        return recipe != null && unlockedRecipes.Contains(recipe);
     }
     void OnApplicationPause(bool pause)
     {

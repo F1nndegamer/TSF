@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine.InputSystem.Composites;
+using System.Linq;
 public class ExperimentManager : MonoBehaviour
 {
     public static ExperimentManager instance;
@@ -137,7 +138,7 @@ public class ExperimentManager : MonoBehaviour
         }
 
         Dictionary<PlantData, int> ownedPlants = Inventory.instance.GetAllPlants();
-        foreach (var kvp in ownedPlants)
+        foreach (var kvp in ownedPlants.OrderBy(x => x.Key.basePlantData.plantName))
         {
             PlantData plant = kvp.Key;
             int totalOwned = kvp.Value;
@@ -474,7 +475,8 @@ public class ExperimentManager : MonoBehaviour
             GameObject oldRow = recipeListParent.GetChild(i).gameObject;
             Destroy(recipeListParent.GetChild(i).gameObject);
         }
-        foreach (Recipe recipe in unlockedRecipes)
+        foreach (Recipe recipe in unlockedRecipes.OrderBy(r => r.resultType == ExperimentResultType.NewSpecies ? 0 : 1)
+                                                    .ThenBy(recipeListParent => recipeListParent.resultingSpecies != null ? recipeListParent.resultingSpecies.plantName : recipeListParent.recipeName))
         {
             GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);
             RecipeRow row = rowObj.GetComponent<RecipeRow>();
