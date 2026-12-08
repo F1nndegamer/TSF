@@ -144,8 +144,6 @@ Tasks:
 - Experiment tab gets cluttered aswell
 - Tutorial needed
 
-(Maybe make shop sell window based on inventory instead of a list)
-
 # 8. Expand the world
 
 - Icon for crop modifier

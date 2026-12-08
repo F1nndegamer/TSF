@@ -60,7 +60,7 @@ public class TileUpdater : MonoBehaviour
         Mouse mouse = Mouse.current;
 
 
-        if (mouse != null)
+        if (mouse != null && !UIManager.instance.HasOpenPanel())
         {
             float scroll = mouse.scroll.ReadValue().y;
             if (scroll != 0)
