@@ -853,7 +853,7 @@ public class Inventory : MonoBehaviour
         }
         return null;
     }
-    private string GetId(PlantData data)
+    public string GetId(PlantData data)
     {
         foreach (PlantData plant in allPlants)
         {
