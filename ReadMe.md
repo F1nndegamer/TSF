@@ -30,4 +30,4 @@ AI Disclosure: I used a bit of generative AI to help reformat and organize my ro
 ## Screenshots & Demo.w
 
 ## How to run.
-Clone the repo and open it in unity 6000.6.9f1 
+Clone the repo and open it in unity 6000.7.0f1 

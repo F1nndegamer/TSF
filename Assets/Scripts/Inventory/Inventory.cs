@@ -24,6 +24,11 @@ public class Inventory : MonoBehaviour
 
     public Image dragCurorImage;
 
+    public Button nameSort; //Sort by name, sell price, Quantity, aquireTime
+    public Button sellSort;
+    public Button quantitySort;
+    public Button dateSort;
+
     public Transform tabParent;
     public Sprite activeTab;
     public Sprite inactiveTab;
@@ -38,8 +43,6 @@ public class Inventory : MonoBehaviour
     private Dictionary<string, PlantData> plantLookup;
     public List<PlantData> allPlants;
     public static Inventory instance;
-
-    private GameObject SelectedItem;
     [HideInInspector] public bool SelectedSeeds;
     public PlantData SelectedPlantData;
     private List<(string details, Tabs category, PlantData data)?> slotData = new();
@@ -56,10 +59,14 @@ public class Inventory : MonoBehaviour
 
     private void Start()
     {
-        tabParent.GetChild(0).GetComponent<Button>().onClick.AddListener(() => SwitchTabs(Tabs.All));
-        tabParent.GetChild(1).GetComponent<Button>().onClick.AddListener(() => SwitchTabs(Tabs.Seeds));
-        tabParent.GetChild(2).GetComponent<Button>().onClick.AddListener(() => SwitchTabs(Tabs.Plants));
-        tabParent.GetChild(3).GetComponent<Button>().onClick.AddListener(() => SwitchTabs(Tabs.Other));
+        tabParent.GetChild(0)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.All));
+        tabParent.GetChild(1)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Seeds));
+        tabParent.GetChild(2)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Plants));
+        tabParent.GetChild(3)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Other));
+       
+        if(sellSort != null)
+            sellSort.onClick.AddListener(() => SortInventory(1));
+
         for (int i = 0; i < containerParent.childCount; i++)
         {
             int index = i;
@@ -653,6 +660,10 @@ public class Inventory : MonoBehaviour
         }
         if (UIManager.instance.IsOpen(UIPanel.Inventory))
             InitialiseInv();
+    }
+    private void SortInventory(int mode) //TODO: Actually implement this
+    {
+        
     }
     #region PlantInv
     public void SetActiveSeed(PlantData data)
