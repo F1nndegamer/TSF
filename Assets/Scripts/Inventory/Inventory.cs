@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
+using System.Linq;
+using Unity.VisualScripting;
+using System;
 public enum Tabs
 {
     All,
@@ -63,8 +66,8 @@ public class Inventory : MonoBehaviour
         tabParent.GetChild(1)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Seeds));
         tabParent.GetChild(2)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Plants));
         tabParent.GetChild(3)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Other));
-       
-        if(sellSort != null)
+
+        if (sellSort != null)
             sellSort.onClick.AddListener(() => SortInventory(1));
 
         for (int i = 0; i < containerParent.childCount; i++)
@@ -663,7 +666,7 @@ public class Inventory : MonoBehaviour
     }
     private void SortInventory(int mode) //TODO: Actually implement this
     {
-        
+
     }
     #region PlantInv
     public void SetActiveSeed(PlantData data)
@@ -824,8 +827,42 @@ public class Inventory : MonoBehaviour
                     plantLookup[plant.name] = plant;
             }
         }
-        plantLookup.TryGetValue(id, out PlantData found);
-        return found;
+        if (plantLookup.TryGetValue(id, out PlantData found))
+            return found;
+
+        string[] plantsSplit = id.Split("|");
+        if (plantsSplit.Length == 2)
+        {
+            List<PlantData> plantDatas = new List<PlantData>();
+            foreach (PlantData plant in allPlants)
+            {
+                if (plantsSplit.Contains(plant.plantName))
+                    plantDatas.Add(plant);
+            }
+            if (plantDatas.Count == 2)
+            {
+                Recipe foundRecipe = ExperimentManager.instance.MakeProcRecipe(plantDatas[0], plantDatas[1]);
+                if (foundRecipe != null)
+                {
+                    PlantData varient = ProcCrop.instance.GetOrCreateVarient(foundRecipe);
+                    if (varient != null && !plantLookup.ContainsKey(id))
+                        plantLookup[id] = varient;
+                    return varient;
+                }
+            }
+        }
+        return null;
+    }
+    private string GetId(PlantData data)
+    {
+        foreach (PlantData plant in allPlants)
+        {
+            if (plant == data)
+                return plant.name;
+        }
+        if (data.parentPlantA != null && data.parentPlantB != null)
+            return string.Join("|", data.parentPlantA.plantName, data.parentPlantB.plantName);
+        return data.name;
     }
     public List<InventorySlotSave> ExportSaveSlots()
     {
@@ -844,9 +881,10 @@ public class Inventory : MonoBehaviour
             ? (entry.data.seeds.location == Location.hotBar ? entry.data.seeds.HotBarSlot : -1)
             : (entry.data.location == Location.hotBar ? entry.data.HotBarSlot : -1);
 
+            string itemKey = GetId(entry.data);
             list.Add(new InventorySlotSave
             {
-                itemId = (entry.isSeed ? "seed:" : "plant:") + entry.data.name,
+                itemId = (entry.isSeed ? "seed:" : "plant:") + itemKey,
                 count = count,
                 slotIndex = i,
                 hotbarSlot = hbSlot
@@ -854,13 +892,14 @@ public class Inventory : MonoBehaviour
             exported.Add((entry.data, entry.isSeed));
         }
         foreach (var kvp in seeds)
-        {
+        {   // check if it exists, if you have atleast one and not exported yet
             if (kvp.Key != null && kvp.Value > 0 && !exported.Contains((kvp.Key, true)))
             {
                 int hbSlot = (kvp.Key.seeds.location == Location.hotBar) ? kvp.Key.seeds.HotBarSlot : -1;
+                string itemKey = GetId(kvp.Key);
                 list.Add(new InventorySlotSave
                 {
-                    itemId = "seed:" + kvp.Key.name,
+                    itemId = "seed:" + itemKey,
                     count = kvp.Value,
                     slotIndex = -1,
                     hotbarSlot = hbSlot
@@ -872,9 +911,10 @@ public class Inventory : MonoBehaviour
             if (kvp.Key != null && kvp.Value > 0 && !exported.Contains((kvp.Key, false)))
             {
                 int hbSlot = kvp.Key.location == Location.hotBar ? kvp.Key.HotBarSlot : -1;
+                string itemKey = GetId(kvp.Key);
                 list.Add(new InventorySlotSave
                 {
-                    itemId = "plant:" + kvp.Key.name,
+                    itemId = "plant:" + itemKey,
                     count = kvp.Value,
                     slotIndex = -1,
                     hotbarSlot = hbSlot

@@ -17,5 +17,8 @@ public class PlantData : ScriptableObject
     public int harvestYield = 2;
     public SeedData seeds;
     public int sellPrice;
+
+    [HideInInspector] public PlantData parentPlantA;
+    [HideInInspector] public PlantData parentPlantB;
     [HideInInspector] public PlantData basePlantData;
 }

@@ -19,6 +19,8 @@ public class ProcCrop : MonoBehaviour
             return cached;
 
         PlantData varient = ScriptableObject.Instantiate(source);
+        varient.parentPlantA = recipe.IngredientA;
+        varient.parentPlantB = recipe.IngredientB;
         varient.basePlantData = source;
         varient.name = key;
         varient.HotBarSlot = -1;

@@ -12,7 +12,6 @@ public enum UIPanel
     Shop,
     Experiment,
 }
-
 public class UIManager : MonoBehaviour
 {
     public static UIManager instance;

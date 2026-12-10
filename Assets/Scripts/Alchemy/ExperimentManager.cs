@@ -326,7 +326,7 @@ public class ExperimentManager : MonoBehaviour
         }
         return false;
     }
-    private Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
+    public Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
     {
         if (plantA == plantB) return null;
         Recipe madeRecipe = ScriptableObject.CreateInstance<Recipe>();
