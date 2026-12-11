@@ -41,7 +41,8 @@ public class ExperimentManager : MonoBehaviour
     public Sprite unknownResultSprite;
     public TextMeshProUGUI feedbackText;
     public Button combineButton;
-
+    public Sprite undiscoveredImage;
+    public TextMeshProUGUI noRecipeText;
     public Transform recipeListParent;
     public GameObject recipeRowPrefab;
 
@@ -477,9 +478,11 @@ public class ExperimentManager : MonoBehaviour
             GameObject oldRow = recipeListParent.GetChild(i).gameObject;
             Destroy(recipeListParent.GetChild(i).gameObject);
         }
+        bool hasrecipes = false;
         foreach (Recipe recipe in unlockedRecipes.OrderBy(r => r.resultType == ExperimentResultType.NewSpecies ? 0 : 1)
                                                     .ThenBy(recipeListParent => recipeListParent.resultingSpecies != null ? recipeListParent.resultingSpecies.plantName : recipeListParent.recipeName))
         {
+            hasrecipes = true;
             GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);
             RecipeRow row = rowObj.GetComponent<RecipeRow>();
 
@@ -501,6 +504,25 @@ public class ExperimentManager : MonoBehaviour
                     RebuildRecipeBook();
                 });
             }
+        }
+        if (!hasrecipes)
+        {
+            GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);
+            RecipeRow row = rowObj.GetComponent<RecipeRow>();
+
+            row.titleText.text = "??? (Undiscovered)";
+            row.recipeText.text = "Discover a recipe in the experiment tab!";
+
+            row.image.sprite = undiscoveredImage;
+            noRecipeText.gameObject.SetActive(true);
+            if (row.btn != null)
+            {
+                row.btn.interactable = false;
+            }
+        }
+        else
+        {
+            noRecipeText.gameObject.SetActive(false);
         }
     }
     private void SetFeedback(string message)
@@ -543,7 +565,7 @@ public class ExperimentManager : MonoBehaviour
         }
         foreach (string id in savedIds)
         {
-            if(string.IsNullOrEmpty(id))
+            if (string.IsNullOrEmpty(id))
                 continue;
             if (lookup.TryGetValue(id, out Recipe recipe))
                 unlockedRecipes.Add(recipe);
@@ -558,10 +580,10 @@ public class ExperimentManager : MonoBehaviour
                         plantDatas.Add(data);
                     }
                 }
-                if(plantDatas.Count == 2)
+                if (plantDatas.Count == 2)
                 {
                     Recipe procRecipe = MakeProcRecipe(plantDatas[0], plantDatas[1]);
-                    if(procRecipe != null)
+                    if (procRecipe != null)
                         unlockedRecipes.Add(procRecipe);
                 }
             }

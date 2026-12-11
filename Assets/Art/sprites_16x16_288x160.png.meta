@@ -4074,6 +4074,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_180
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7c81e293dd01b8669b0e7b0d7b9670d
+      internalID: 1754113212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -4181,6 +4203,7 @@ TextureImporter:
       sprites_16x16_288x160_178: 586684548
       sprites_16x16_288x160_179: -1812297508
       sprites_16x16_288x160_18: -1912814834
+      sprites_16x16_288x160_180: 1754113212
       sprites_16x16_288x160_19: 872255111
       sprites_16x16_288x160_2: 1116355095
       sprites_16x16_288x160_20: -1087973183
