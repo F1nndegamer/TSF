@@ -76,7 +76,7 @@ The first crop will be the turnip: DONE
 Tasks:
 
 - Create a CropDefinition. DONE
-- Create a way to keep track of all available crops.
+- Create a way to keep track of all available crops. DONE
 - Move the turnip's information into a CropDefinition. DONE
 - Make sure the farming system works with different crop definitions. DONE
 - Add a few more crops to test it. DONE

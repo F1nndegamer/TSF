@@ -198,7 +198,7 @@ public class SettingsUI : MonoBehaviour
         float savedMusic = PlayerPrefs.GetFloat(MusicVolKey, 0.8f);
         float savedSFX = PlayerPrefs.GetFloat(SfxVolKey, 0.8f);
         bool savedFullscreen = PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) == 1;
-        bool savedMouseMode = PlayerPrefs.GetInt(MouseModeKey, MouseToGrid.Instance.RelativeMovement ? 1 : 0) == 1;
+        bool savedMouseMode = PlayerPrefs.GetInt(MouseModeKey, MouseToGrid.Instance.RelativeMovement ? 1 : 0) == 0;
 
         musicSlider.SetValueWithoutNotify(savedMusic);
         sfxSlider.SetValueWithoutNotify(savedSFX);

@@ -836,7 +836,7 @@ public class Inventory : MonoBehaviour
             List<PlantData> plantDatas = new List<PlantData>();
             foreach (PlantData plant in allPlants)
             {
-                if (plantsSplit.Contains(plant.plantName))
+             if (plantsSplit.Contains(plant.plantName))
                     plantDatas.Add(plant);
             }
             if (plantDatas.Count == 2)
