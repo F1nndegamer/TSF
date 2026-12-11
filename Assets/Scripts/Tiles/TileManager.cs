@@ -124,7 +124,7 @@ public class TileManager : MonoBehaviour
     public List<FarmTileSave> ExportTileSaves()
     {
         var result = new List<FarmTileSave>();
-        foreach(var kvp in tiles)
+        foreach (var kvp in tiles)
         {
             Vector3Int pos = kvp.Key;
             TileData tile = kvp.Value;
@@ -139,12 +139,12 @@ public class TileManager : MonoBehaviour
                 growthProgress = 0f
             };
 
-            if(tile.hasCrop)
+            if (tile.hasCrop)
             {
                 PlantInstance plant = PlantManager.instance.GetPlant(pos);
-                if(plant != null && plant.data != null)
+                if (plant != null && plant.data != null)
                 {
-                    save.cropId = plant.data.name;
+                    save.cropId = Inventory.instance.GetId(plant.data);
                     save.growthProgress = plant.growthProgress;
                 }
             }
@@ -156,16 +156,16 @@ public class TileManager : MonoBehaviour
     {
         tiles.Clear();
         //clear all groundTilemapTiles 
-        foreach(var position in groundTilemap.cellBounds.allPositionsWithin)
+        foreach (var position in groundTilemap.cellBounds.allPositionsWithin)
         {
-            if(groundTilemap.GetTile(position) == null) continue;
+            if (groundTilemap.GetTile(position) == null) continue;
             groundTilemap.SetTile(position, grassTile);
         }
         statusTileMap.ClearAllTiles();
         PlantManager.instance.ClearAllPlants();
 
-        if(savedTiles == null) return;
-        foreach(var saved in savedTiles)
+        if (savedTiles == null) return;
+        foreach (var saved in savedTiles)
         {
             Vector3Int pos = new Vector3Int(saved.x, saved.y, 0);
             GroundType ground = (GroundType)saved.soilState;
@@ -175,7 +175,7 @@ public class TileManager : MonoBehaviour
                 waterAmount = saved.waterAmount,
                 hasCrop = false
             };
-            switch(ground)
+            switch (ground)
             {
                 case GroundType.Tilled:
                     groundTilemap.SetTile(pos, tilledTile);
@@ -187,10 +187,10 @@ public class TileManager : MonoBehaviour
                     groundTilemap.SetTile(pos, grassTile);
                     break;
             }
-            if(!string.IsNullOrEmpty(saved.cropId))
+            if (!string.IsNullOrEmpty(saved.cropId))
             {
                 PlantData plantData = Inventory.instance.GetPlantById(saved.cropId);
-                if(plantData != null && PlantManager.instance.RestorePlant(pos, plantData, saved.growthProgress))
+                if (plantData != null && PlantManager.instance.RestorePlant(pos, plantData, saved.growthProgress))
                 {
                     data.hasCrop = true;
                 }

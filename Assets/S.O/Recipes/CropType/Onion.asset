@@ -25,6 +25,6 @@ MonoBehaviour:
   bonusYield: 1
   sellPriceMultiplier: 1.35
   waterCostMultiplier: 0.661
-  craftCropCostA: 2
+  craftCropCostA: 1
   craftCostCostB: 1
   craftOutputAmount: 2

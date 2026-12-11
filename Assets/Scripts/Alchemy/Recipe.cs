@@ -51,6 +51,19 @@ public class Recipe : ScriptableObject
     {
         return a == IngredientA || b == IngredientB || a == IngredientB || b == IngredientA;
     }
+    public string[] getBaseNames()
+    {
+        string[] basenames = new string[2];
+        PlantData data = IngredientA;
+        while(data.basePlantData != null)
+            data = data.basePlantData;
+        basenames[0] = data.plantName;
+        data = IngredientB;
+        while (data.basePlantData != null)
+            data = data.basePlantData;
+        basenames[1] = data.plantName;
+        return basenames;
+    }
     #region SaveStystem
     public string GetSaveId()
     {

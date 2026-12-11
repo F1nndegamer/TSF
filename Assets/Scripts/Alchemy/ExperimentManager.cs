@@ -7,6 +7,7 @@ using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine.InputSystem.Composites;
 using System.Linq;
+using System;
 public class ExperimentManager : MonoBehaviour
 {
     public static ExperimentManager instance;
@@ -325,7 +326,7 @@ public class ExperimentManager : MonoBehaviour
         }
         return false;
     }
-    private Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
+    public Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
     {
         if (plantA == plantB) return null;
         Recipe madeRecipe = ScriptableObject.CreateInstance<Recipe>();
@@ -514,8 +515,14 @@ public class ExperimentManager : MonoBehaviour
         List<string> ids = new();
         foreach (Recipe recipe in unlockedRecipes)
         {
-            if (recipe != null)
+            if (recipe == null)
+                continue;
+            if (allRecipes.Contains(recipe))
                 ids.Add(recipe.GetSaveId());
+            else
+            {
+                ids.Add(string.Join("|", recipe.getBaseNames()));
+            }
         }
         return ids;
     }
@@ -530,12 +537,34 @@ public class ExperimentManager : MonoBehaviour
             if (recipe == null) continue;
             string id = recipe.GetSaveId();
             if (!lookup.ContainsKey(id))
+            {
                 lookup[id] = recipe;
+            }
         }
         foreach (string id in savedIds)
         {
-            if (!string.IsNullOrEmpty(id) && lookup.TryGetValue(id, out Recipe recipe))
+            if(string.IsNullOrEmpty(id))
+                continue;
+            if (lookup.TryGetValue(id, out Recipe recipe))
                 unlockedRecipes.Add(recipe);
+            else if (!lookup.TryGetValue(id, out _))
+            {
+                string[] plantNames = id.Split("|");
+                List<PlantData> plantDatas = new List<PlantData>();
+                foreach (PlantData data in Inventory.instance.allPlants)
+                {
+                    if (plantNames.Contains(data.plantName))
+                    {
+                        plantDatas.Add(data);
+                    }
+                }
+                if(plantDatas.Count == 2)
+                {
+                    Recipe procRecipe = MakeProcRecipe(plantDatas[0], plantDatas[1]);
+                    if(procRecipe != null)
+                        unlockedRecipes.Add(procRecipe);
+                }
+            }
         }
     }
     #endregion
