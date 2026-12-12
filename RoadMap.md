@@ -65,16 +65,6 @@ The first crop will be the turnip: DONE
 
 # 5. Make adding new crops easier DONE
 
-- Its name and description.
-- Its seed item.
-- Its growth time.
-- Its growth stages.
-- Its harvest yield.
-- Its sprites.
-- Any special properties.
-
-Tasks:
-
 - Create a CropDefinition. DONE
 - Create a way to keep track of all available crops. DONE
 - Move the turnip's information into a CropDefinition. DONE
