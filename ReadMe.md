@@ -21,7 +21,7 @@ Most annoying problems I got were:
 ## What I learned.
 - Dictionaries. I learned a lot about dictionaries, something I didnt use before and I was missing out!
 - Hotkeys, This is my first time using unity's new input system, and it was hard. But Im happy the hotkeys work easier ig.
--
+- Github commits not containing and
 
 ## What I used.
 Pixel font: https://managore.itch.io/m5x7

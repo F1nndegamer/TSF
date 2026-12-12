@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2acaac6c5d45c9b52f770dfd9e6bfb, type: 3}
+  m_Name: WebTyler import
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras.Editor::UnityEngine.Tilemaps.AutoTileTemplate
+  width: 192
+  height: 64
+  maskType: 1
+  sprites:
+  - x: 0
+    y: 0
+    mask: 495
+  - x: 48
+    y: 16
+    mask: 359
+  - x: 32
+    y: 16
+    mask: 327
+  - x: 32
+    y: 32
+    mask: 325
+  - x: 64
+    y: 16
+    mask: 77
+  - x: 0
+    y: 16
+    mask: 367
+  - x: 176
+    y: 16
+    mask: 292
+  - x: 96
+    y: 0
+    mask: 263
+  - x: 32
+    y: 0
+    mask: 455
+  - x: 112
+    y: 0
+    mask: 321
+  - x: 96
+    y: 16
+    mask: 4
+  - x: 160
+    y: 48
+    mask: 448
+  - x: 16
+    y: 32
+    mask: 333
+  - x: 16
+    y: 0
+    mask: 463
+  - x: 128
+    y: 16
+    mask: 65
+  - x: 144
+    y: 32
+    mask: 68
+  - x: 160
+    y: 16
+    mask: 257
+  - x: 96
+    y: 32
+    mask: 256
+  - x: 128
+    y: 32
+    mask: 73
+  - x: 144
+    y: 0
+    mask: 7
+  - x: 112
+    y: 32
+    mask: 356
+  - x: 80
+    y: 0
+    mask: 71
+  - x: 16
+    y: 16
+    mask: 335
+  - x: 176
+    y: 48
+    mask: 484
+  - x: 176
+    y: 32
+    mask: 260
+  - x: 160
+    y: 0
+    mask: 5
+  - x: 176
+    y: 0
+    mask: 295
+  - x: 96
+    y: 48
+    mask: 452
+  - x: 48
+    y: 32
+    mask: 357
+  - x: 112
+    y: 48
+    mask: 69
+  - x: 48
+    y: 0
+    mask: 487
+  - x: 48
+    y: 48
+    mask: 485
+  - x: 128
+    y: 48
+    mask: 457
+  - x: 80
+    y: 48
+    mask: 449
+  - x: 112
+    y: 16
+    mask: 293
+  - x: 16
+    y: 48
+    mask: 461
+  - x: 144
+    y: 48
+    mask: 320
+  - x: 64
+    y: 48
+    mask: 261
+  - x: 64
+    y: 32
+    mask: 329
+  - x: 32
+    y: 48
+    mask: 453
+  - x: 128
+    y: 0
+    mask: 79
+  - x: 0
+    y: 32
+    mask: 365
+  - x: 0
+    y: 48
+    mask: 493
+  - x: 80
+    y: 16
+    mask: 1
+  - x: 64
+    y: 0
+    mask: 324
+  - x: 80
+    y: 32
+    mask: 64
