@@ -7,6 +7,7 @@ using TMPro;
 using System.Linq;
 using Unity.VisualScripting;
 using System;
+using Unity.Scripting.LifecycleManagement;
 public enum Tabs
 {
     All,
@@ -15,7 +16,9 @@ public enum Tabs
     Other,
 }
 
-public class Inventory : MonoBehaviour
+
+[AutoStaticsCleanup]
+public partial class Inventory : MonoBehaviour
 {
     public TextMeshProUGUI moneyText;
     public GameObject inventoryPanel;
@@ -836,7 +839,7 @@ public class Inventory : MonoBehaviour
             List<PlantData> plantDatas = new List<PlantData>();
             foreach (PlantData plant in allPlants)
             {
-             if (plantsSplit.Contains(plant.plantName))
+                if (plantsSplit.Contains(plant.plantName))
                     plantDatas.Add(plant);
             }
             if (plantDatas.Count == 2)

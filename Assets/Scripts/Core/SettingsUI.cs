@@ -8,7 +8,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class SettingsUI : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class SettingsUI : MonoBehaviour
 {
     public static SettingsUI instance;
 

@@ -1,7 +1,9 @@
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 [System.Serializable]
-public class PlantInstance
+[AutoStaticsCleanup]
+public partial class PlantInstance
 {
     public PlantData data;
     public float growthProgress;

@@ -6,7 +6,10 @@ using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class Journal : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class Journal : MonoBehaviour
 {
     public static Journal instance;
 
@@ -46,14 +49,15 @@ public class Journal : MonoBehaviour
 
         InputManager.instance.ToggleJournal += ToggleJournal;
     }
-    private void OnDestroy() {
+    private void OnDestroy()
+    {
         InputManager.instance.ToggleJournal -= ToggleJournal;
     }
     public void ToggleJournal()
     {
-        if(UIManager.instance.TogglePanel(UIPanel.Journal))
+        if (UIManager.instance.TogglePanel(UIPanel.Journal))
         {
-            if(selectedCrop == null && allCrops.Count > 0)
+            if (selectedCrop == null && allCrops.Count > 0)
                 selectedCrop = allCrops[0];
             RefreshJournalUI();
         }
@@ -64,7 +68,7 @@ public class Journal : MonoBehaviour
         {
             if (!UIManager.instance.OpenPanel(UIPanel.Journal))
                 return;
-            if(selectedCrop == null && allCrops.Count > 0)
+            if (selectedCrop == null && allCrops.Count > 0)
                 selectedCrop = allCrops[0];
             RefreshJournalUI();
         }
@@ -81,7 +85,7 @@ public class Journal : MonoBehaviour
     }
     public void DiscoverCrop(PlantData plata, bool showPopup = true)
     {
-        while(plata.basePlantData != null)
+        while (plata.basePlantData != null)
             plata = plata.basePlantData;
 
         if (plata == null || discoveredCrops.Contains(plata))
@@ -151,15 +155,16 @@ public class Journal : MonoBehaviour
             titleText.text = "???";
             statsText.text = "Grow: ??? | Yield: ???";
             descriptionText.text = selectedCrop.journalHint;
-        };
+        }
+        ;
     }
     #region SaveSystem
     private PlantData GetCropById(string id)
     {
-        if(string.IsNullOrEmpty(id)) return null;
-        foreach(PlantData crop in allCrops)
+        if (string.IsNullOrEmpty(id)) return null;
+        foreach (PlantData crop in allCrops)
         {
-            if(crop != null && crop.name == id)
+            if (crop != null && crop.name == id)
                 return crop;
         }
         return null;
@@ -167,9 +172,9 @@ public class Journal : MonoBehaviour
     public List<string> GetDiscoveredIds()
     {
         List<string> ids = new();
-        foreach(PlantData crop in discoveredCrops)
+        foreach (PlantData crop in discoveredCrops)
         {
-            if(crop != null)
+            if (crop != null)
                 ids.Add(crop.name);
         }
         return ids;
@@ -177,16 +182,16 @@ public class Journal : MonoBehaviour
     public void LoadDiscoveredIds(List<string> savedIds)
     {
         discoveredCrops.Clear();
-        if(savedIds != null)
+        if (savedIds != null)
         {
-            foreach(string id in savedIds)
+            foreach (string id in savedIds)
             {
                 PlantData crop = GetCropById(id);
-                if(crop !=  null)
+                if (crop != null)
                     DiscoverCrop(crop, showPopup: false);
             }
         }
-        if(UIManager.instance.IsOpen(UIPanel.Journal))
+        if (UIManager.instance.IsOpen(UIPanel.Journal))
             RefreshJournalUI();
     }
     #endregion

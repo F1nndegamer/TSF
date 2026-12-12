@@ -4,7 +4,10 @@ using UnityEngine.UI;
 using TMPro;
 using System.Linq;
 using System.Data;
-public class Shop : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class Shop : MonoBehaviour
 {
     public static Shop instance;
 
@@ -113,7 +116,7 @@ public class Shop : MonoBehaviour
         SelectedItem = null;
         RebuildList();
 
-       if(activeRows.Count > 0 && activeRows[0] != null && activeRows[0].RowButton != null)
+        if (activeRows.Count > 0 && activeRows[0] != null && activeRows[0].RowButton != null)
         {
             activeRows[0].RowButton.onClick.Invoke();
             return;

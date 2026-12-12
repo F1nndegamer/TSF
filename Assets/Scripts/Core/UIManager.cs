@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.UIElements;
-
+using Unity.Scripting.LifecycleManagement;
 public enum UIPanel
 {
     None,
@@ -12,7 +12,9 @@ public enum UIPanel
     Shop,
     Experiment,
 }
-public class UIManager : MonoBehaviour
+
+[AutoStaticsCleanup]
+public partial class UIManager : MonoBehaviour
 {
     public static UIManager instance;
 

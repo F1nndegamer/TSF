@@ -2,7 +2,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class ShopItemRow : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class ShopItemRow : MonoBehaviour
 {
     public Image icon;
     public TextMeshProUGUI nameText;

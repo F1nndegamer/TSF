@@ -2,8 +2,11 @@ using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+using Unity.Scripting.LifecycleManagement;
 [CreateAssetMenu(fileName = "New Plant", menuName = "Farming/Plant", order = 1)]
-public class PlantData : ScriptableObject
+
+[AutoStaticsCleanup]
+public partial class PlantData : ScriptableObject
 {
     public string plantName;
 

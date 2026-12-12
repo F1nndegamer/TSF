@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
 
+using Unity.Scripting.LifecycleManagement;
+
 [System.Serializable]
-public class SaveData
+
+[AutoStaticsCleanup]
+public partial class SaveData
 {
     public int version = 1;
     public int money;
@@ -12,7 +16,9 @@ public class SaveData
     public List<string> unlockedRecipeIds = new();
 }
 [System.Serializable]
-public class InventorySlotSave
+
+[AutoStaticsCleanup]
+public partial class InventorySlotSave
 {
     public string itemId;
     public int count;

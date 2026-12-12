@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ProcCrop : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class ProcCrop : MonoBehaviour
 {
     public static ProcCrop instance;
     private Dictionary<string, PlantData> generatedCache = new();
@@ -9,7 +12,7 @@ public class ProcCrop : MonoBehaviour
     {
         instance = this;
     }
-    public PlantData GetOrCreateVarient(Recipe recipe) 
+    public PlantData GetOrCreateVarient(Recipe recipe)
     {
         PlantData source = recipe.basePlantvarient != null ? recipe.basePlantvarient : recipe.resultingSpecies;
         if (source == null) return null;

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Unity.Collections;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 using UnityEngine.Categorization;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using Unity.Scripting.LifecycleManagement;
 public enum ToolType
 {
     Nothing,
@@ -18,7 +18,9 @@ public enum ToolType
     Buy,
     Sell,
 }
-public class TileUpdater : MonoBehaviour
+
+[AutoStaticsCleanup]
+public partial class TileUpdater : MonoBehaviour
 {
     public static TileUpdater instance;
     public ToolType selectedtool = ToolType.Hoe;

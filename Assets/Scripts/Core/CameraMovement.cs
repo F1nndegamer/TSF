@@ -5,7 +5,10 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 
-public class CameraMovement : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class CameraMovement : MonoBehaviour
 {
     public float basespeed = 5f;
     public float SprintIncrease = 2f;
@@ -15,7 +18,7 @@ public class CameraMovement : MonoBehaviour
     public Vector2 BottomLeft;
     private Vector3 velocity = Vector3.zero;
     private Vector3 targetPosition;
-    
+
     void Start()
     {
         targetPosition = transform.position;

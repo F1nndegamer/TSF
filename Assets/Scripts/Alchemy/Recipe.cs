@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-
+using Unity.Scripting.LifecycleManagement;
 [Flags]
 public enum ExperimentResultType
 {
@@ -19,7 +19,8 @@ public enum VarientModifier
 }
 
 [CreateAssetMenu(fileName = "New recipe", menuName = "Farming/Experiment", order = 2)]
-public class Recipe : ScriptableObject
+[AutoStaticsCleanup]
+public partial class Recipe : ScriptableObject
 {
     public string recipeName;
     public ExperimentResultType resultType = ExperimentResultType.NewTypeVarient;
@@ -55,7 +56,7 @@ public class Recipe : ScriptableObject
     {
         string[] basenames = new string[2];
         PlantData data = IngredientA;
-        while(data.basePlantData != null)
+        while (data.basePlantData != null)
             data = data.basePlantData;
         basenames[0] = data.plantName;
         data = IngredientB;

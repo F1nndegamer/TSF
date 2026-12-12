@@ -1,8 +1,10 @@
 using UnityEngine;
 using System;
-
+using Unity.Scripting.LifecycleManagement;
 [Serializable]
-public class ShopData
+
+[AutoStaticsCleanup]
+public partial class ShopData
 {
     public string itemName;
     public PlantData plantData;

@@ -3,7 +3,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-public class InputManager : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class InputManager : MonoBehaviour
 {
     public static InputManager instance;
     private GameInputAction input;
@@ -143,7 +146,7 @@ public class InputManager : MonoBehaviour
     }
     public IEnumerable<InputAction> Getactions()
     {
-        if(input == null) yield break;
+        if (input == null) yield break;
         yield return input.Player.Move;
         yield return input.Player.Sprint;
         yield return input.Player.ToggleInventory;

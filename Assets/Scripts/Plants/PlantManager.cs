@@ -4,7 +4,10 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class PlantManager : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class PlantManager : MonoBehaviour
 {
     public static PlantManager instance;
     public Tilemap plantTileMap;

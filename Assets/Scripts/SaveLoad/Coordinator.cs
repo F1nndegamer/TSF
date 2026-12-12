@@ -4,7 +4,10 @@ using System.Collections;
 using Unity.VectorGraphics;
 using UnityEngine.SceneManagement;
 
-public class Coordinator : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class Coordinator : MonoBehaviour
 {
     public static Coordinator instance;
     [SerializeField] private float autoSaveInterval = 30f;

@@ -3,7 +3,10 @@ using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 
-public class MouseToGrid : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class MouseToGrid : MonoBehaviour
 {
     private Camera cam;
     private GridLayout grid;
@@ -47,7 +50,7 @@ public class MouseToGrid : MonoBehaviour
     }
     void ApplyCursorState()
     {
-        if(UIManager.instance.HasOpenPanel())
+        if (UIManager.instance.HasOpenPanel())
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -129,7 +132,7 @@ public class MouseToGrid : MonoBehaviour
     }
     private void ClearTile()
     {
-        if(lastTile.x == int.MinValue)
+        if (lastTile.x == int.MinValue)
             return;
         mouseDisplayMap.SetTile(lastTile, null);
         lastTile = new Vector3Int(int.MinValue, int.MinValue, int.MinValue);
@@ -142,7 +145,7 @@ public class MouseToGrid : MonoBehaviour
         Vector3Int minCell = grid.WorldToCell(bottomLeft);
         Vector3Int maxCell = grid.WorldToCell(topRight);
 
-        if(minCell.x > maxCell.x) (minCell.x, maxCell.x) = (maxCell.x, minCell.x);
+        if (minCell.x > maxCell.x) (minCell.x, maxCell.x) = (maxCell.x, minCell.x);
         if (minCell.y > maxCell.y) (minCell.y, maxCell.y) = (maxCell.y, minCell.y);
 
         cell.x = Mathf.Clamp(cell.x, minCell.x, maxCell.x);

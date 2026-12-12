@@ -2,7 +2,10 @@ using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class JournalSlot : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class JournalSlot : MonoBehaviour
 {
     public Image backgroundImage;
     public Image plantIcon;
@@ -11,7 +14,7 @@ public class JournalSlot : MonoBehaviour
     public void Setup(PlantData plant, bool isDiscovered, bool isSelected, Sprite normalbg, Sprite selectedBg, System.Action onClick)
     {
         backgroundImage.sprite = isSelected ? selectedBg : normalbg;
-        if(plant != null && plant.inventorySprite != null)
+        if (plant != null && plant.inventorySprite != null)
         {
             plantIcon.enabled = true;
             plantIcon.sprite = plant.inventorySprite;

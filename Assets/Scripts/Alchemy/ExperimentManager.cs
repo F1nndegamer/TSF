@@ -8,7 +8,10 @@ using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine.InputSystem.Composites;
 using System.Linq;
 using System;
-public class ExperimentManager : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class ExperimentManager : MonoBehaviour
 {
     public static ExperimentManager instance;
 

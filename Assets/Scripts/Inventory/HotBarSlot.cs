@@ -1,6 +1,6 @@
 using TMPro;
 using UnityEngine;
-
+using Unity.Scripting.LifecycleManagement;
 public enum Function
 {
     Hoe,
@@ -13,7 +13,9 @@ public enum Function
     Plant,
     Nothing,
 }
-public class HotBarSlot : MonoBehaviour
+
+[AutoStaticsCleanup]
+public partial class HotBarSlot : MonoBehaviour
 {
     public Function function;
     public PlantData data;
@@ -32,7 +34,7 @@ public class HotBarSlot : MonoBehaviour
             }
         }
     }
-    
+
     public void ClearSlot()
     {
         function = Function.Nothing;

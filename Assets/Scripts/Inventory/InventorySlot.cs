@@ -1,6 +1,9 @@
 using UnityEngine;
 
-public class InventorySlot : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class InventorySlot : MonoBehaviour
 {
     public int number = 0;
     void Start()

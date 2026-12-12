@@ -5,10 +5,14 @@ using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
 
-public class TileManager : MonoBehaviour
+using Unity.Scripting.LifecycleManagement;
+
+[AutoStaticsCleanup]
+public partial class TileManager : MonoBehaviour
 {
     public static TileManager instance;
     public Tilemap groundTilemap;
+    public Tilemap grassTilemap;
 
     public Tilemap statusTileMap;
     private Dictionary<Vector3Int, TileData> tiles = new();
@@ -41,7 +45,7 @@ public class TileManager : MonoBehaviour
         }
         data.groundType = GroundType.Tilled;
 
-        groundTilemap.SetTile(position, tilledTile);
+        grassTilemap.SetTile(position, null);
     }
     public void AlarmTile(Vector3Int position)
     {
@@ -85,6 +89,7 @@ public class TileManager : MonoBehaviour
             return;
         PlantManager.instance.HarvestPlant(position);
     }
+
     public void UntillTile(Vector3Int position)
     {
         TileData data = GetorCreateTile(position);
@@ -93,7 +98,7 @@ public class TileManager : MonoBehaviour
         if (data.groundType != GroundType.Tilled && data.groundType != GroundType.Watered)
             return;
         data.groundType = GroundType.Grass;
-        groundTilemap.SetTile(position, grassTile);
+        grassTilemap.SetTile(position, grassTile);
     }
     public void UnWaterTile(Vector3Int position, float amount)
     {
@@ -158,8 +163,8 @@ public class TileManager : MonoBehaviour
         //clear all groundTilemapTiles 
         foreach (var position in groundTilemap.cellBounds.allPositionsWithin)
         {
-            if (groundTilemap.GetTile(position) == null) continue;
-            groundTilemap.SetTile(position, grassTile);
+            if (grassTilemap.GetTile(position) == null) continue;
+            grassTilemap.SetTile(position, grassTile);
         }
         statusTileMap.ClearAllTiles();
         PlantManager.instance.ClearAllPlants();
@@ -178,9 +183,11 @@ public class TileManager : MonoBehaviour
             switch (ground)
             {
                 case GroundType.Tilled:
+                    grassTilemap.SetTile(pos, null);
                     groundTilemap.SetTile(pos, tilledTile);
                     break;
                 case GroundType.Watered:
+                    grassTilemap.SetTile(pos, null);
                     groundTilemap.SetTile(pos, wateredTile);
                     break;
                 default:
