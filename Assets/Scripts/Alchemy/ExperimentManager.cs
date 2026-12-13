@@ -143,7 +143,7 @@ public partial class ExperimentManager : MonoBehaviour
         }
 
         Dictionary<PlantData, int> ownedPlants = Inventory.instance.GetAllPlants();
-
+        int spawnedRows = 0;
         foreach (var kvp in ownedPlants.OrderBy(x => x.Key.basePlantData != null ? x.Key.basePlantData.plantName : x.Key.plantName))
         {
             PlantData plant = kvp.Key;
@@ -159,7 +159,7 @@ public partial class ExperimentManager : MonoBehaviour
 
             if (available <= 0)
                 continue;
-
+            spawnedRows = +1;
             GameObject slotrecObj = Instantiate(pickerSlotPrefab, pickerGridParent);
             InventoryItem itemUI = slotrecObj.GetComponentInChildren<InventoryItem>();
             if (itemUI != null)
@@ -174,6 +174,18 @@ public partial class ExperimentManager : MonoBehaviour
                 btn.onClick.AddListener(() => OnPickerCropClicked(captureplant));
             }
         }
+        for (int i = spawnedRows; i < 30; i++)
+        {
+            GameObject slotrecObj = Instantiate(pickerSlotPrefab, pickerGridParent);
+            Button btn = slotrecObj.GetComponent<Button>();
+            InventoryItem itemUI = slotrecObj.GetComponentInChildren<InventoryItem>();
+            if (itemUI != null)
+            {
+                itemUI.Sprite.color = Color.clear;
+                itemUI.countText.text = "";
+            }
+        }
+
     }
     private void OnPickerCropClicked(PlantData plata)
     {
