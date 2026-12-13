@@ -159,13 +159,13 @@ The first crop will be the turnip: DONE
  
 - Add sprites for the crops and their growth stages. DONE
 - Improve the inventory and journal interfaces. DONE
-- UI Updating, align everything and new assets
+- Make the ground and soil tiles look good. DONE
+- UI Updating, align everything and new assets ONGOING
+- Add sound effects for planting, watering, and harvesting. NEXT
+- Add background music. NEXT
 - Water fade in would be cool,
 - Settle on a consistent art style.
-- Make the ground and soil tiles look good.
 - Add animations where they make sense.
-- Add sound effects for planting, watering, and harvesting.
-- Add background music.
 - Add small visual details that make the world feel alive.
 
 # 10. Saving and finishing the game
