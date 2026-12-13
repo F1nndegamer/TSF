@@ -191,7 +191,7 @@ public partial class TileManager : MonoBehaviour
                     groundTilemap.SetTile(pos, wateredTile);
                     break;
                 default:
-                    groundTilemap.SetTile(pos, grassTile);
+                    grassTilemap.SetTile(pos, grassTile);
                     break;
             }
             if (!string.IsNullOrEmpty(saved.cropId))
