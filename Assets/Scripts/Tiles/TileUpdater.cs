@@ -44,7 +44,7 @@ public partial class TileUpdater : MonoBehaviour
             HotBarSlot slot = child.GetComponent<HotBarSlot>();
             barslots.Add(slot);
         }
-        SelectToolType(selectedtool);
+        SelectTool(1);
         DrawHotBar();
     }
     public void OnDestroy()
