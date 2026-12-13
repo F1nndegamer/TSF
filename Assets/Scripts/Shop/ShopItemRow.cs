@@ -31,4 +31,4 @@ public partial class ShopItemRow : MonoBehaviour
         RowButton.onClick.RemoveAllListeners();
         RowButton.onClick.AddListener(() => ownerShop.SelectItem(data));
     }
-}
+} 
