@@ -190,7 +190,7 @@ public partial class Inventory : MonoBehaviour
     public void RefreshMoney()
     {
         string formatted = GameManager.Money.ToString("D3");
-        moneyText.text = formatted + "g";
+        moneyText.text = formatted + "G";
     }
     private struct InventorySlotEntry
     {

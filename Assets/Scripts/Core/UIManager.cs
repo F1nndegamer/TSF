@@ -1,7 +1,5 @@
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Assemblies;
-using UnityEngine.UIElements;
 using Unity.Scripting.LifecycleManagement;
 public enum UIPanel
 {

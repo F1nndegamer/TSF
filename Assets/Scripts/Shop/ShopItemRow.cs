@@ -26,7 +26,7 @@ public partial class ShopItemRow : MonoBehaviour
         int buyPrice = data.plantData.seeds.buyPrice;
         int sellPrice = data.plantData.sellPrice;
         int price = ownerShop.IsSellingMode ? sellPrice : buyPrice;
-        priceText.text = price + "g";
+        priceText.text = price + "G";
 
         RowButton.onClick.RemoveAllListeners();
         RowButton.onClick.AddListener(() => ownerShop.SelectItem(data));

@@ -255,7 +255,7 @@ public partial class Shop : MonoBehaviour
 
         detailUnitPriceText.text = unitPrice + "g each";
         amountinput.text = Quantity.ToString();
-        totalPriceText.text = "Total: " + totalPrice + "g";
+        totalPriceText.text = "Total: " + totalPrice + "G";
         confirmButtonLabel.text = IsSellingMode ? "SELL" : "BUY";
         if (!IsSellingMode)
         {
@@ -318,7 +318,7 @@ public partial class Shop : MonoBehaviour
     }
     public void RefreshMoneyUI()
     {
-        string formatted = GameManager.Money.ToString("D3") + "g";
+        string formatted = GameManager.Money.ToString("D3") + "G";
         if (moneyText != null)
             moneyText.text = formatted;
 
