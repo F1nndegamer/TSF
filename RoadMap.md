@@ -212,3 +212,19 @@ The first crop will be the turnip: DONE
 - I should focus on making the game enjoyable, not just getting tasks checked off.
 
 **Most importantly: I want to finish a small, playable game before I start trying to make the huge version in my head.**
+
+# Adition brainstorm
+
+- Press 2 when item selected to transport to that slot,
+- fix pop-up sprite
+
+- Limiting plant space
+    - Plots
+        - Grid lock system Need to use plants and money to unlock them
+
+- Goal system,
+    - Pop up animtion,
+    - Animation for the progress,
+    - Basically pop up with progress bar,
+    - Different tiers of achievements for money, plant amount
+    - Also hidden achievements,

@@ -157,14 +157,9 @@ public partial class InputManager : MonoBehaviour
         yield return input.Player.MoveToInv;
     }
     private void OnToggleExperiment(InputAction.CallbackContext ctx) => ToggleExperiment?.Invoke();
-
     private void OnToggleInventory(InputAction.CallbackContext ctx) => ToggleInventory?.Invoke();
     private void OnToggleJournal(InputAction.CallbackContext ctx) => ToggleJournal?.Invoke();
     private void OnMoveToHotbar(InputAction.CallbackContext ctx) => MoveToHotbar?.Invoke();
-    private void OnClose(InputAction.CallbackContext ctx) => Close?.Invoke();
-
-    private void OnToggleShop(InputAction.CallbackContext ctx) => ToggleShop?.Invoke();
-
     private void OnSlot1(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(1);
     private void OnSlot2(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(2);
     private void OnSlot3(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(3);
@@ -175,5 +170,7 @@ public partial class InputManager : MonoBehaviour
     private void OnSlot8(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(8);
     private void OnSlot9(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(9);
     private void OnSlot0(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(0);
+    private void OnToggleShop(InputAction.CallbackContext ctx) => ToggleShop?.Invoke();
     private void OnMoveToInv(InputAction.CallbackContext ctx) => MoveToInv?.Invoke();
+    private void OnClose(InputAction.CallbackContext ctx) => Close?.Invoke();
 }
