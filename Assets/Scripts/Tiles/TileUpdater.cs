@@ -61,7 +61,6 @@ public partial class TileUpdater : MonoBehaviour
     {
         Mouse mouse = Mouse.current;
 
-
         if (mouse != null && !UIManager.instance.HasOpenPanel())
         {
             float scroll = mouse.scroll.ReadValue().y;
@@ -77,7 +76,7 @@ public partial class TileUpdater : MonoBehaviour
                 SelectTool(nextIndex + 1);
             }
         }
-        if (mouse == null || !mouse.leftButton.isPressed)
+        if (mouse == null || !mouse.leftButton.isPressed || UIManager.instance.HasOpenPanel())
         {
             lastTilePosition = new Vector3Int(int.MinValue, int.MinValue);
             return;
@@ -130,6 +129,18 @@ public partial class TileUpdater : MonoBehaviour
         {
             Inventory.instance.MovePlantToInv(activeBarSlot.data);
         }
+    }
+    public HotBarSlot Getbarslot(int index)
+    {
+        if (index < 0 || index >= hotBarContainerParent.childCount || index >= hotBaritemParent.childCount)
+            return null;
+        //Lets find the tool
+        Transform item = hotBaritemParent.GetChild(index);
+        HotBarSlot barSlot = item.GetComponent<HotBarSlot>();
+        if (barSlot.function == Function.Plant || barSlot.function == Function.Seeds)
+            return barSlot;
+        else
+            return null;
     }
     public void SelectTool(int invIndex)
     {
