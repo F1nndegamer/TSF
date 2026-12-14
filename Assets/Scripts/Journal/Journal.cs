@@ -35,10 +35,11 @@ public partial class Journal : MonoBehaviour
 
     private HashSet<PlantData> discoveredCrops = new();
     private PlantData selectedCrop;
-
+    private Animator PopUpanimator;
     void Awake()
     {
         instance = this;
+        PopUpanimator = discoveryPopup.GetComponent<Animator>();
     }
     void Start()
     {
@@ -103,11 +104,14 @@ public partial class Journal : MonoBehaviour
     }
     private System.Collections.IEnumerator ShowDiscovery(PlantData data)
     {
+        PopUpanimator.SetBool("Pop-Down", true);
         discoveryPopup.SetActive(true);
         if (popupIcon != null) popupIcon.sprite = data.inventorySprite;
         if (popupText != null) popupText.text = "New Entry: " + data.plantName;
 
         yield return new WaitForSeconds(3f);
+        PopUpanimator.SetBool("Pop-Down", true);
+        yield return new WaitForSeconds(0.5f);
         discoveryPopup.SetActive(false);
     }
     public void RefreshJournalUI()
