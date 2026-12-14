@@ -3,10 +3,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine.EventSystems;
 
 [AutoStaticsCleanup]
-public partial class InventoryItem : MonoBehaviour
+public partial class InventoryItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public Image Sprite;
     public TextMeshProUGUI countText;
+    void IPointerEnterHandler.OnPointerEnter(PointerEventData data)
+    {
+        Inventory.instance.UpdateHover(this, true);
+    }
+    void IPointerExitHandler.OnPointerExit(PointerEventData data)
+    {
+        Inventory.instance.UpdateHover(this, false);
+    }
 }

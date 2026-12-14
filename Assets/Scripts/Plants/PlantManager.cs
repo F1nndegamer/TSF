@@ -47,6 +47,8 @@ public partial class PlantManager : MonoBehaviour
             return false;
         if (data.seeds.growthTime <= 0)
             return false;
+        if (UIManager.instance.HasOpenPanel())
+            return false;
         if (Inventory.instance.TryGetSeeds(data) > 0)
         {
             Inventory.instance.RemoveSeeds(data, 1);

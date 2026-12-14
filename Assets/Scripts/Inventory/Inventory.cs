@@ -8,6 +8,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using System;
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine.EventSystems;
 public enum Tabs
 {
     All,
@@ -62,6 +63,7 @@ public partial class Inventory : MonoBehaviour
     private Sprite heldSprite;
     private int heldFromInvSlot = -1;
     private int heldFromHotbarSlot = -1;
+    [HideInInspector] public int hoveredIndex = -1;
 
     private void Start()
     {
@@ -272,6 +274,37 @@ public partial class Inventory : MonoBehaviour
         if (currentTab == Tabs.All || currentTab == Tabs.Plants)
             AppendMissing(plants, false);
     }
+    public void UpdateHover(InventoryItem item, bool isEnter)
+    {
+        Debug.Log(item.name + isEnter);
+        if (isEnter)
+        {
+            int index = -1;
+            for (int i = 0; i < slotItems.Count; i++)
+            {
+                if (item == slotItems[i])
+                {
+                    index = i;
+                }
+            }
+            Debug.Log("HoverIndex = " + index + " Old was " + hoveredIndex);
+            hoveredIndex = index;
+        }
+        else
+        {
+            int index = -1;
+            for (int i = 0; i < slotItems.Count; i++)
+            {
+                if (item == slotItems[i])
+                {
+                    index = i;
+                }
+            }
+            if (hoveredIndex == index)
+                hoveredIndex = -1;
+
+        }
+    }
     public void InitialiseInv()
     {
         for (int i = activeSlots.Count - 1; i >= 0; i--)
@@ -471,6 +504,48 @@ public partial class Inventory : MonoBehaviour
                 MoveDragCursor();
             }
         }
+    }
+    public void MoveToSlot(int Toindex)
+    {
+        int index = hoveredIndex;
+        if (index == -1)
+            return;
+        Debug.Log("got");
+        if (!slotData[index].HasValue)
+        {
+            //TileUpdater.instance.hot //TODO:
+            return;
+        }
+        Debug.Log("Has value");
+        if (isHoldingItem)
+            CancelItemHeld();
+
+        var clicked = slotData[index].Value;
+        bool isSeed = clicked.category == Tabs.Seeds;
+        PlantData data = clicked.data;
+
+        if (isSeed)
+        {
+            data.seeds.HotBarSlot = Toindex;
+            Debug.Log("IsSeed");
+            if (data.seeds.location == Location.hotBar)
+                MoveSeedToInv(data);
+            else
+                MoveSeedToHotBar(data);
+        }
+        else
+        {
+            Debug.Log("Plant");
+            data.HotBarSlot = Toindex;
+            if (data.location == Location.hotBar)
+                MovePlantToInv(data);
+            else
+            {
+                Debug.Log("Move to hotabr");
+                MovePlantToHotBar(data);
+            }
+        }
+        return;
     }
     private void PlaceHeldItemInInventorySlot(int targetindex)
     {
@@ -782,7 +857,9 @@ public partial class Inventory : MonoBehaviour
     {
         if (data.location == Location.hotBar)
             return;
-        int position = GetNextHotBarSlot();
+        int position = data.HotBarSlot;
+        if (data.HotBarSlot == -1)
+            position = GetNextHotBarSlot();
         if (position == -1)
             return;
         data.location = Location.hotBar;

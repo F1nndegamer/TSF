@@ -136,6 +136,10 @@ public partial class TileUpdater : MonoBehaviour
         invIndex = invIndex == 0 ? 9 : invIndex - 1;
         if (invIndex < 0 || invIndex >= hotBarContainerParent.childCount || invIndex >= hotBaritemParent.childCount)
             return;
+        if (UIManager.instance.currentPanel == UIPanel.Inventory)
+            Inventory.instance.MoveToSlot(invIndex);
+        if (UIManager.instance.HasOpenPanel())
+            return;
         selectedSlotIndex = invIndex;
         foreach (Transform child in hotBarContainerParent)
             child.GetComponent<Image>().sprite = inActiveSprite;
