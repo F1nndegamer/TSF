@@ -53,8 +53,11 @@ public class MainMenu : MonoBehaviour
         if (settingsButton != null) settingsButton.onClick.AddListener(() => ShowPanel(settingsPanel));
         if (quitButton != null) quitButton.onClick.AddListener(Quit);
 
-        if (confirmYesButton != null) confirmYesButton.onClick.AddListener(AcceptTutorial);
-        if (confirmNoButton != null) confirmNoButton.onClick.AddListener(DeclineTutorial);
+        if (confirmYesButton != null) confirmYesButton.onClick.AddListener(BeginNewGame);
+        if (confirmNoButton != null) confirmNoButton.onClick.AddListener(() => ShowPanel(mainPanel));
+
+        if (tutorialYesButton != null) tutorialYesButton.onClick.AddListener(AcceptTutorial);
+        if (tutorialNoButton != null) tutorialNoButton.onClick.AddListener(DeclineTutorial);
 
         if (settingsBackButton != null) settingsBackButton.onClick.AddListener(() => ShowPanel(mainPanel));
         if (fullScreenButton != null) fullScreenButton.onClick.AddListener(ToggelFullScreen);
