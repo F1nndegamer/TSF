@@ -130,9 +130,9 @@ The first crop will be the turnip: DONE
 - Journal reports incorrect discovered amounts DONE
 - UI overlaps in recipe book. DONE
 - Experiment tab gets cluttered aswell DONE(For now)
+- Sort Modes, value, quantity, type, date etc. (Not a big deal, and complicated) DONE
+- Tutorial needed Moved to main roadmap NEXT
 - ADD LEEK (Will do when I have art motivation)
-- Sort Modes, value, quantity, type, date etc. (Not a big deal, and complicated)
-- Tutorial needed Moved to main roadmap
 
 # 8. Expand the world
 
@@ -142,18 +142,12 @@ The first crop will be the turnip: DONE
 - Make tile store water amount, not just binary (could be another mutation) DONE 
 - Pause menu, DONE
 - Icon for crop modifier (Needs art)
-- Limit Area
 - Tutorial
 - Goals are needed.
 - Story
-- I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all)
+- I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
 - Create the world layout.
-- Add more areas to explore.
-- Add decorations and environmental details.
-- Add different types of ground and terrain.
-- Add more places where crops can be grown.
-- Add buildings or other useful locations if needed.
-- Add optional characters or other interactions if they fit the game.
+- Create GridLock system
 
 # 9. Improve the visuals and sound
  
@@ -164,8 +158,6 @@ The first crop will be the turnip: DONE
 - Add sound effects for planting, watering, and harvesting. NEXT
 - Add background music. NEXT
 - Water fade in would be cool,
-- Settle on a consistent art style.
-- Add animations where they make sense.
 - Add small visual details that make the world feel alive.
 
 # 10. Saving and finishing the game
@@ -184,7 +176,7 @@ The first crop will be the turnip: DONE
 
 # Actually Finishing
 
-- Main Menu
+- Main Menu DONE
 - Itch.io Page
 - Finalize README
 
@@ -214,9 +206,6 @@ The first crop will be the turnip: DONE
 **Most importantly: I want to finish a small, playable game before I start trying to make the huge version in my head.**
 
 # Adition brainstorm
-
-- Press 2 when item selected to transport to that slot,
-- fix pop-up sprite
 
 - Limiting plant space
     - Plots
