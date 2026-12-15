@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine.SceneManagement;
 
 [AutoStaticsCleanup]
 public partial class SettingsUI : MonoBehaviour
@@ -257,10 +258,7 @@ public partial class SettingsUI : MonoBehaviour
     public void QuitGame()
     {
         Time.timeScale = 1f;
-        Application.Quit();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
+        SceneManager.LoadScene(0);
     }
     private void SetStatus(string message)
     {
