@@ -73,11 +73,17 @@ public partial class Inventory : MonoBehaviour
 
     private void Start()
     {
-        tabParent.GetChild(0)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.All));
-        tabParent.GetChild(1)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Seeds));
-        tabParent.GetChild(2)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Plants));
-        tabParent.GetChild(3)?.GetComponent<Button>()?.onClick.AddListener(() => SwitchTabs(Tabs.Other));
-
+        if (tabParent != null && tabParent.childCount >= 4)
+        {
+            Tabs[] order = { Tabs.All, Tabs.Seeds, Tabs.Plants, Tabs.Other };
+            for (int i = 0; i < order.Length; i++)
+            {
+                Tabs tab = order[i];
+                Button b = tabParent.GetChild(i).GetComponent<Button>();
+                if (b != null)
+                    b.onClick.AddListener(() => SwitchTabs(tab));
+            }
+        }
         if (nameSort != null)
             nameSort.onClick.AddListener(() => SortInventory(0));
         if (sellSort != null)
@@ -532,6 +538,7 @@ public partial class Inventory : MonoBehaviour
         }
         return -1;
     }
+
     public void MoveToSlot(int Toindex)
     {
         int index = GeHoveredSlotIndex();
@@ -756,6 +763,8 @@ public partial class Inventory : MonoBehaviour
     }
     public void SwitchTabs(Tabs tab)
     {
+        if (tabParent == null)
+            return;
         CancelItemHeld();
         currentTab = tab;
         List<GameObject> tabObject = new();
