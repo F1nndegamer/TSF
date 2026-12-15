@@ -36,6 +36,8 @@ public partial class Journal : MonoBehaviour
     private HashSet<PlantData> discoveredCrops = new();
     private PlantData selectedCrop;
     private Animator PopUpanimator;
+    private Coroutine current;
+    private List<PlantData> queue = new List<PlantData>();
     void Awake()
     {
         instance = this;
@@ -95,24 +97,32 @@ public partial class Journal : MonoBehaviour
         discoveredCrops.Add(plata);
         if (showPopup && discoveryPopup != null)
         {
-            StartCoroutine(ShowDiscovery(plata));
+            queue.Add(plata);
+            if (current == null)
+                current = StartCoroutine(ShowDiscovery());
         }
         if (UIManager.instance.IsOpen(UIPanel.Journal))
         {
             RefreshJournalUI();
         }
     }
-    private System.Collections.IEnumerator ShowDiscovery(PlantData data)
+    private System.Collections.IEnumerator ShowDiscovery()
     {
-        PopUpanimator.SetBool("Pop-Down", true);
-        discoveryPopup.SetActive(true);
-        if (popupIcon != null) popupIcon.sprite = data.inventorySprite;
-        if (popupText != null) popupText.text = "New Entry: " + data.plantName;
+        while (queue.Count > 0)
+        {
+            PlantData data = queue[0];
+            queue.RemoveAt(0);
+            discoveryPopup.SetActive(true);
+            PopUpanimator.SetBool("Pop-Down", false);
+            if (popupIcon != null) popupIcon.sprite = data.inventorySprite;
+            if (popupText != null) popupText.text = "New Entry: " + data.plantName;
 
-        yield return new WaitForSeconds(3f);
-        PopUpanimator.SetBool("Pop-Down", true);
-        yield return new WaitForSeconds(0.5f);
-        discoveryPopup.SetActive(false);
+            yield return new WaitForSeconds(3f);
+            PopUpanimator.SetBool("Pop-Down", true);
+            yield return new WaitForSeconds(0.5f);
+            discoveryPopup.SetActive(false);
+        }
+            current = null;
     }
     public void RefreshJournalUI()
     {
@@ -141,6 +151,7 @@ public partial class Journal : MonoBehaviour
     {
         if (selectedCrop == null)
             return;
+
         bool unlocked = isDiscovered(selectedCrop);
 
         previewIcon.enabled = true;
