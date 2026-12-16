@@ -1635,6 +1635,7 @@ MonoBehaviour:
   tutorialYesButton: {fileID: 1911077765}
   tutorialNoButton: {fileID: 153287794}
   settingsBackButton: {fileID: 1990293574}
+  fullScreenButton: {fileID: 102059880}
   musicSlider: {fileID: 135748531}
   sfxSlider: {fileID: 1029578501}
   fullscreenButton: {fileID: 102059880}
