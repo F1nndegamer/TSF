@@ -167,6 +167,7 @@ public partial class Shop : MonoBehaviour
                     activeRows.Add(row);
                 }
             }
+            SelectItem(activeRows[0].data);
         }
     }
     public void SelectItem(ShopData item)
