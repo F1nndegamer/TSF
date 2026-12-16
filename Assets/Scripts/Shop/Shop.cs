@@ -303,10 +303,13 @@ public partial class Shop : MonoBehaviour
             int owned = SelectedIsSeed ? Inventory.instance.TryGetSeeds(pData) : Inventory.instance.TryGetPlant(pData);
             if (owned < Quantity)
                 return;
+            bool same = owned == Quantity;
             if (SelectedIsSeed)
                 Inventory.instance.RemoveSeeds(pData, Quantity);
             else
                 Inventory.instance.RemovePlant(pData, Quantity);
+            if (same)
+                RebuildList();
             int SellPrice = SelectedItem.plantData.sellPrice;
             GameManager.Money += SellPrice * Quantity;
         }
