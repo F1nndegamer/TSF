@@ -210,13 +210,14 @@ public partial class SettingsUI : MonoBehaviour
     }
     private void OnMusicVolumeChanged(float value)
     {
-        PlayerPrefs.SetFloat(MusicVolKey, value);
-        PlayerPrefs.Save();
+        MusicManager.instance.SetMusicVolume(value);
+        MusicManager.Sfx("ui_click");
     }
     private void OnSfxVolumeChanged(float value)
     {
-        PlayerPrefs.SetFloat(SfxVolKey, value);
-        PlayerPrefs.Save();
+
+        MusicManager.instance.SetSfxVolume(value);
+        MusicManager.Sfx("ui_click");
     }
     private void ToggleFullScreen()
     {

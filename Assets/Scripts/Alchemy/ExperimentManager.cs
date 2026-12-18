@@ -494,8 +494,7 @@ public partial class ExperimentManager : MonoBehaviour
             Destroy(recipeListParent.GetChild(i).gameObject);
         }
         bool hasrecipes = false;
-        foreach (Recipe recipe in unlockedRecipes.OrderBy(r => r.resultType == ExperimentResultType.NewSpecies ? 0 : 1)
-                                                    .ThenBy(recipeListParent => recipeListParent.resultingSpecies != null ? recipeListParent.resultingSpecies.plantName : recipeListParent.recipeName))
+        foreach (Recipe recipe in unlockedRecipes.OrderBy(r => r.resultType == ExperimentResultType.NewSpecies ? 0 : 1).ThenBy(recipeListParent => recipeListParent.resultingSpecies != null ? recipeListParent.resultingSpecies.plantName : recipeListParent.recipeName))
         {
             hasrecipes = true;
             GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);

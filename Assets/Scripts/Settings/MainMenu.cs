@@ -65,12 +65,20 @@ public class MainMenu : MonoBehaviour
         if (musicSlider != null)
         {
             musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(MusicVolKey, 0.8f));
-            musicSlider.onValueChanged.AddListener(v => SaveFloat(MusicVolKey, v));
+            musicSlider.onValueChanged.AddListener(v =>
+                {
+                    if (MusicManager.instance != null) MusicManager.instance.SetMusicVolume(v);
+                    else SaveFloat(MusicVolKey, v);
+                });
         }
         if (sfxSlider != null)
         {
             sfxSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(SfxVolKey, 0.8f));
-            sfxSlider.onValueChanged.AddListener(v => SaveFloat(SfxVolKey, v));
+            sfxSlider.onValueChanged.AddListener(v =>
+                {
+                    if (MusicManager.instance != null) MusicManager.instance.SetSfxVolume(v);
+                    else SaveFloat(SfxVolKey, v);
+                });
         }
 
         if (PlayerPrefs.HasKey(FullscreenKey))
