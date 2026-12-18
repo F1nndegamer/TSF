@@ -2,7 +2,7 @@
 
 Hey reviewer!
 
-**Sprout & Spore** (name WIP forever) is a cozy farming game with alchemy I made in unity :). You Till soil, plant crops, water crops and experiment on the plants to make new combinations! The ultimate goal of the game is to completely fil your journal. The game is mostly inspired by Dragon city and Stardew Valley.
+**Crops & Crafts** (name WIP forever) is a cozy farming game with alchemy I made in unity :). You Till soil, plant crops, water crops and experiment on the plants to make new combinations! The ultimate goal of the game is to completely fil your journal. The game is mostly inspired by Dragon city and Stardew Valley.
 
 ![Gameplay video/trailer](wip)
 
