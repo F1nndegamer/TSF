@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 using Unity.Scripting.LifecycleManagement;
+using System.Data.Common;
 
 [AutoStaticsCleanup]
 public partial class PlantManager : MonoBehaviour
@@ -32,7 +33,9 @@ public partial class PlantManager : MonoBehaviour
         //Add Plants to inventor
         Inventory.instance.AddPlant(plant.data, plant.data.harvestYield);
 
-        TileManager.instance.GetorCreateTile(position).hasCrop = false;
+        TileData tiledata = TileManager.instance.GetorCreateTile(position);
+        if (tiledata != null)
+            tiledata.hasCrop = false;
         plants.Remove(position);
         plantTileMap.SetTile(position, null);
         TileManager.instance.RemoveAlarmTile(position);
@@ -73,7 +76,8 @@ public partial class PlantManager : MonoBehaviour
                 continue;
 
             TileData tileData = TileManager.instance.GetorCreateTile(position);
-
+            if (tileData == null)
+                return;
             if (tileData.groundType != GroundType.Watered)
                 continue;
 
