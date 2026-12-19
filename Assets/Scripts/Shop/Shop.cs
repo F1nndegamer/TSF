@@ -308,10 +308,11 @@ public partial class Shop : MonoBehaviour
                 Inventory.instance.RemoveSeeds(pData, Quantity);
             else
                 Inventory.instance.RemovePlant(pData, Quantity);
+            int SellPrice = SelectedItem.plantData.sellPrice;
+
+            GameManager.Money += SellPrice * Quantity;
             if (same)
                 RebuildList();
-            int SellPrice = SelectedItem.plantData.sellPrice;
-            GameManager.Money += SellPrice * Quantity;
         }
         RefreshMoneyUI();
         RefreshDetails();
