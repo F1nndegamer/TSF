@@ -9,6 +9,7 @@ using Unity.Scripting.LifecycleManagement;
 using UnityEngine.Android;
 using NUnit.Framework.Interfaces;
 using UnityEngine.AI;
+using NUnit.Framework.Constraints;
 
 [AutoStaticsCleanup]
 public partial class TileManager : MonoBehaviour
@@ -182,17 +183,38 @@ public partial class TileManager : MonoBehaviour
             groundTilemap.SetTile(pos, own.groundType == GroundType.Watered ? wateredTile : tilledTile);
             return;
         }
-        bool nearWatred = false;
-        bool nearTilled = false;
-        foreach (Vector2Int offset in Neighbors)
+        bool sideWatered = false;
+        bool sideTilled = false;
+        bool diagWatered = false;
+        bool diagTilled = false;
+        for (int i = 0; i < Neighbors.Length; i++)
         {
-            Vector3Int off = new(pos.x + offset.x, pos.y + offset.y, 0);
-            if (!tiles.TryGetValue(off, out TileData data))
-                continue;
-            if (data.groundType == GroundType.Watered) nearWatred = true;
-            else if (data.groundType == GroundType.Tilled) nearTilled = true;
+            Vector3Int neighbor = new(pos.x + Neighbors[i].x, pos.y + Neighbors[i].y, 0);
+            if (!tiles.TryGetValue(neighbor, out TileData data)) continue;
+
+            bool isSide = i < 4;
+            if (data.groundType == GroundType.Watered)
+            {
+                if (isSide)
+                    sideWatered = true;
+                else
+                    diagWatered = true;
+            }
+            else if (data.groundType == GroundType.Tilled)
+            {
+                if (isSide)
+                    sideTilled = true;
+                else
+                    diagTilled = true;
+            }
         }
-        groundTilemap.SetTile(pos, nearWatred ? wateredTile : nearTilled ? tilledTile : null);
+        TileBase result = null;
+        if (sideWatered || sideTilled)
+            result = sideTilled ? tilledTile : wateredTile;
+        else if (diagWatered || diagTilled)
+            result = diagWatered ? wateredTile : tilledTile;
+
+        groundTilemap.SetTile(pos, result);
     }
     public void AlarmTile(Vector3Int position)
     {
@@ -286,7 +308,7 @@ public partial class TileManager : MonoBehaviour
             }
             tiles[pos] = data;
         }
-        foreach(Vector3Int pos in tiles.Keys)
+        foreach (Vector3Int pos in tiles.Keys)
             SpawnSoilUnder(pos);
     }
     #endregion
