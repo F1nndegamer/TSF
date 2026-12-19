@@ -644852,7 +644852,7 @@ Transform:
   m_GameObject: {fileID: 1875613584}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -644931,11 +644931,17 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: d799bd840b28b7da6baafb37b6f7ce92, type: 2}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 84adaeaafc0ea07df8eaf377858af902, type: 2}
+    m_Data: {fileID: 0}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 21300000, guid: 16862563b53374b5898a67dcdb73768d, type: 3}
+    m_Data: {fileID: 0}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 0}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 0
@@ -644963,8 +644969,8 @@ Tilemap:
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: 0, y: 0, z: 0}
-  m_Size: {x: 0, y: 0, z: 1}
+  m_Origin: {x: 0, y: -3, z: 0}
+  m_Size: {x: 18, y: 3, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -645807,7 +645813,7 @@ MonoBehaviour:
   grassTilemap: {fileID: 1673810467}
   statusTileMap: {fileID: 1826565868}
   fenceTilemap: {fileID: 1875613587}
-  fenceTile: {fileID: 11400000, guid: 8d27c425d31c1da8d9c87de8835f269c, type: 2}
+  fenceTile: {fileID: 11400000, guid: 276f7f3c809fcacf7acfcfabcafeaac4, type: 2}
   finishedTile: {fileID: 11400000, guid: 84adaeaafc0ea07df8eaf377858af902, type: 2}
   grassTile: {fileID: 11400000, guid: e9ab01a97ed4e931580f78b3c04165c8, type: 2}
   tilledTile: {fileID: 11400000, guid: b98981b7f3c1e4bee804e08f471d7461, type: 2}
