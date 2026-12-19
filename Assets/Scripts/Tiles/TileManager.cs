@@ -27,7 +27,7 @@ public partial class TileManager : MonoBehaviour
     public TileBase grassTile;
     public TileBase tilledTile;
     public TileBase wateredTile;
-    private List<Vector2Int> allowed;
+    private List<Vector2Int> allowed = new();
     public List<Vector2Int> start;
 
     public static readonly Vector2Int[] Neighbors =
