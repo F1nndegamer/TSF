@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine.Android;
 using NUnit.Framework.Interfaces;
+using UnityEngine.AI;
 
 [AutoStaticsCleanup]
 public partial class TileManager : MonoBehaviour
@@ -108,6 +109,7 @@ public partial class TileManager : MonoBehaviour
 
         grassTilemap.SetTile(position, null);
         groundTilemap.SetTile(position, tilledTile);
+        SpawnSoilUnder(position);
     }
     public void WaterTile(Vector3Int position)
     {
@@ -118,6 +120,7 @@ public partial class TileManager : MonoBehaviour
         data.groundType = GroundType.Watered;
         data.waterAmount = 1f;
         groundTilemap.SetTile(position, wateredTile);
+        SpawnSoilUnder(position);
     }
     public void PlantTile(Vector3Int position, PlantData plantData)
     {
@@ -150,6 +153,7 @@ public partial class TileManager : MonoBehaviour
 
         groundTilemap.SetTile(position, null);
         grassTilemap.SetTile(position, grassTile);
+        SpawnSoilUnder(position);
     }
     public void UnWaterTile(Vector3Int position, float amount)
     {
@@ -163,6 +167,32 @@ public partial class TileManager : MonoBehaviour
             return;
         data.groundType = GroundType.Tilled;
         groundTilemap.SetTile(position, tilledTile);
+        SpawnSoilUnder(position);
+    }
+    private void SpawnSoilUnder(Vector3Int center)
+    {
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                RefreshSoil(new Vector3Int(center.x + dx, center.y + dy, 0));
+    }
+    private void RefreshSoil(Vector3Int pos)
+    {
+        if (tiles.TryGetValue(pos, out TileData own) && own.groundType != GroundType.Grass)
+        {
+            groundTilemap.SetTile(pos, own.groundType == GroundType.Watered ? wateredTile : tilledTile);
+            return;
+        }
+        bool nearWatred = false;
+        bool nearTilled = false;
+        foreach (Vector2Int offset in Neighbors)
+        {
+            Vector3Int off = new(pos.x + offset.x, pos.y + offset.y, 0);
+            if (!tiles.TryGetValue(off, out TileData data))
+                continue;
+            if (data.groundType == GroundType.Watered) nearWatred = true;
+            else if (data.groundType == GroundType.Tilled) nearTilled = true;
+        }
+        groundTilemap.SetTile(pos, nearWatred ? wateredTile : nearTilled ? tilledTile : null);
     }
     public void AlarmTile(Vector3Int position)
     {
@@ -212,7 +242,7 @@ public partial class TileManager : MonoBehaviour
         //clear all groundTilemapTiles 
         foreach (Vector3Int position in groundTilemap.cellBounds.allPositionsWithin)
         {
-            if (grassTilemap.GetTile(position) != null)
+            if (groundTilemap.GetTile(position) != null)
                 grassTilemap.SetTile(position, grassTile);
         }
         groundTilemap.ClearAllTiles();
@@ -256,6 +286,8 @@ public partial class TileManager : MonoBehaviour
             }
             tiles[pos] = data;
         }
+        foreach(Vector3Int pos in tiles.Keys)
+            SpawnSoilUnder(pos);
     }
     #endregion
 }
