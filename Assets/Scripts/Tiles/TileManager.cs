@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine.Android;
+using NUnit.Framework.Interfaces;
 
 [AutoStaticsCleanup]
 public partial class TileManager : MonoBehaviour
@@ -28,6 +29,18 @@ public partial class TileManager : MonoBehaviour
     public TileBase wateredTile;
     private List<Vector2Int> allowed;
     public List<Vector2Int> start;
+
+    public static readonly Vector2Int[] Neighbors =
+    {
+      Vector2Int.up,
+      Vector2Int.down,
+      Vector2Int.left,
+      Vector2Int.right,
+      new(1, 1),
+      new(-1, 1),
+      new(1, -1),
+      new(-1, -1),
+    };
     void Awake()
     {
         instance = this;
@@ -35,10 +48,12 @@ public partial class TileManager : MonoBehaviour
     }
     private void AddStartTiles()
     {
-        foreach (Vector2Int pos in start)
+        foreach (Vector2Int position in start)
         {
-            AddTileToStart(pos);
+            if (!allowed.Contains(position))
+                allowed.Add(position);
         }
+        RebuildFence();
     }
     private void AddTileToStart(Vector2Int tilePos)
     {
@@ -48,70 +63,106 @@ public partial class TileManager : MonoBehaviour
     }
     private void RebuildFence()
     {
-        foreach (Vector2Int tilePos in allowed)
+        fenceTilemap.ClearAllTiles();
+        foreach (Vector2Int position in allowed)
         {
-            if (!allowed.Contains(new Vector2Int(tilePos.x + 1, tilePos.y)))
+            foreach (Vector2Int offset in Neighbors)
             {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x + 1, tilePos.y, 0), fenceTile);
-            }
-            if (!allowed.Contains(new Vector2Int(tilePos.x - 1, tilePos.y)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x - 1, tilePos.y, 0), fenceTile);
-            }
-            if (!allowed.Contains(new Vector2Int(tilePos.x + 1, tilePos.y + 1)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x + 1, tilePos.y + 1, 0), fenceTile);
-            }
-            if (!allowed.Contains(new Vector2Int(tilePos.x - 1, tilePos.y + 1)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x - 1, tilePos.y + 1, 0), fenceTile);
-            }
-
-            if (!allowed.Contains(new Vector2Int(tilePos.x + 1, tilePos.y - 1)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x + 1, tilePos.y - 1, 0), fenceTile);
-            }
-            if (!allowed.Contains(new Vector2Int(tilePos.x - 1, tilePos.y - 1)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x - 1, tilePos.y - 1, 0), fenceTile);
-            }
-            if (!allowed.Contains(new Vector2Int(tilePos.x, tilePos.y + 1)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x, tilePos.y + 1, 0), fenceTile);
-            }
-            if (!allowed.Contains(new Vector2Int(tilePos.x, tilePos.y - 1)))
-            {
-                fenceTilemap.SetTile(new Vector3Int(tilePos.x, tilePos.y - 1, 0), fenceTile);
+                Vector2Int neighbor = position + offset;
+                if (!allowed.Contains(neighbor))
+                {
+                    fenceTilemap.SetTile(new Vector3Int(neighbor.x, neighbor.y, 0), fenceTile);
+                }
             }
         }
     }
+    public List<Vector2Int> GetAllowed()
+    {
+        return new List<Vector2Int>(allowed);
+    }
+    public void SetAllowed(List<Vector2Int> allowedList)
+    {
+        allowed = allowedList != null ? new List<Vector2Int>(allowedList) : new List<Vector2Int>();
+
+        AddStartTiles();
+    }
     public TileData GetorCreateTile(Vector3Int position)
     {
-        if (!tiles.TryGetValue(position, out TileData data))
-        {
-            if (allowed.Contains(new Vector2Int(position.x, position.y)))
-            {
-                data = new TileData(GroundType.Grass);
-                tiles.Add(position, data);
-            }
-            else
-                data = null;
-        }
+        if (tiles.TryGetValue(position, out TileData data))
+            return data;
+        if (!allowed.Contains(new Vector2Int(position.x, position.y)))
+            return null;
+        data = new TileData(GroundType.Grass);
+        tiles.Add(position, data);
+
         return data;
     }
 
     public void TillTile(Vector3Int position)
     {
         TileData data = GetorCreateTile(position);
-        if (data == null)
+        if (data == null || data.groundType != GroundType.Grass)
             return;
-        if (data.groundType != GroundType.Grass)
-        {
-            return;
-        }
+
         data.groundType = GroundType.Tilled;
 
         grassTilemap.SetTile(position, null);
+        groundTilemap.SetTile(position, tilledTile);
+    }
+    public void WaterTile(Vector3Int position)
+    {
+        TileData data = GetorCreateTile(position);
+        if (data == null || data.groundType != GroundType.Tilled)
+            return;
+
+        data.groundType = GroundType.Watered;
+        data.waterAmount = 1f;
+        groundTilemap.SetTile(position, wateredTile);
+    }
+    public void PlantTile(Vector3Int position, PlantData plantData)
+    {
+        TileData data = GetorCreateTile(position);
+
+        if (data == null || data.groundType == GroundType.Grass || data.hasCrop)
+            return;
+
+        if (PlantManager.instance.SpawnPlant(position, plantData))
+            data.hasCrop = true;
+    }
+    public void HarvestTile(Vector3Int position)
+    {
+        TileData data = GetorCreateTile(position);
+        if (data == null || !data.hasCrop)
+            return;
+        PlantManager.instance.HarvestPlant(position);
+    }
+    public void UntillTile(Vector3Int position)
+    {
+        TileData data = GetorCreateTile(position);
+        if (data == null || data.hasCrop)
+            return;
+        if (data.groundType != GroundType.Tilled && data.groundType != GroundType.Watered)
+            return;
+
+
+        data.groundType = GroundType.Grass;
+        data.waterAmount = 0f;
+
+        groundTilemap.SetTile(position, null);
+        grassTilemap.SetTile(position, grassTile);
+    }
+    public void UnWaterTile(Vector3Int position, float amount)
+    {
+        TileData data = GetorCreateTile(position);
+        if (data == null || data.groundType != GroundType.Watered)
+            return;
+
+        data.waterAmount = Mathf.Max(0f, data.waterAmount - amount);
+
+        if (data.waterAmount > 0)
+            return;
+        data.groundType = GroundType.Tilled;
+        groundTilemap.SetTile(position, tilledTile);
     }
     public void AlarmTile(Vector3Int position)
     {
@@ -121,92 +172,16 @@ public partial class TileManager : MonoBehaviour
     {
         statusTileMap.SetTile(position, null);
     }
-    public void WaterTile(Vector3Int position)
-    {
-        TileData data = GetorCreateTile(position);
-        if (data == null)
-            return;
-        if (data.groundType != GroundType.Tilled)
-        {
-            return;
-        }
-        data.groundType = GroundType.Watered;
 
-        groundTilemap.SetTile(position, wateredTile);
-        data.waterAmount = 1f;
-    }
-    public void PlantTile(Vector3Int position, PlantData plantData)
-    {
-        TileData data = GetorCreateTile(position);
-        if (data == null)
-            return;
-        if (data.groundType == GroundType.Grass)
-        {
-            return;
-        }
-        if (data.hasCrop)
-            return;
-        if (PlantManager.instance.SpawnPlant(position, plantData))
-        {
-            data.hasCrop = true;
-        }
-    }
-    public void HarvestTile(Vector3Int position)
-    {
-        TileData data = GetorCreateTile(position);
-        if (data == null)
-            return;
-        if (!data.hasCrop)
-            return;
-        PlantManager.instance.HarvestPlant(position);
-    }
-
-    public void UntillTile(Vector3Int position)
-    {
-        TileData data = GetorCreateTile(position);
-        if (data == null)
-            return;
-        if (data.hasCrop)
-            return;
-        if (data.groundType != GroundType.Tilled && data.groundType != GroundType.Watered)
-            return;
-        data.groundType = GroundType.Grass;
-        grassTilemap.SetTile(position, grassTile);
-    }
-    public void UnWaterTile(Vector3Int position, float amount)
-    {
-        TileData data = GetorCreateTile(position);
-        if (data == null)
-            return;
-        if (data.groundType != GroundType.Watered)
-            return;
-
-        if (data.waterAmount <= 0)
-        {
-            data.groundType = GroundType.Tilled;
-            groundTilemap.SetTile(position, tilledTile);
-            return;
-        }
-        data.waterAmount -= amount;
-
-        Debug.Log(data.waterAmount + "-" + amount);
-
-        if (data.waterAmount <= 0)
-        {
-            data.waterAmount = 0;
-            data.groundType = GroundType.Tilled;
-            groundTilemap.SetTile(position, tilledTile);
-            return;
-        }
-    }
     #region SaveSystem
     public List<FarmTileSave> ExportTileSaves()
     {
-        var result = new List<FarmTileSave>();
-        foreach (var kvp in tiles)
+        List<FarmTileSave> result = new();
+
+        foreach (var entry in tiles)
         {
-            Vector3Int pos = kvp.Key;
-            TileData tile = kvp.Value;
+            Vector3Int pos = entry.Key;
+            TileData tile = entry.Value;
 
             FarmTileSave save = new FarmTileSave
             {
@@ -235,18 +210,21 @@ public partial class TileManager : MonoBehaviour
     {
         tiles.Clear();
         //clear all groundTilemapTiles 
-        foreach (var position in groundTilemap.cellBounds.allPositionsWithin)
+        foreach (Vector3Int position in groundTilemap.cellBounds.allPositionsWithin)
         {
-            if (grassTilemap.GetTile(position) == null) continue;
-            grassTilemap.SetTile(position, grassTile);
+            if (grassTilemap.GetTile(position) != null)
+                grassTilemap.SetTile(position, grassTile);
         }
+        groundTilemap.ClearAllTiles();
         statusTileMap.ClearAllTiles();
+
         PlantManager.instance.ClearAllPlants();
 
         if (savedTiles == null) return;
-        foreach (var saved in savedTiles)
+
+        foreach (FarmTileSave saved in savedTiles)
         {
-            Vector3Int pos = new Vector3Int(saved.x, saved.y, 0);
+            Vector3Int pos = new(saved.x, saved.y, 0);
             GroundType ground = (GroundType)saved.soilState;
 
             TileData data = new TileData(ground)
@@ -278,16 +256,6 @@ public partial class TileManager : MonoBehaviour
             }
             tiles[pos] = data;
         }
-    }
-    public List<Vector2Int> GetAllowed()
-    {
-        List<Vector2Int> atiles = allowed;
-        return atiles;
-    }
-    public void SetAllowed(List<Vector2Int> allowedList)
-    {
-        allowed = allowedList;
-        AddStartTiles();
     }
     #endregion
 }
