@@ -3,11 +3,7 @@ using System.Collections;
 using System;
 using System.Collections.Generic;
 using Unity.Scripting.LifecycleManagement;
-using Unity.VisualScripting;
-using Mono.Cecil;
 using UnityEngine.SceneManagement;
-using UnityEngine.Analytics;
-using TMPro;
 
 
 [AutoStaticsCleanup]
