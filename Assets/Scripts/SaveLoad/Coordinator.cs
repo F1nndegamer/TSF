@@ -43,6 +43,7 @@ public partial class Coordinator : MonoBehaviour
         TileManager.instance.LoadTIleSaves(loaded.tiles);
         Journal.instance.LoadDiscoveredIds(loaded.discoveredCropIds);
         ExperimentManager.instance.LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);
+        TileManager.instance.SetAllowed(loaded.allowedTiles);
     }
     public void AutoSave()
     {
@@ -52,7 +53,8 @@ public partial class Coordinator : MonoBehaviour
             inventory = Inventory.instance.ExportSaveSlots(),
             tiles = TileManager.instance.ExportTileSaves(),
             discoveredCropIds = Journal.instance.GetDiscoveredIds(),
-            unlockedRecipeIds = ExperimentManager.instance.GetUnlockedRecipeIds()
+            unlockedRecipeIds = ExperimentManager.instance.GetUnlockedRecipeIds(),
+            allowedTiles = TileManager.instance.GetAllowed()
         };
         SaveSystem.Save(data);
     }
