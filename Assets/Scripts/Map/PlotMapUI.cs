@@ -13,9 +13,6 @@ public partial class PlotMapUI : MonoBehaviour
 {
     public static PlotMapUI instance;
 
-    public static bool IsOpen => instance.panel.activeSelf;
-
-    public GameObject panel;
     public RectTransform gridContainer;
     public PlotCellUI cellPrefab;
 
@@ -44,7 +41,6 @@ public partial class PlotMapUI : MonoBehaviour
     {
         instance = this;
         buyButton.onClick.AddListener(OnBuyClicked);
-        panel.SetActive(false);
     }
     private void Start()
     {
@@ -63,46 +59,56 @@ public partial class PlotMapUI : MonoBehaviour
 
         PlotManager Plot = PlotManager.instance;
         Tilemap tilemap = TileManager.instance.groundTilemap;
+
         Vector2Int origin = Plot.PlotToTileOrigin(selected);
+
         Vector3 bottomLeft = tilemap.CellToWorld(new Vector3Int(origin.x, origin.y, 0));
+
         Vector3 size = new Vector3(Plot.plotSize.x * tilemap.cellSize.x, Plot.plotSize.y * tilemap.cellSize.y, 0);
 
-        Vector2 rightEdge = RectTransformUtility.WorldToScreenPoint(Camera.main, bottomLeft + new Vector3(size.x, size.y / 2f, 0f));
-        Vector2 leftEdge = RectTransformUtility.WorldToScreenPoint(Camera.main, bottomLeft + new Vector3(0f, size.y / 2f, 0f));
+        Vector3 rightEdge = bottomLeft + new Vector3(size.x, size.y / 2f, 0f);
+        Vector3 leftEdge = bottomLeft + new Vector3(0f, size.y / 2f, 0f);
 
-        float scale = costPanel.lossyScale.x;
-        float gap = 12 * scale;
-        float widh = costPanel.rect.width * scale;
-        float halfheight = costPanel.rect.height * scale / 2f;
+        float gap = 0.5f;
+        float width = costPanel.rect.width * costPanel.lossyScale.x;
 
-        bool fitsRight = rightEdge.x + gap + widh <= Screen.width;
+        Camera cam = Camera.main;
+        Vector2 RightScreen = cam.WorldToScreenPoint(rightEdge);
+
+        bool fitsRight = RightScreen.x + gap * cam.pixelWidth / cam.orthographicSize <= cam.pixelWidth;
         costPanel.pivot = new Vector2(fitsRight ? 0f : 1f, 0.5f);
-        Vector2 pos = fitsRight ? rightEdge + Vector2.right * gap : leftEdge - Vector2.right * gap;
-        pos.y = Mathf.Clamp(pos.y, halfheight, Screen.height - halfheight);
-        costPanel.position = pos;
+
+        Vector3 target = fitsRight ? rightEdge + Vector3.right * gap : leftEdge - Vector3.right * gap;
+
+        costPanel.position = target;
     }
     private void OnPlotChanged()
     {
-        if (!IsOpen) return;
+        if (!UIManager.instance.IsOpen(UIPanel.Map)) return;
         RefreshGrid();
         RefreshSide();
     }
     public void Toggle()
     {
-        if (IsOpen) Close();
-        else Open();
+        if (UIManager.instance.TogglePanel(UIPanel.Map))
+        {
+            PlotManager.instance.RefreshFromTiles();
+            hasSelection = false;
+            RefreshGrid();
+            RefreshSide();
+        }
     }
     public void Open()
     {
         PlotManager.instance.RefreshFromTiles();
         hasSelection = false;
-        panel.SetActive(true);
+        UIManager.instance.OpenPanel(UIPanel.Map);
         RefreshGrid();
         RefreshSide();
     }
     public void Close()
     {
-        panel.SetActive(false);
+        UIManager.instance.ClosePanel(UIPanel.Map);
     }
     private void RefreshGrid()
     {
