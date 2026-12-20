@@ -177,7 +177,7 @@ The first crop will be the turnip: DONE
 # Actually Finishing
 
 - Main Menu DONE
-- Itch.io Page
+- Itch.io Page DONE
 - Finalize README
 
 # What I want the first playable version to include

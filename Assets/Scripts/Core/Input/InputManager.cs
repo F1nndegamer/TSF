@@ -15,6 +15,7 @@ public partial class InputManager : MonoBehaviour
     public event Action ToggleInventory;
     public event Action ToggleJournal;
     public event Action ToggleShop;
+    public event Action ToggleMap;
     public event Action MoveToHotbar;
     public event Action MoveToInv;
     public event Action Close;
@@ -99,6 +100,7 @@ public partial class InputManager : MonoBehaviour
         input.Player.ToggleJournal.performed += OnToggleJournal;
         input.Player.MoveToHotbar.performed += OnMoveToHotbar;
         input.Player.ToggleShop.performed += OnToggleShop;
+        input.Player.ToggleMap.performed += OnToggleMap;
         input.Player.MoveToInv.performed += OnMoveToInv;
         input.Player.Close.performed += OnClose;
 
@@ -128,6 +130,7 @@ public partial class InputManager : MonoBehaviour
 
         input.Player.Close.performed -= OnClose;
         input.Player.MoveToInv.performed -= OnMoveToInv;
+        input.Player.ToggleMap.performed -= OnToggleMap;
         input.Player.ToggleShop.performed -= OnToggleShop;
         input.Player.MoveToHotbar.performed -= OnMoveToHotbar;
         input.Player.ToggleJournal.performed -= OnToggleJournal;
@@ -151,6 +154,7 @@ public partial class InputManager : MonoBehaviour
         yield return input.Player.Sprint;
         yield return input.Player.ToggleInventory;
         yield return input.Player.ToggleJournal;
+        yield return input.Player.ToggleMap;
         yield return input.Player.ToggleShop;
         yield return input.Player.ToggleExperiment;
         yield return input.Player.MoveToHotbar;
@@ -172,5 +176,6 @@ public partial class InputManager : MonoBehaviour
     private void OnSlot0(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(0);
     private void OnToggleShop(InputAction.CallbackContext ctx) => ToggleShop?.Invoke();
     private void OnMoveToInv(InputAction.CallbackContext ctx) => MoveToInv?.Invoke();
+    private void OnToggleMap(InputAction.CallbackContext ctx) => ToggleMap?.Invoke();
     private void OnClose(InputAction.CallbackContext ctx) => Close?.Invoke();
 }

@@ -9,6 +9,7 @@ public enum UIPanel
     Journal,
     Shop,
     Experiment,
+    Map,
 }
 
 [AutoStaticsCleanup]
@@ -21,6 +22,8 @@ public partial class UIManager : MonoBehaviour
     public GameObject journalPanel;
     public GameObject shopPanel;
     public GameObject experimentpanel;
+
+    public GameObject Mappanel;
 
     public bool pauseTimeWhenSettings = true;
 
@@ -50,6 +53,7 @@ public partial class UIManager : MonoBehaviour
             UIPanel.Journal => journalPanel,
             UIPanel.Shop => shopPanel,
             UIPanel.Experiment => experimentpanel,
+            UIPanel.Map => Mappanel,
             _ => null
         };
     }
@@ -120,6 +124,7 @@ public partial class UIManager : MonoBehaviour
         journalPanel.SetActive(false);
         shopPanel.SetActive(false);
         experimentpanel.SetActive(false);
+        Mappanel.SetActive(false);
 
         currentPanel = UIPanel.None;
         UpdateUIState();
@@ -129,6 +134,11 @@ public partial class UIManager : MonoBehaviour
         bool isOpen = HasOpenPanel();
         MouseToGrid.Instance.ChangeCursor(isOpen);
         if (pauseTimeWhenSettings)
-            Time.timeScale = currentPanel != UIPanel.None ? 0f : 1f;
+        {
+            bool shouldStop = true;
+            if (currentPanel == UIPanel.None || currentPanel == UIPanel.Map)
+                shouldStop = false;
+            Time.timeScale = shouldStop ? 0f : 1f;
+        }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
 
 [System.Serializable]
 
@@ -12,6 +13,7 @@ public partial class SaveData
     public int money;
     public List<InventorySlotSave> inventory = new();
     public List<FarmTileSave> tiles = new();
+    public List<Vector2Int> allowedTiles = new();
     public List<string> discoveredCropIds = new();
     public List<string> unlockedRecipeIds = new();
 }
