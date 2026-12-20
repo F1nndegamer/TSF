@@ -691,3 +691,56 @@
   #wrapper .game_comments_widget { padding: 18px 14px 14px; margin: 22px 4px; }
   #wrapper .right_col { margin: 18px 4px 0; }
 }
+#wrapper .game_comments_widget {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+#wrapper .game_comments_widget .community_topic_posts_widget,
+#wrapper .game_comments_widget .community_post_list_widget,
+#wrapper .game_comments_widget .community_post_replies {
+  width: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#wrapper .game_comments_widget .community_post {
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+}
+#wrapper .game_comments_widget .post_grid {
+  grid-template-columns: 24px minmax(0, 1fr) 16px;
+  gap: 5px 6px;
+}
+#wrapper .game_comments_widget .avatar_container {
+  grid-column: 1;
+  grid-row: 1;
+}
+#wrapper .game_comments_widget .post_avatar {
+  width: 24px;
+  height: 24px;
+}
+#wrapper .game_comments_widget .post_header {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+#wrapper .game_comments_widget .post_votes {
+  grid-column: 3;
+  grid-row: 1;
+  flex-direction: row;
+  gap: 0;
+}
+#wrapper .game_comments_widget .post_votes .svgicon {
+  width: 12px;
+  height: 12px;
+}
+#wrapper .game_comments_widget .post_content {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+}
+#wrapper .game_comments_widget .post_body {
+  font-size: .88em;
+  line-height: 1.38;
+}
+#wrapper .game_comments_widget .post_footer { margin-top: 5px; }
+#wrapper .game_comments_widget .post_action { margin-right: 10px; }
