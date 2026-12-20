@@ -1,15 +1,9 @@
+using System;
 using System.Collections.Generic;
-using System.Data.Common;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
-using UnityEngine.UIElements;
-
 using Unity.Scripting.LifecycleManagement;
-using UnityEngine.Android;
-using NUnit.Framework.Interfaces;
-using UnityEngine.AI;
-using NUnit.Framework.Constraints;
+using System.Collections;
 
 [AutoStaticsCleanup]
 public partial class TileManager : MonoBehaviour
@@ -32,6 +26,13 @@ public partial class TileManager : MonoBehaviour
     private List<Vector2Int> allowed = new();
     public List<Vector2Int> start;
 
+    public float fenceDelay = 0.08f;
+    public Action<Vector3Int> OnFencePlaced;
+    private Coroutine fenceRoutine;
+    public bool IsTileAllowed(Vector2Int tile)
+    {
+        return allowed.Contains(tile);
+    }
     public static readonly Vector2Int[] Neighbors =
     {
       Vector2Int.up,
@@ -87,6 +88,80 @@ public partial class TileManager : MonoBehaviour
         allowed = allowedList != null ? new List<Vector2Int>(allowedList) : new List<Vector2Int>();
 
         AddStartTiles();
+    }
+    public void AddAllowedTiles(IEnumerable<Vector2Int> tiles, bool animate = true)
+    {
+        if (fenceRoutine != null)
+        {
+            StopCoroutine(fenceRoutine);
+            fenceRoutine = null;
+            RebuildFence();
+        }
+        List<Vector2Int> newTiles = new();
+        foreach (Vector2Int tile in tiles)
+        {
+            if (!allowed.Contains(tile) && !newTiles.Contains(tile))
+                newTiles.Add(tile);
+        }
+        if (newTiles.Count == 0)
+            return;
+
+        if (!animate || fenceDelay <= 0 || !Application.isPlaying)
+        {
+            allowed.AddRange(newTiles);
+            RebuildFence();
+            return;
+        }
+        HashSet<Vector2Int> oldFence = ComputeFence(allowed);
+        allowed.AddRange(newTiles);
+        HashSet<Vector2Int> newFence = ComputeFence(allowed);
+
+        foreach (Vector2Int pos in oldFence)
+            if (!newFence.Contains(pos))
+                fenceTilemap.SetTile(new Vector3Int(pos.x, pos.y, 0), null);
+        Vector2 center = Vector2.zero;
+        foreach (Vector2Int tile in newTiles)
+            center += (Vector2)tile;
+        center /= newTiles.Count;
+
+        List<Vector2Int> added = new();
+        foreach (Vector2Int pos in newFence)
+            if (fenceTilemap.GetTile(new Vector3Int(pos.x, pos.y, 0)) == null)
+                added.Add(pos);
+        added.Sort((a, b) => AngleAround(a, center).CompareTo(AngleAround(b, center)));
+        fenceRoutine = StartCoroutine(PlaceFencePosts(added));
+    }
+    private static float AngleAround(Vector2Int pos, Vector2 center)
+    {
+        return Mathf.Atan2(pos.y - center.y, pos.x - center.x);
+    }
+    private HashSet<Vector2Int> ComputeFence(List<Vector2Int> tiles)
+    {
+        HashSet<Vector2Int> set = new(tiles);
+        HashSet<Vector2Int> fence = new();
+        foreach (Vector2Int position in set)
+        {
+            foreach (Vector2Int offset in Neighbors)
+            {
+                Vector2Int neighbor = position + offset;
+                if (!set.Contains(neighbor))
+                    fence.Add(neighbor);
+            }
+        }
+        return fence;
+    }
+    private IEnumerator PlaceFencePosts(List<Vector2Int> positions)
+    {
+        WaitForSeconds wait = new(fenceDelay);
+        foreach (Vector2Int position in positions)
+        {
+            Vector3Int cell = new(position.x, position.y, 0);
+            fenceTilemap.SetTile(cell, fenceTile);
+            OnFencePlaced?.Invoke(cell);
+            yield return wait;
+        }
+        RebuildFence();
+        fenceRoutine = null;
     }
     public TileData GetorCreateTile(Vector3Int position)
     {
