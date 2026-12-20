@@ -53,18 +53,10 @@ public partial class PlotManager : MonoBehaviour
     public Vector2Int plotSize = new Vector2Int(3, 3);
     public Vector2Int gridOrigin = Vector2Int.zero;
     public List<Vector2Int> startingPlots = new() { Vector2Int.zero };
-    public Vector2Int minPlot = new(-3, -3);
-    public Vector2Int maxPlot = new(3, 3);
+    public Vector2Int minPlot = new(-2, -2);
+    public Vector2Int maxPlot = new(2, 2);
 
-    public List<PlotCost> costTable = new()
-    {
-      new PlotCost{gold = 200},
-      new PlotCost{gold = 350},
-      new PlotCost{gold = 600},
-      new PlotCost{gold = 1000},
-      new PlotCost{gold = 1800},
-      new PlotCost{gold = 3000},
-    };
+    public List<PlotCost> costTable = new();
     public float goldGrow = 1.5f;
 
     public event Action OnPlotChanged;
@@ -300,6 +292,7 @@ public partial class PlotManager : MonoBehaviour
                     Inventory.instance.RemovePlant(cropCost.crop, cropCost.count);
             }
         }
+        GameManager.Money -= cost.gold;
         owned.Add(plot);
         TileManager.instance.AddAllowedTiles(TilesOfPlot(plot), true);
 
