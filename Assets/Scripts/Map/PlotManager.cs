@@ -4,10 +4,6 @@ using System.Numerics;
 using System.Reflection.Metadata.Ecma335;
 using Unity.Mathematics;
 using Unity.Scripting.LifecycleManagement;
-using Unity.VisualScripting;
-using UnityEditor;
-using UnityEditor.ShaderKeywordFilter;
-using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 
 [Serializable]
