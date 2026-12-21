@@ -9,6 +9,7 @@ public enum UIPanel
     Journal,
     Shop,
     Experiment,
+    Goal,
     Map,
 }
 
@@ -22,7 +23,7 @@ public partial class UIManager : MonoBehaviour
     public GameObject journalPanel;
     public GameObject shopPanel;
     public GameObject experimentpanel;
-
+    public GameObject Goalpanel;
     public GameObject Mappanel;
 
     public bool pauseTimeWhenSettings = true;
@@ -54,6 +55,7 @@ public partial class UIManager : MonoBehaviour
             UIPanel.Shop => shopPanel,
             UIPanel.Experiment => experimentpanel,
             UIPanel.Map => Mappanel,
+            UIPanel.Goal => Goalpanel,
             _ => null
         };
     }
@@ -125,6 +127,7 @@ public partial class UIManager : MonoBehaviour
         shopPanel.SetActive(false);
         experimentpanel.SetActive(false);
         Mappanel.SetActive(false);
+        Goalpanel.SetActive(false);
 
         currentPanel = UIPanel.None;
         UpdateUIState();

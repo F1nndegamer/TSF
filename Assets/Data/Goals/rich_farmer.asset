@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6016d451315ffa89804d88105630a6b, type: 3}
+  m_Name: rich_farmer
+  m_EditorClassIdentifier: Assembly-CSharp::GoalData
+  id: rich_farmer
+  title: Rich Farmer
+  description: Hold gold at once
+  icon: {fileID: 0}
+  stat: 0
+  customKey: 
+  hidden: 0
+  tiers:
+  - tierName: Bronze
+    target: 500
+    goldReward: 50
+    recipeHint: 
+  - tierName: Silver
+    target: 2000
+    goldReward: 150
+    recipeHint: 'Placeholder hint: sweet plants pair well together.'
+  - tierName: Gold
+    target: 10000
+    goldReward: 500
+    recipeHint: 

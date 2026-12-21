@@ -105,6 +105,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "ToggleGoal",
+                    "type": "Button",
+                    "id": "6cff99d3-5a6d-4e4a-8ac4-1c8fba2d41df",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -122,7 +132,7 @@
                 {
                     "name": "",
                     "id": "084ada2e-bcbd-42ca-9f34-2cd75f6f4741",
-                    "path": "<Keyboard>/g",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -259,6 +269,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "ToggleMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0da0a191-c4d3-42b9-9a01-b4274dccdcd2",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ToggleGoal",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

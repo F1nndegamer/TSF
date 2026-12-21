@@ -212,3 +212,7 @@ The first crop will be the turnip: DONE
     - Basically pop up with progress bar,
     - Different tiers of achievements for money, plant amount
     - Also hidden achievements,
+    - Should also be in a seperate UI panel aswell as the popup,
+    - Gold rewards gold and recipe hints or smt,
+    -
+

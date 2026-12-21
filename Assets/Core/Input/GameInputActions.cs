@@ -191,6 +191,16 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ToggleGoal"",
+                    ""type"": ""Button"",
+                    ""id"": ""6cff99d3-5a6d-4e4a-8ac4-1c8fba2d41df"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -208,7 +218,7 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""084ada2e-bcbd-42ca-9f34-2cd75f6f4741"",
-                    ""path"": ""<Keyboard>/g"",
+                    ""path"": ""<Keyboard>/tab"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -345,6 +355,17 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ToggleMap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0da0a191-c4d3-42b9-9a01-b4274dccdcd2"",
+                    ""path"": ""<Keyboard>/g"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleGoal"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -583,6 +604,7 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         m_Player_ToggleShop = m_Player.FindAction("ToggleShop", throwIfNotFound: true);
         m_Player_MoveToInv = m_Player.FindAction("MoveToInv", throwIfNotFound: true);
         m_Player_ToggleMap = m_Player.FindAction("ToggleMap", throwIfNotFound: true);
+        m_Player_ToggleGoal = m_Player.FindAction("ToggleGoal", throwIfNotFound: true);
         // Hotbar
         m_Hotbar = asset.FindActionMap("Hotbar", throwIfNotFound: true);
         m_Hotbar_Slot1 = m_Hotbar.FindAction("Slot1", throwIfNotFound: true);
@@ -686,6 +708,7 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleShop;
     private readonly InputAction m_Player_MoveToInv;
     private readonly InputAction m_Player_ToggleMap;
+    private readonly InputAction m_Player_ToggleGoal;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -737,6 +760,10 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ToggleMap".
         /// </summary>
         public InputAction @ToggleMap => m_Wrapper.m_Player_ToggleMap;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleGoal".
+        /// </summary>
+        public InputAction @ToggleGoal => m_Wrapper.m_Player_ToggleGoal;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -793,6 +820,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleMap.started += instance.OnToggleMap;
             @ToggleMap.performed += instance.OnToggleMap;
             @ToggleMap.canceled += instance.OnToggleMap;
+            @ToggleGoal.started += instance.OnToggleGoal;
+            @ToggleGoal.performed += instance.OnToggleGoal;
+            @ToggleGoal.canceled += instance.OnToggleGoal;
         }
 
         /// <summary>
@@ -834,6 +864,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleMap.started -= instance.OnToggleMap;
             @ToggleMap.performed -= instance.OnToggleMap;
             @ToggleMap.canceled -= instance.OnToggleMap;
+            @ToggleGoal.started -= instance.OnToggleGoal;
+            @ToggleGoal.performed -= instance.OnToggleGoal;
+            @ToggleGoal.canceled -= instance.OnToggleGoal;
         }
 
         /// <summary>
@@ -1139,6 +1172,13 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleMap(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleGoal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleGoal(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Hotbar" which allows adding and removing callbacks.
