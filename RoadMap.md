@@ -141,13 +141,13 @@ The first crop will be the turnip: DONE
 - Hint for Journal items, like BuyInShop or a sweet veggetable DONE
 - Make tile store water amount, not just binary (could be another mutation) DONE 
 - Pause menu, DONE
+- Goals are needed. DONE
+- Create GridLock system DONE
 - Icon for crop modifier (Needs art)
 - Tutorial
-- Goals are needed.
 - Story
 - I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
 - Create the world layout.
-- Create GridLock system
 
 # 9. Improve the visuals and sound
  
@@ -176,7 +176,7 @@ The first crop will be the turnip: DONE
 
 # Actually Finishing
 
-- Main Menu DONE
+- Main Menu Need better design
 - Itch.io Page DONE
 - Finalize README
 
@@ -206,11 +206,6 @@ The first crop will be the turnip: DONE
 **Most importantly: I want to finish a small, playable game before I start trying to make the huge version in my head.**
 
 # Adition brainstorm
-
-- Limiting plant space
-    - Plots
-        - Grid lock system Need to use plants and money to unlock them
-
 - Goal system,
     - Pop up animtion,
     - Animation for the progress,
