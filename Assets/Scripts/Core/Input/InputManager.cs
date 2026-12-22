@@ -14,11 +14,10 @@ public partial class InputManager : MonoBehaviour
     public event Action ToggleExperiment;
     public event Action ToggleInventory;
     public event Action ToggleJournal;
+    public event Action SnapToFarm;
     public event Action ToggleShop;
     public event Action ToggleMap;
     public event Action ToggleGoal;
-    public event Action MoveToHotbar;
-    public event Action MoveToInv;
     public event Action Close;
     public event Action<int> SelectHotbarSlot;
     public Vector2 Movemenent => input.Player.Move.ReadValue<Vector2>();
@@ -99,11 +98,10 @@ public partial class InputManager : MonoBehaviour
         input.Player.ToggleExperiment.performed += OnToggleExperiment;
         input.Player.ToggleInventory.performed += OnToggleInventory;
         input.Player.ToggleJournal.performed += OnToggleJournal;
-        input.Player.MoveToHotbar.performed += OnMoveToHotbar;
         input.Player.ToggleShop.performed += OnToggleShop;
         input.Player.ToggleGoal.performed += OnToggleGoal;
+        input.Player.SnapToFarm.performed += OnSnapToFarm;
         input.Player.ToggleMap.performed += OnToggleMap;
-        input.Player.MoveToInv.performed += OnMoveToInv;
         input.Player.Close.performed += OnClose;
 
         input.Hotbar.Slot1.performed += OnSlot1;
@@ -131,11 +129,10 @@ public partial class InputManager : MonoBehaviour
         input.Hotbar.Slot0.performed -= OnSlot0;
 
         input.Player.Close.performed -= OnClose;
-        input.Player.MoveToInv.performed -= OnMoveToInv;
         input.Player.ToggleMap.performed -= OnToggleMap;
         input.Player.ToggleGoal.performed -= OnToggleGoal;
+        input.Player.SnapToFarm.performed -= OnSnapToFarm;
         input.Player.ToggleShop.performed -= OnToggleShop;
-        input.Player.MoveToHotbar.performed -= OnMoveToHotbar;
         input.Player.ToggleJournal.performed -= OnToggleJournal;
         input.Player.ToggleInventory.performed -= OnToggleInventory;
         input.Player.ToggleExperiment.performed -= OnToggleExperiment;
@@ -156,10 +153,9 @@ public partial class InputManager : MonoBehaviour
         yield return input.Player.Move;
         yield return input.Player.Sprint;
         yield return input.Player.ToggleMap;
-        yield return input.Player.MoveToInv;
         yield return input.Player.ToggleGoal;
+        yield return input.Player.SnapToFarm;
         yield return input.Player.ToggleShop;
-        yield return input.Player.MoveToHotbar;
         yield return input.Player.ToggleJournal;
         yield return input.Player.ToggleInventory;
         yield return input.Player.ToggleExperiment;
@@ -167,7 +163,6 @@ public partial class InputManager : MonoBehaviour
     private void OnToggleExperiment(InputAction.CallbackContext ctx) => ToggleExperiment?.Invoke();
     private void OnToggleInventory(InputAction.CallbackContext ctx) => ToggleInventory?.Invoke();
     private void OnToggleJournal(InputAction.CallbackContext ctx) => ToggleJournal?.Invoke();
-    private void OnMoveToHotbar(InputAction.CallbackContext ctx) => MoveToHotbar?.Invoke();
     private void OnSlot1(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(1);
     private void OnSlot2(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(2);
     private void OnSlot3(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(3);
@@ -180,7 +175,7 @@ public partial class InputManager : MonoBehaviour
     private void OnSlot0(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(0);
     private void OnToggleShop(InputAction.CallbackContext ctx) => ToggleShop?.Invoke();
     private void OnToggleGoal(InputAction.CallbackContext ctx) => ToggleGoal?.Invoke();
-    private void OnMoveToInv(InputAction.CallbackContext ctx) => MoveToInv?.Invoke();
+    private void OnSnapToFarm(InputAction.CallbackContext ctx) => SnapToFarm?.Invoke();
     private void OnToggleMap(InputAction.CallbackContext ctx) => ToggleMap?.Invoke();
     private void OnClose(InputAction.CallbackContext ctx) => Close?.Invoke();
 }

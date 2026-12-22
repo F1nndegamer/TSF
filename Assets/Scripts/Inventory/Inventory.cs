@@ -106,7 +106,6 @@ public partial class Inventory : MonoBehaviour
         dragCurorImage.raycastTarget = false;
         dragCurorImage.gameObject.SetActive(false);
         InputManager.instance.ToggleInventory += SwitchInventory;
-        InputManager.instance.MoveToHotbar += MoveToHotbar;
 
         clsoeButton.onClick.AddListener(() => SetInventory(false));
     }
@@ -138,7 +137,6 @@ public partial class Inventory : MonoBehaviour
     private void OnDestroy()
     {
         InputManager.instance.ToggleInventory -= SwitchInventory;
-        InputManager.instance.MoveToHotbar -= MoveToHotbar;
         clsoeButton.onClick.RemoveAllListeners();
     }
     void Update()
@@ -871,7 +869,7 @@ public partial class Inventory : MonoBehaviour
 
     public void AddSeeds(PlantData data, int amount)
     {
-        seeds.TryGetValue(data, out int current);
+        seeds.TryGetValue(data, out int current); 
         if (current <= 0)
         {
             data.seeds.location = Location.Inventory;

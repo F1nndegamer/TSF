@@ -47,16 +47,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "MoveToHotbar",
-                    "type": "Button",
-                    "id": "8329f9ff-96d8-4eb4-9cfe-ae3d7f723d72",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "ToggleJournal",
                     "type": "Button",
                     "id": "65ec3a79-9e50-487f-9e1e-b37f329c7d86",
@@ -87,9 +77,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "MoveToInv",
+                    "name": "ToggleMap",
                     "type": "Button",
-                    "id": "d985a501-ec45-4180-87eb-1c8fa7cd29ac",
+                    "id": "9b5ef17a-7f53-46a8-8dd6-ed282cb7037f",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -97,9 +87,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "ToggleMap",
+                    "name": "SnapToFarm",
                     "type": "Button",
-                    "id": "9b5ef17a-7f53-46a8-8dd6-ed282cb7037f",
+                    "id": "f5b1cd7a-e352-428c-a9b1-f2f23ca8d5aa",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -115,7 +105,7 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
-                }
+                },
             ],
             "bindings": [
                 {
@@ -148,17 +138,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "ToggleInventory",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "4fd6d921-f971-44cd-b511-ef55f2492b26",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "MoveToHotbar",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -252,23 +231,23 @@
                 },
                 {
                     "name": "",
-                    "id": "a56ca634-f5cb-4960-b663-bdf65f775d27",
-                    "path": "<Keyboard>/f",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "MoveToInv",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "5b2979c0-0d05-465a-9c03-cf929414be86",
                     "path": "<Keyboard>/m",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "ToggleMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "05e85c6b-be10-410e-a7ee-28f608c8faf1",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SnapToFarm",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -282,7 +261,7 @@
                     "action": "ToggleGoal",
                     "isComposite": false,
                     "isPartOfComposite": false
-                }
+                },
             ]
         },
         {
