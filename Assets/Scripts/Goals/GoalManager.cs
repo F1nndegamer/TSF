@@ -128,7 +128,10 @@ public partial class GoalManager : MonoBehaviour
             tiersDone[goal.id] = index + 1;
 
             if (tier.goldReward > 0)
+            {
                 GameManager.Money += tier.goldReward;
+                Inventory.instance.RefreshMoney();
+            }
             if (!string.IsNullOrEmpty(tier.recipeHint))
                 hints.Add(tier.recipeHint);
 
