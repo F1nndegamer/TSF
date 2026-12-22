@@ -35,6 +35,7 @@ public partial class Coordinator : MonoBehaviour
         if (!SaveSystem.TryLoad(out SaveData loaded))
         {
             GameManager.Money = 20;
+            Inventory.instance.RefreshMoney();
             return;
         }
         GameManager.Money = loaded.money;
