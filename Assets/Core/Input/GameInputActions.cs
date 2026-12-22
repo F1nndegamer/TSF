@@ -133,16 +133,6 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""MoveToHotbar"",
-                    ""type"": ""Button"",
-                    ""id"": ""8329f9ff-96d8-4eb4-9cfe-ae3d7f723d72"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""ToggleJournal"",
                     ""type"": ""Button"",
                     ""id"": ""65ec3a79-9e50-487f-9e1e-b37f329c7d86"",
@@ -173,9 +163,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""MoveToInv"",
+                    ""name"": ""ToggleMap"",
                     ""type"": ""Button"",
-                    ""id"": ""d985a501-ec45-4180-87eb-1c8fa7cd29ac"",
+                    ""id"": ""9b5ef17a-7f53-46a8-8dd6-ed282cb7037f"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -183,9 +173,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""ToggleMap"",
+                    ""name"": ""SnapToFarm"",
                     ""type"": ""Button"",
-                    ""id"": ""9b5ef17a-7f53-46a8-8dd6-ed282cb7037f"",
+                    ""id"": ""f5b1cd7a-e352-428c-a9b1-f2f23ca8d5aa"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -224,17 +214,6 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ToggleInventory"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""4fd6d921-f971-44cd-b511-ef55f2492b26"",
-                    ""path"": ""<Keyboard>/r"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveToHotbar"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -328,23 +307,23 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""a56ca634-f5cb-4960-b663-bdf65f775d27"",
-                    ""path"": ""<Keyboard>/f"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""MoveToInv"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""5b2979c0-0d05-465a-9c03-cf929414be86"",
                     ""path"": ""<Keyboard>/m"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ToggleMap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""05e85c6b-be10-410e-a7ee-28f608c8faf1"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SnapToFarm"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -577,12 +556,11 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_ToggleExperiment = m_Player.FindAction("ToggleExperiment", throwIfNotFound: true);
         m_Player_ToggleInventory = m_Player.FindAction("ToggleInventory", throwIfNotFound: true);
-        m_Player_MoveToHotbar = m_Player.FindAction("MoveToHotbar", throwIfNotFound: true);
         m_Player_ToggleJournal = m_Player.FindAction("ToggleJournal", throwIfNotFound: true);
         m_Player_Close = m_Player.FindAction("Close", throwIfNotFound: true);
         m_Player_ToggleShop = m_Player.FindAction("ToggleShop", throwIfNotFound: true);
-        m_Player_MoveToInv = m_Player.FindAction("MoveToInv", throwIfNotFound: true);
         m_Player_ToggleMap = m_Player.FindAction("ToggleMap", throwIfNotFound: true);
+        m_Player_SnapToFarm = m_Player.FindAction("SnapToFarm", throwIfNotFound: true);
         // Hotbar
         m_Hotbar = asset.FindActionMap("Hotbar", throwIfNotFound: true);
         m_Hotbar_Slot1 = m_Hotbar.FindAction("Slot1", throwIfNotFound: true);
@@ -680,12 +658,11 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_ToggleExperiment;
     private readonly InputAction m_Player_ToggleInventory;
-    private readonly InputAction m_Player_MoveToHotbar;
     private readonly InputAction m_Player_ToggleJournal;
     private readonly InputAction m_Player_Close;
     private readonly InputAction m_Player_ToggleShop;
-    private readonly InputAction m_Player_MoveToInv;
     private readonly InputAction m_Player_ToggleMap;
+    private readonly InputAction m_Player_SnapToFarm;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -714,10 +691,6 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @ToggleInventory => m_Wrapper.m_Player_ToggleInventory;
         /// <summary>
-        /// Provides access to the underlying input action "Player/MoveToHotbar".
-        /// </summary>
-        public InputAction @MoveToHotbar => m_Wrapper.m_Player_MoveToHotbar;
-        /// <summary>
         /// Provides access to the underlying input action "Player/ToggleJournal".
         /// </summary>
         public InputAction @ToggleJournal => m_Wrapper.m_Player_ToggleJournal;
@@ -730,13 +703,13 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @ToggleShop => m_Wrapper.m_Player_ToggleShop;
         /// <summary>
-        /// Provides access to the underlying input action "Player/MoveToInv".
-        /// </summary>
-        public InputAction @MoveToInv => m_Wrapper.m_Player_MoveToInv;
-        /// <summary>
         /// Provides access to the underlying input action "Player/ToggleMap".
         /// </summary>
         public InputAction @ToggleMap => m_Wrapper.m_Player_ToggleMap;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SnapToFarm".
+        /// </summary>
+        public InputAction @SnapToFarm => m_Wrapper.m_Player_SnapToFarm;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -775,9 +748,6 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleInventory.started += instance.OnToggleInventory;
             @ToggleInventory.performed += instance.OnToggleInventory;
             @ToggleInventory.canceled += instance.OnToggleInventory;
-            @MoveToHotbar.started += instance.OnMoveToHotbar;
-            @MoveToHotbar.performed += instance.OnMoveToHotbar;
-            @MoveToHotbar.canceled += instance.OnMoveToHotbar;
             @ToggleJournal.started += instance.OnToggleJournal;
             @ToggleJournal.performed += instance.OnToggleJournal;
             @ToggleJournal.canceled += instance.OnToggleJournal;
@@ -787,12 +757,12 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleShop.started += instance.OnToggleShop;
             @ToggleShop.performed += instance.OnToggleShop;
             @ToggleShop.canceled += instance.OnToggleShop;
-            @MoveToInv.started += instance.OnMoveToInv;
-            @MoveToInv.performed += instance.OnMoveToInv;
-            @MoveToInv.canceled += instance.OnMoveToInv;
             @ToggleMap.started += instance.OnToggleMap;
             @ToggleMap.performed += instance.OnToggleMap;
             @ToggleMap.canceled += instance.OnToggleMap;
+            @SnapToFarm.started += instance.OnSnapToFarm;
+            @SnapToFarm.performed += instance.OnSnapToFarm;
+            @SnapToFarm.canceled += instance.OnSnapToFarm;
         }
 
         /// <summary>
@@ -816,9 +786,6 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleInventory.started -= instance.OnToggleInventory;
             @ToggleInventory.performed -= instance.OnToggleInventory;
             @ToggleInventory.canceled -= instance.OnToggleInventory;
-            @MoveToHotbar.started -= instance.OnMoveToHotbar;
-            @MoveToHotbar.performed -= instance.OnMoveToHotbar;
-            @MoveToHotbar.canceled -= instance.OnMoveToHotbar;
             @ToggleJournal.started -= instance.OnToggleJournal;
             @ToggleJournal.performed -= instance.OnToggleJournal;
             @ToggleJournal.canceled -= instance.OnToggleJournal;
@@ -828,12 +795,12 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleShop.started -= instance.OnToggleShop;
             @ToggleShop.performed -= instance.OnToggleShop;
             @ToggleShop.canceled -= instance.OnToggleShop;
-            @MoveToInv.started -= instance.OnMoveToInv;
-            @MoveToInv.performed -= instance.OnMoveToInv;
-            @MoveToInv.canceled -= instance.OnMoveToInv;
             @ToggleMap.started -= instance.OnToggleMap;
             @ToggleMap.performed -= instance.OnToggleMap;
             @ToggleMap.canceled -= instance.OnToggleMap;
+            @SnapToFarm.started -= instance.OnSnapToFarm;
+            @SnapToFarm.performed -= instance.OnSnapToFarm;
+            @SnapToFarm.canceled -= instance.OnSnapToFarm;
         }
 
         /// <summary>
@@ -1098,13 +1065,6 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleInventory(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "MoveToHotbar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnMoveToHotbar(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "ToggleJournal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -1126,19 +1086,19 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleShop(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "MoveToInv" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnMoveToInv(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "ToggleMap" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleMap(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SnapToFarm" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSnapToFarm(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Hotbar" which allows adding and removing callbacks.

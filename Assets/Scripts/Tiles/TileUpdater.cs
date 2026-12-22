@@ -37,7 +37,6 @@ public partial class TileUpdater : MonoBehaviour
     void Start()
     {
         InputManager.instance.SelectHotbarSlot += SelectTool;
-        InputManager.instance.MoveToInv += MoveToInv;
 
         foreach (Transform child in hotBaritemParent)
         {
@@ -49,7 +48,6 @@ public partial class TileUpdater : MonoBehaviour
     }
     public void OnDestroy()
     {
-        InputManager.instance.MoveToInv -= MoveToInv;
         InputManager.instance.SelectHotbarSlot -= SelectTool;
     }
 

@@ -299,7 +299,21 @@ public partial class TileManager : MonoBehaviour
     {
         statusTileMap.SetTile(position, null);
     }
+    public Vector2 GetMiddle()
+    {
+        if (allowed.Count == 0)
+            return Vector2.zero;
+        Vector2Int min = allowed[0];
+        Vector2Int max = allowed[0];
 
+        foreach (Vector2Int tile in allowed)
+        {
+            min = Vector2Int.Min(min, tile);
+            max = Vector2Int.Max(max, tile);
+        }
+        return ((Vector2)min + (Vector2)max) / 2f;
+
+    }
     #region SaveSystem
     public List<FarmTileSave> ExportTileSaves()
     {
