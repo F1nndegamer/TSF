@@ -95,6 +95,7 @@ public partial class Journal : MonoBehaviour
             return;
 
         discoveredCrops.Add(plata);
+        GoalManager.instance.Report(GoalStat.PlantsDiscovered, 1);
         if (showPopup && discoveryPopup != null)
         {
             queue.Add(plata);
@@ -122,7 +123,7 @@ public partial class Journal : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
             discoveryPopup.SetActive(false);
         }
-            current = null;
+        current = null;
     }
     public void RefreshJournalUI()
     {
