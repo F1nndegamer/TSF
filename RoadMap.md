@@ -141,6 +141,15 @@ The first crop will be the turnip: DONE
 - crafting sometimes gives plants not seeds DONE
 - Pause game on menu is annoying DONE
 - recipe menu shows the same recipe multiple times DONE
+- Recipe craft isnt grayed out DONE
+- Recipe tab doesnt align
+- Goal popup is way too big
+- Click drag watering is a bit weird
+- Icons should be in experiment tab aswell
+- crop name in inventory
+- Inventory sort mdoe should change sprites
+- More crafting feedback
+- Crafting doesnt work with modified crops
 
 # 8. Expand the world
 

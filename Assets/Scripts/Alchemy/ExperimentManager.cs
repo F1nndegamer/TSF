@@ -520,6 +520,9 @@ public partial class ExperimentManager : MonoBehaviour
             if (row.btn != null)
             {
                 Recipe captured = recipe;
+                row.btn.interactable =
+                (recipe.IngredientA == null || Inventory.instance.TryGetPlant(recipe.IngredientA) >= recipe.craftCropCostA) &&
+                (recipe.IngredientB == null || Inventory.instance.TryGetPlant(recipe.IngredientB) >= recipe.craftCostCostB);
                 row.btn.onClick.AddListener(() =>
                 {
                     CraftFromRecipeBook(captured);
