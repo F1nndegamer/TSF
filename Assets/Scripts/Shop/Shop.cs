@@ -32,6 +32,8 @@ public partial class Shop : MonoBehaviour
     public Button plusButton;
     public Button maxButton;
     public Button confirmButton;
+
+    public Button sellAllButton;
     public TMP_InputField amountinput;
 
     public TextMeshProUGUI confirmButtonLabel;
@@ -65,6 +67,8 @@ public partial class Shop : MonoBehaviour
             maxButton.onClick.AddListener(() => MaxQuantity());
         if (confirmButton != null)
             confirmButton.onClick.AddListener(ConfirmTransaction);
+        if (sellAllButton != null)
+            sellAllButton.onClick.AddListener(SellAll);
         if (shopPanel != null)
             shopPanel.SetActive(false);
 
@@ -98,14 +102,8 @@ public partial class Shop : MonoBehaviour
         RefreshMoneyUI();
         RebuildList();
 
-        if (listContentParent.childCount > 0)
-        {
-            ShopItemRow firstRow = listContentParent.GetChild(0).GetComponent<ShopItemRow>();
-            if (firstRow != null)
-                SelectItem(firstRow.data);
-            else
-                ClearDetails();
-        }
+        if (activeRows.Count > 0)
+            SelectItem(activeRows[0].data);
         else
             ClearDetails();
     }
@@ -130,6 +128,7 @@ public partial class Shop : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+        activeRows.Clear();
         if (!IsSellingMode)
         {
             foreach (ShopData item in shopitems)
@@ -167,7 +166,8 @@ public partial class Shop : MonoBehaviour
                     activeRows.Add(row);
                 }
             }
-            SelectItem(activeRows[0].data);
+            if (activeRows.Count > 0)
+                SelectItem(activeRows[0].data);
         }
     }
     public void SelectItem(ShopData item)
@@ -320,6 +320,34 @@ public partial class Shop : MonoBehaviour
         {
             Inventory.instance.InitialiseInv();
         }
+    }
+    public void SellAll()
+    {
+        int total = 0;
+        foreach (var kvp in Inventory.instance.GetAllPlants().ToList())
+        {
+            PlantData data = kvp.Key;
+            int count = kvp.Value;
+            if (data == null || count <= 0)
+                continue;
+
+            Inventory.instance.RemovePlant(data, count);
+            total += data.sellPrice * count;
+        }
+        if (total <= 0)
+            total = 0;
+
+        GameManager.Money += total;
+
+        Quantity = 1;
+
+        if (IsSellingMode && activeRows.Count > 0)
+            RebuildList();
+        RefreshMoneyUI();
+        RefreshDetails();
+
+        if (UIManager.instance.IsOpen(UIPanel.Inventory))
+            Inventory.instance.InitialiseInv();
     }
     public void RefreshMoneyUI()
     {
