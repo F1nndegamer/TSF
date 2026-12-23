@@ -142,12 +142,12 @@ The first crop will be the turnip: DONE
 - Pause game on menu is annoying DONE
 - recipe menu shows the same recipe multiple times DONE
 - Recipe craft isnt grayed out DONE
-- Recipe tab doesnt align
+- Inventory sort mdoe should change sprites DONE
+- Recipe tab doesnt align DONE
 - Goal popup is way too big
 - Click drag watering is a bit weird
 - Icons should be in experiment tab aswell
 - crop name in inventory
-- Inventory sort mdoe should change sprites
 - More crafting feedback
 - Crafting doesnt work with modified crops
 
