@@ -134,6 +134,13 @@ The first crop will be the turnip: DONE
 - Tutorial needed Moved to main roadmap NEXT
 - ADD LEEK (Will do when I have art motivation)
 
+# Playtester feedback batch
+- Main menu overlays settings DONE
+- Shop sell all button DONE
+- recipe menu shows the same recipe multiple times
+- crafting sometimes gives plants not seeds DONE
+- Pause game on menu is annoying
+
 # 8. Expand the world
 
 - Combined crops should go to output, not inv first DONE
