@@ -143,7 +143,7 @@ The first crop will be the turnip: DONE
 - Pause menu, DONE
 - Goals are needed. DONE
 - Create GridLock system DONE
-- Icon for crop modifier (Needs art)
+- Icon for crop modifier DONE needs polishing
 - Tutorial
 - Story
 - I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
@@ -157,7 +157,6 @@ The first crop will be the turnip: DONE
 - UI Updating, align everything and new assets ONGOING
 - Add sound effects for planting, watering, and harvesting. NEXT
 - Add background music. NEXT
-- Water fade in would be cool,
 - Add small visual details that make the world feel alive.
 
 # 10. Saving and finishing the game

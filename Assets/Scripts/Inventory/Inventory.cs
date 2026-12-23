@@ -42,6 +42,12 @@ public partial class Inventory : MonoBehaviour
     public Sprite inactiveTab;
     public Sprite activeContainer;
     public Sprite inactiveContainer;
+
+    public Sprite lessWaterIcon;
+    public Sprite moreYieldsIcon;
+    public Sprite moreMoneyIcon;
+    public Sprite fastGrowIcon;
+
     public Button clsoeButton;
     private Tabs currentTab = Tabs.All;
     private List<GameObject> activeSlots = new();
@@ -358,6 +364,7 @@ public partial class Inventory : MonoBehaviour
                 item.countText.text = count.ToString();
                 item.Sprite.sprite = sprite;
                 item.Sprite.gameObject.SetActive(true);
+                item.SetModifierIcon(GetModifierIcon(entry.data));
                 slotItems.Add(item);
             }
             else
@@ -629,6 +636,7 @@ public partial class Inventory : MonoBehaviour
         }
 
         ClearHeldState();
+        RefreshHotbarModifierIcons();
         TileUpdater.instance.DrawHotBar();
         InitialiseInv();
     }
@@ -828,6 +836,37 @@ public partial class Inventory : MonoBehaviour
         if (UIManager.instance.IsOpen(UIPanel.Inventory))
             InitialiseInv();
     }
+    public Sprite GetModifierIcon(PlantData data)
+    {
+        if (data == null || data.basePlantData == null)
+            return null;
+
+        return data.varientModifier switch
+        {
+            VarientModifier.LessWater => lessWaterIcon,
+            VarientModifier.MoreYield => moreYieldsIcon,
+            VarientModifier.MoreMoney => moreMoneyIcon,
+            VarientModifier.FastGrow => fastGrowIcon,
+            _ => null
+        };
+    }
+    public void RefreshHotbarModifierIcons()
+    {
+        var bars = TileUpdater.instance.barslots;
+        for (int i = 0; i < hotbarpParent.childCount && i < bars.Count; i++)
+        {
+            Image iconImage = hotbarpParent.GetChild(i).Find("ModifierIcon")?.GetComponent<Image>();
+            if (iconImage == null)
+                continue;
+            var bar = bars[i];
+
+            bool isItem = bar != null && (bar.function == Function.Plant || bar.function == Function.Seeds);
+            Sprite Icon = isItem && i != heldFromHotbarSlot ? GetModifierIcon(bar.data) : null;
+
+            iconImage.sprite = Icon;
+            iconImage.enabled = Icon != null;
+        }
+    }
     #region PlantInv
     public void SetActiveSeed(PlantData data)
     {
@@ -869,7 +908,7 @@ public partial class Inventory : MonoBehaviour
 
     public void AddSeeds(PlantData data, int amount)
     {
-        seeds.TryGetValue(data, out int current); 
+        seeds.TryGetValue(data, out int current);
         if (current <= 0)
         {
             data.seeds.location = Location.Inventory;

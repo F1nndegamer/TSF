@@ -24,6 +24,7 @@ public partial class ProcCrop : MonoBehaviour
         PlantData varient = ScriptableObject.Instantiate(source);
         varient.parentPlantA = recipe.IngredientA;
         varient.parentPlantB = recipe.IngredientB;
+        varient.varientModifier = recipe.varientModifier;
         varient.basePlantData = source;
         varient.name = key;
         varient.HotBarSlot = -1;
