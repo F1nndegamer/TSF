@@ -4091,7 +4091,7 @@ TextureImporter:
       name: sprites_16x16_288x160_180
       rect:
         serializedVersion: 2
-        x: 16
+        x: 0
         y: 0
         width: 16
         height: 16
@@ -4105,6 +4105,138 @@ TextureImporter:
       bones: []
       spriteID: c7c81e293dd01b8669b0e7b0d7b9670d
       internalID: 1754113212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_181
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9407f42b09ddf3e1b68db176b918306
+      internalID: 380263442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_182
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff2177cfbf9bf41fda12a5c69f07f0cc
+      internalID: -1797333256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_183
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d636ba882e397a4029b8b49ba3ca47e0
+      internalID: -1249555357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_184
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 296171dd156b715eab0a3e000e9cd5ba
+      internalID: 1442340705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_185
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f99fb9ec32b766695affd9b8f753acec
+      internalID: 454161326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprites_16x16_288x160_186
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83a7c8fd98db69a79a1069e194ea8618
+      internalID: 2006851053
       vertices: []
       indices: 
       edges: []
@@ -4217,6 +4349,12 @@ TextureImporter:
       sprites_16x16_288x160_179: -1812297508
       sprites_16x16_288x160_18: -1912814834
       sprites_16x16_288x160_180: 1754113212
+      sprites_16x16_288x160_181: 380263442
+      sprites_16x16_288x160_182: -1797333256
+      sprites_16x16_288x160_183: -1249555357
+      sprites_16x16_288x160_184: 1442340705
+      sprites_16x16_288x160_185: 454161326
+      sprites_16x16_288x160_186: 2006851053
       sprites_16x16_288x160_19: 872255111
       sprites_16x16_288x160_2: 1116355095
       sprites_16x16_288x160_20: -1087973183

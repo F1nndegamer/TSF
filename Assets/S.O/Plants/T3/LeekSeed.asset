@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83bd6350c321d5e068cb2ffcb9cfdc00, type: 3}
+  m_Name: LeekSeed
+  m_EditorClassIdentifier: Assembly-CSharp::SeedData
+  SeedName: Leed
+  location: 0
+  HotBarSlot: -1
+  growthTime: 36
+  growStages:
+  - {fileID: 11400000, guid: 88a095f6ffc0a081581030b9fa0afdd2, type: 2}
+  - {fileID: 11400000, guid: a4c86424b47812b1097b4350c2098fd1, type: 2}
+  - {fileID: 11400000, guid: a3d668582f763212c96db5dbdfe3b6ab, type: 2}
+  - {fileID: 11400000, guid: d4238520ad3115d62b1364f42277c7e2, type: 2}
+  waterCost: 1.4
+  seedinventorySprite: {fileID: 380263442, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
+  seedDetails: 
+  buyPrice: 1

@@ -319260,6 +319260,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0a31021960f4abd4eb57a4d80f684074, type: 2}
   - {fileID: 11400000, guid: bee353ad2cae55dccaf9446c5c90888c, type: 2}
   - {fileID: 11400000, guid: 618c68cdbcaa18e7cae397fb4b28a1c0, type: 2}
+  - {fileID: 11400000, guid: 6a6e11c3d19cd3f47bc72414661861bc, type: 2}
   SelectedSeeds: 0
   SelectedPlantData: {fileID: 0}
   hoveredIndex: -1
@@ -326723,6 +326724,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5876c1c9415b73518a6ab470cbb128f0, type: 2}
   - {fileID: 11400000, guid: 84419ebb1954c2e4fbe87f7fa1566263, type: 2}
   - {fileID: 11400000, guid: 845fa47d615713d51ae44fc2ec1723c3, type: 2}
+  - {fileID: 11400000, guid: 337181030cdd66751b77d3ed5450b921, type: 2}
   experimentPanel: {fileID: 1729752471}
   experimentWs: {fileID: 862006711}
   recipeWs: {fileID: 778914132}
@@ -326747,7 +326749,7 @@ MonoBehaviour:
   unknownResultSprite: {fileID: 21300000, guid: 4446299d4d283ea0d89e9bd4b3e3018c, type: 3}
   feedbackText: {fileID: 21379025}
   combineButton: {fileID: 1770783138}
-  undiscoveredImage: {fileID: 1754113212, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
+  undiscoveredImage: {fileID: 2006851053, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   noRecipeText: {fileID: 137596826}
   recipeListParent: {fileID: 1209603761}
   recipeRowPrefab: {fileID: 7617748957800282458, guid: 287887845129dc1cc930a637db0a059b, type: 3}
@@ -645037,6 +645039,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8798bb82523334c9b946aa908f7509da, type: 2}
   - {fileID: 11400000, guid: ee5645d0d6dd454ff8dac7774b439607, type: 2}
   - {fileID: 11400000, guid: ddf75d6d4359f9101b09b9d24768d336, type: 2}
+  - {fileID: 11400000, guid: 6a6e11c3d19cd3f47bc72414661861bc, type: 2}
   - {fileID: 11400000, guid: 3213bab7347b5b1c78521c9617dfdc23, type: 2}
   - {fileID: 11400000, guid: acb8dee4eaa78c2ed8524888c9b191a6, type: 2}
   - {fileID: 11400000, guid: 779e182ce22593943adad4046a30fd51, type: 2}
