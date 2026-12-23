@@ -108,6 +108,8 @@ public partial class MouseToGrid : MonoBehaviour
     }
     private Vector3 ScreenToTilemapWorld(Vector2 screenPos)
     {
+        if (mouseDisplayMap == null)
+            return Vector3.zero;
         float planeZ = mouseDisplayMap.transform.position.z;
         Ray ray = cam.ScreenPointToRay(screenPos);
         Plane tilePlane = new Plane(Vector3.forward, new Vector3(0f, 0f, planeZ));
@@ -120,7 +122,7 @@ public partial class MouseToGrid : MonoBehaviour
     }
     private void SetTile(Vector3Int cell)
     {
-        if (cell == lastTile)
+        if (cell == lastTile || mouseDisplayMap == null)
             return;
 
         if (lastTile.x != int.MinValue)
@@ -134,7 +136,7 @@ public partial class MouseToGrid : MonoBehaviour
     {
         if (lastTile.x == int.MinValue)
             return;
-        mouseDisplayMap.SetTile(lastTile, null);
+        mouseDisplayMap?.SetTile(lastTile, null);
         lastTile = new Vector3Int(int.MinValue, int.MinValue, int.MinValue);
     }
     Vector3Int ClampCameraBounds(Vector3Int cell)
