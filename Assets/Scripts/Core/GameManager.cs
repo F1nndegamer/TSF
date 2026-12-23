@@ -1,7 +1,9 @@
 
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
-public static class GameManager
+[AutoStaticsCleanup]
+public static partial class GameManager
 {
     public static int Money = 20;
     public static int Day = 1;
