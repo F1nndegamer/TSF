@@ -10,6 +10,7 @@ using System;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine.EventSystems;
 using System.ComponentModel;
+using System.Collections;
 public enum Tabs
 {
     All,
@@ -807,6 +808,25 @@ public partial class Inventory : MonoBehaviour
     }
     private void SortInventory(int mode)
     {
+        nameSort.image.sprite = inactiveContainer;
+        sellSort.image.sprite = inactiveContainer;
+        quantitySort.image.sprite = inactiveContainer;
+        dateSort.image.sprite = inactiveContainer;
+        switch (mode)
+        {
+            case 0:
+                nameSort.image.sprite = activeContainer;
+                break;
+            case 1:
+                sellSort.image.sprite = activeContainer;
+                break;
+            case 2:
+                quantitySort.image.sprite = activeContainer;
+                break;
+            case 3:
+                dateSort.image.sprite = activeContainer;
+                break;
+        }
         if (sortMode == mode)
             sortAscending = !sortAscending;
         else
@@ -827,6 +847,7 @@ public partial class Inventory : MonoBehaviour
            .ThenBy(e => e.data.plantName ?? e.data.name, StringComparer.OrdinalIgnoreCase),
             _ => entries.OrderBy(e => acquireOrder.TryGetValue((e.data, e.isSeed), out int v) ? v : int.MaxValue)
         };
+
         entries = ordered.ToList();
         if (!sortAscending) entries.Reverse();
 
