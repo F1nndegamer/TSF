@@ -32,7 +32,7 @@ public partial class PlantManager : MonoBehaviour
 
         //Add Plants to inventor
         Inventory.instance.AddPlant(plant.data, plant.data.harvestYield);
-
+        GoalManager.instance.Report(GoalStat.PlantsHarvested, 1);
         TileData tiledata = TileManager.instance.GetorCreateTile(position);
         if (tiledata != null)
             tiledata.hasCrop = false;

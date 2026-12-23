@@ -17,6 +17,7 @@ public partial class InputManager : MonoBehaviour
     public event Action SnapToFarm;
     public event Action ToggleShop;
     public event Action ToggleMap;
+    public event Action ToggleGoal;
     public event Action Close;
     public event Action<int> SelectHotbarSlot;
     public Vector2 Movemenent => input.Player.Move.ReadValue<Vector2>();
@@ -98,6 +99,7 @@ public partial class InputManager : MonoBehaviour
         input.Player.ToggleInventory.performed += OnToggleInventory;
         input.Player.ToggleJournal.performed += OnToggleJournal;
         input.Player.ToggleShop.performed += OnToggleShop;
+        input.Player.ToggleGoal.performed += OnToggleGoal;
         input.Player.SnapToFarm.performed += OnSnapToFarm;
         input.Player.ToggleMap.performed += OnToggleMap;
         input.Player.Close.performed += OnClose;
@@ -128,6 +130,7 @@ public partial class InputManager : MonoBehaviour
 
         input.Player.Close.performed -= OnClose;
         input.Player.ToggleMap.performed -= OnToggleMap;
+        input.Player.ToggleGoal.performed -= OnToggleGoal;
         input.Player.SnapToFarm.performed -= OnSnapToFarm;
         input.Player.ToggleShop.performed -= OnToggleShop;
         input.Player.ToggleJournal.performed -= OnToggleJournal;
@@ -150,6 +153,7 @@ public partial class InputManager : MonoBehaviour
         yield return input.Player.Move;
         yield return input.Player.Sprint;
         yield return input.Player.ToggleMap;
+        yield return input.Player.ToggleGoal;
         yield return input.Player.SnapToFarm;
         yield return input.Player.ToggleShop;
         yield return input.Player.ToggleJournal;
@@ -170,6 +174,7 @@ public partial class InputManager : MonoBehaviour
     private void OnSlot9(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(9);
     private void OnSlot0(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(0);
     private void OnToggleShop(InputAction.CallbackContext ctx) => ToggleShop?.Invoke();
+    private void OnToggleGoal(InputAction.CallbackContext ctx) => ToggleGoal?.Invoke();
     private void OnSnapToFarm(InputAction.CallbackContext ctx) => SnapToFarm?.Invoke();
     private void OnToggleMap(InputAction.CallbackContext ctx) => ToggleMap?.Invoke();
     private void OnClose(InputAction.CallbackContext ctx) => Close?.Invoke();
