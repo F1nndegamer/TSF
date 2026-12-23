@@ -143,5 +143,9 @@ public partial class UIManager : MonoBehaviour
                 shouldStop = false;
             Time.timeScale = shouldStop ? 0f : 1f;
         }
+        else
+        {
+            Time.timeScale = 1f;
+        }
     }
 }

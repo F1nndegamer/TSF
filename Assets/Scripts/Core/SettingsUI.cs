@@ -41,6 +41,7 @@ public partial class SettingsUI : MonoBehaviour
     public TextMeshProUGUI statusText;
 
     public bool pauseTimeWhenOpen = true;
+    public Toggle pauseToggle;
 
     public Transform hotkeyContentParent;
     public GameObject hotkeyRowPrefab;
@@ -62,10 +63,6 @@ public partial class SettingsUI : MonoBehaviour
 
     void Start()
     {
-        if (controlsTabButton != null)
-            controlsTabButton.onClick.AddListener(() => SwitchTab(showGeneral: false));
-        if (generalTabButton != null)
-            generalTabButton.onClick.AddListener(() => SwitchTab(showGeneral: true));
         if (closeButton != null)
             closeButton.onClick.AddListener(() => SetSettingsOpen(false));
         if (resumeButton != null)
@@ -84,7 +81,8 @@ public partial class SettingsUI : MonoBehaviour
             mouseModeToggleButton.onClick.AddListener(ToggleMouseMode);
         if (quitButton != null)
             quitButton.onClick.AddListener(QuitGame);
-
+        if (pauseToggle != null)
+            pauseToggle.onValueChanged.AddListener(TogglePause);
         GenerateHotkeyRow();
         LoadGeneralSettings();
         if (musicSlider != null)
@@ -104,7 +102,6 @@ public partial class SettingsUI : MonoBehaviour
     {
         if (UIManager.instance.TogglePanel(UIPanel.Settings))
         {
-            SwitchTab(showGeneral: false);
             RefreshAllHotkeys();
             RefreshFullscreenLabel();
             RefreshMouseMode();
@@ -116,7 +113,6 @@ public partial class SettingsUI : MonoBehaviour
         {
             if (!UIManager.instance.OpenPanel(UIPanel.Settings))
                 return;
-            SwitchTab(showGeneral: false);
             RefreshAllHotkeys();
             RefreshFullscreenLabel();
             RefreshMouseMode();
@@ -126,21 +122,6 @@ public partial class SettingsUI : MonoBehaviour
             UIManager.instance.ClosePanel(UIPanel.Settings);
         }
         statusText.text = "";
-    }
-
-    public void SwitchTab(bool showGeneral)
-    {
-        controlsTabContent.SetActive(!showGeneral);
-        generalTabContent.SetActive(showGeneral);
-        controlsTabImage.sprite = showGeneral ? inactiveTabSprite : activeTabsprite;
-        generalTabImage.sprite = showGeneral ? activeTabsprite : inactiveTabSprite;
-        if (!showGeneral)
-        {
-            if (hotkeyRows == null || hotkeyRows.Length == 0)
-                GenerateHotkeyRow();
-            else
-                RefreshAllHotkeys();
-        }
     }
     public void RefreshAllHotkeys()
     {
@@ -233,13 +214,19 @@ public partial class SettingsUI : MonoBehaviour
         PlayerPrefs.Save();
         RefreshMouseMode();
     }
+    private void TogglePause(bool pauseOpen)
+    {
+        pauseTimeWhenOpen = pauseOpen;
+        UIManager.instance.pauseTimeWhenSettings = pauseOpen;
+    }
     private void RefreshFullscreenLabel()
     {
         fullscreenButtonText.text = Screen.fullScreen ? "Fullscreen: ON" : "Fullscreen: OFF";
     }
     private void RefreshMouseMode()
     {
-        mouseModeButtonText.text = MouseToGrid.Instance.RelativeMovement ? "MOUSEMODE: RELATIVE" : "MOUSEMODE: ABSOLUTE";
+        if (mouseModeButtonText != null)
+            mouseModeButtonText.text = MouseToGrid.Instance.RelativeMovement ? "MOUSEMODE: RELATIVE" : "MOUSEMODE: ABSOLUTE";
     }
     private void OnSaveGameClicked()
     {
