@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-
-using Unity.Scripting.LifecycleManagement;
+using NUnit.Framework;
 using UnityEngine;
 
-[System.Serializable]
-
-[AutoStaticsCleanup]
+[Serializable]
 public partial class SaveData
 {
     public int version = 1;
@@ -14,20 +11,20 @@ public partial class SaveData
     public List<InventorySlotSave> inventory = new();
     public List<FarmTileSave> tiles = new();
     public List<Vector2Int> allowedTiles = new();
+    public GoalSave goals = new();
     public List<string> discoveredCropIds = new();
     public List<string> unlockedRecipeIds = new();
 }
-[System.Serializable]
-
-[AutoStaticsCleanup]
+[Serializable]
 public partial class InventorySlotSave
 {
     public string itemId;
+
     public int count;
     public int slotIndex = -1;
     public int hotbarSlot = -1;
 }
-[System.Serializable]
+[Serializable]
 public struct FarmTileSave
 {
     public int x, y;

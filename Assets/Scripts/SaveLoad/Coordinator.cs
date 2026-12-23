@@ -36,6 +36,7 @@ public partial class Coordinator : MonoBehaviour
         {
             GameManager.Money = 20;
             Inventory.instance.RefreshMoney();
+            GoalManager.instance.SyncMoney();
             return;
         }
         GameManager.Money = loaded.money;
@@ -45,6 +46,7 @@ public partial class Coordinator : MonoBehaviour
         Journal.instance.LoadDiscoveredIds(loaded.discoveredCropIds);
         ExperimentManager.instance.LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);
         TileManager.instance.SetAllowed(loaded.allowedTiles);
+        GoalManager.instance.LoadSave(loaded.goals);
     }
     public void AutoSave()
     {
@@ -55,7 +57,8 @@ public partial class Coordinator : MonoBehaviour
             tiles = TileManager.instance.ExportTileSaves(),
             discoveredCropIds = Journal.instance.GetDiscoveredIds(),
             unlockedRecipeIds = ExperimentManager.instance.GetUnlockedRecipeIds(),
-            allowedTiles = TileManager.instance.GetAllowed()
+            allowedTiles = TileManager.instance.GetAllowed(),
+            goals = GoalManager.instance.ExportSave(),
         };
         SaveSystem.Save(data);
     }

@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class GoalPopup : MonoBehaviour
 {
     public RectTransform popup;
-    public CanvasGroup group;
     public Image icon;
     public TMP_Text titleText;
 
@@ -63,7 +62,6 @@ public class GoalPopup : MonoBehaviour
                 float e = EaseOutBack(t);
                 popup.anchoredPosition = shownPos + Vector2.up * slideDistance * (1f - e);
                 popup.localScale = Vector3.one * Mathf.Lerp(0.85f, 1f, e);
-                group.alpha = Mathf.Clamp01(t * 2f);
             });
 
             yield return Animate(barTime, t =>
@@ -88,7 +86,6 @@ public class GoalPopup : MonoBehaviour
             yield return Animate(slideTime, t =>
             {
                 popup.anchoredPosition = shownPos + Vector2.up * slideDistance * t;
-                group.alpha = 1f - t;
             });
             popup.gameObject.SetActive(false);
             popup.anchoredPosition = shownPos;

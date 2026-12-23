@@ -4,14 +4,16 @@ using UnityEngine;
 using Unity.Scripting.LifecycleManagement;
 
 [Serializable]
-class GoalSave
+public class GoalSave
 {
     public List<string> statKeys = new();
-    public List<string> statValues = new();
+    public List<int> statValues = new();
     public List<string> goalIds = new();
     public List<int> goalTiers = new();
-    public List<int> hints = new();
+
+    public List<string> hints = new();
 }
+
 [AutoStaticsCleanup]
 public partial class GoalManager : MonoBehaviour
 {
@@ -26,8 +28,6 @@ public partial class GoalManager : MonoBehaviour
     private readonly Dictionary<string, int> tiersDone = new();
     private readonly List<string> hints = new();
     private int lastMoney;
-
-    const string SaveKey = "GoalSave";
 
     void Awake()
     {
@@ -137,5 +137,56 @@ public partial class GoalManager : MonoBehaviour
 
             OnTierCompleted?.Invoke(goal, index);
         }
+    }
+    public GoalSave ExportSave()
+    {
+        GoalSave save = new();
+
+        foreach(var stat in stats)
+        {
+            save.statKeys.Add(stat.Key);
+            save.statValues.Add(stat.Value);
+        }
+        foreach(var tier in tiersDone)
+        {
+            save.goalIds.Add(tier.Key);
+            save.goalTiers.Add(tier.Value);
+        }
+        save.hints.AddRange(hints);
+        return save;
+    }
+    public void LoadSave(GoalSave save)
+    {
+        stats.Clear();
+        tiersDone.Clear();
+        hints.Clear();
+
+        if(save == null)
+        {
+            lastMoney = GameManager.Money;
+            CheckAll();
+            OnProgressChanged?.Invoke();
+            return;
+        }
+
+        int statCount = Mathf.Min(save.statKeys.Count, save.statValues.Count);
+
+        for(int i = 0; i < statCount; i++)
+            stats[save.statKeys[i]] = save.statValues[i];
+        
+        int goalCount = Mathf.Min(save.goalIds.Count, save.goalTiers.Count);
+
+        for(int i = 0; i < goalCount; i++)
+            tiersDone[save.goalIds[i]] = Mathf.Max(0, save.goalTiers[i]);
+
+        hints.AddRange(save.hints);
+        lastMoney = GameManager.Money;
+
+        CheckAll();
+        OnProgressChanged?.Invoke();
+    }
+    public void SyncMoney()
+    {
+        lastMoney = GameManager.Money;
     }
 }
