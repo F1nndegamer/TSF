@@ -302,6 +302,7 @@ public partial class TileUpdater : MonoBehaviour
                     barslot.count.text = count.ToString();
             }
         }
+        Inventory.instance.RefreshHotbarModifierIcons();
     }
     private void SelectToolType(ToolType tool)
     {

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -173,6 +172,16 @@ public partial class Inventory : MonoBehaviour
         {
             cursorRect.localPosition = localPoint;
         }
+    }
+    private void SetDragCursorModIcon(PlantData data)
+    {
+        Image iconImage = dragCurorImage.transform.GetChild(0)?.GetComponent<Image>();
+
+        Sprite icon = GetModifierIcon(data);
+        Debug.Log(icon.name);
+        iconImage.sprite = icon;
+        iconImage.enabled = icon != null;
+        iconImage.raycastTarget = false;
     }
     public Dictionary<PlantData, int> GetAllPlants()
     {
@@ -447,6 +456,7 @@ public partial class Inventory : MonoBehaviour
             }
             dragCurorImage.sprite = heldSprite;
             dragCurorImage.gameObject.SetActive(true);
+            SetDragCursorModIcon(heldPlantData);
             MoveDragCursor();
         }
     }
@@ -522,6 +532,7 @@ public partial class Inventory : MonoBehaviour
             cursorRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
             cursorRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
             dragCurorImage.sprite = heldSprite;
+            SetDragCursorModIcon(heldPlantData);
             dragCurorImage.gameObject.SetActive(heldSprite != null);
             if (Pointer.current != null)
             {
@@ -723,6 +734,7 @@ public partial class Inventory : MonoBehaviour
             TileUpdater.instance.DrawHotBar();
         }
         ClearHeldState();
+        RefreshHotbarModifierIcons();
     }
     private void ClearHeldState()
     {
@@ -808,23 +820,23 @@ public partial class Inventory : MonoBehaviour
     }
     private void SortInventory(int mode)
     {
-        nameSort.image.sprite = inactiveContainer;
-        sellSort.image.sprite = inactiveContainer;
-        quantitySort.image.sprite = inactiveContainer;
-        dateSort.image.sprite = inactiveContainer;
+        nameSort.image.sprite = inactiveTab;
+        sellSort.image.sprite = inactiveTab;
+        quantitySort.image.sprite = inactiveTab;
+        dateSort.image.sprite = inactiveTab;
         switch (mode)
         {
             case 0:
-                nameSort.image.sprite = activeContainer;
+                nameSort.image.sprite = activeTab;
                 break;
             case 1:
-                sellSort.image.sprite = activeContainer;
+                sellSort.image.sprite = activeTab;
                 break;
             case 2:
-                quantitySort.image.sprite = activeContainer;
+                quantitySort.image.sprite = activeTab;
                 break;
             case 3:
-                dateSort.image.sprite = activeContainer;
+                dateSort.image.sprite = activeTab;
                 break;
         }
         if (sortMode == mode)
@@ -876,7 +888,8 @@ public partial class Inventory : MonoBehaviour
         var bars = TileUpdater.instance.barslots;
         for (int i = 0; i < hotbarpParent.childCount && i < bars.Count; i++)
         {
-            Image iconImage = hotbarpParent.GetChild(i).Find("ModifierIcon")?.GetComponent<Image>();
+            Image iconImage = hotbarpParent.GetChild(i).Find("Mod")?.GetComponent<Image>();
+            Debug.Log(iconImage == null);
             if (iconImage == null)
                 continue;
             var bar = bars[i];

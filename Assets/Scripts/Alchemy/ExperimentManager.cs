@@ -38,6 +38,9 @@ public partial class ExperimentManager : MonoBehaviour
     public Image slotAIcon;
     public Image SlotBIcon;
     public Image SlotCIcon;
+    public Image slotAModIcon;
+    public Image slotBModIcon;
+    public Image slotCModIcon;
     public Button slotAButton;
     public Button slotBButton;
     public Button slotCButton;
@@ -159,13 +162,14 @@ public partial class ExperimentManager : MonoBehaviour
 
             if (available <= 0)
                 continue;
-            spawnedRows = +1;
+            spawnedRows += 1;
             GameObject slotrecObj = Instantiate(pickerSlotPrefab, pickerGridParent);
             InventoryItem itemUI = slotrecObj.GetComponentInChildren<InventoryItem>();
             if (itemUI != null)
             {
                 itemUI.Sprite.sprite = plant.inventorySprite;
                 itemUI.countText.text = available.ToString();
+                itemUI.SetModifierIcon(Inventory.instance.GetModifierIcon(plant));
             }
             Button btn = slotrecObj.GetComponent<Button>();
             if (btn != null)
@@ -183,6 +187,7 @@ public partial class ExperimentManager : MonoBehaviour
             {
                 itemUI.Sprite.color = Color.clear;
                 itemUI.countText.text = "";
+                itemUI.SetModifierIcon(null);
             }
         }
 
@@ -253,6 +258,19 @@ public partial class ExperimentManager : MonoBehaviour
         }
         SlotCIcon.enabled = SlotCIcon.sprite != null;
         SlotCIcon.color = SlotCIcon.enabled ? Color.white : Color.clear;
+
+        SetSlotModifierIcon(slotAModIcon, slotA);
+        SetSlotModifierIcon(slotBModIcon, slotB);
+        SetSlotModifierIcon(slotCModIcon, slotC);
+    }
+    private void SetSlotModifierIcon(Image iconImage, PlantData data)
+    {
+        if (iconImage == null)
+            return;
+
+        Sprite icon = Inventory.instance.GetModifierIcon(data);
+        iconImage.sprite = icon;
+        iconImage.enabled = icon != null;
     }
     public void TryCombine()
     {

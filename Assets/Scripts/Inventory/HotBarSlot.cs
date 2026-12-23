@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine.UI;
 public enum Function
 {
     Hoe,
@@ -21,6 +22,7 @@ public partial class HotBarSlot : MonoBehaviour
     public PlantData data;
     public Sprite sprite;
     public int index;
+    public Image modImage;
     public TextMeshProUGUI count;
     void Start()
     {

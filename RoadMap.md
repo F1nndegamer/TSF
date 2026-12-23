@@ -144,12 +144,13 @@ The first crop will be the turnip: DONE
 - Recipe craft isnt grayed out DONE
 - Inventory sort mdoe should change sprites DONE
 - Recipe tab doesnt align DONE
+- Icons should be in experiment tab aswell DONE
+- Icons should be in dragging DONE
 - Goal popup is way too big
-- Click drag watering is a bit weird
-- Icons should be in experiment tab aswell
 - crop name in inventory
+- Click drag watering is a bit weird
+- Crafting doesnt work with modified crops?
 - More crafting feedback
-- Crafting doesnt work with modified crops
 
 # 8. Expand the world
 
