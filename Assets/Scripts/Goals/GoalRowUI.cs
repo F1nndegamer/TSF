@@ -1,7 +1,6 @@
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
-using UnityEditor.ShaderGraph;
 
 public class GoalRowUI : MonoBehaviour
 {
