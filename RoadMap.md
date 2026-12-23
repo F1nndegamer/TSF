@@ -134,12 +134,13 @@ The first crop will be the turnip: DONE
 - Tutorial needed Moved to main roadmap NEXT
 - ADD LEEK (Will do when I have art motivation)
 
-# Playtester feedback batch
+# Playtester feedback Batch3
+
 - Main menu overlays settings DONE
 - Shop sell all button DONE
-- recipe menu shows the same recipe multiple times
 - crafting sometimes gives plants not seeds DONE
-- Pause game on menu is annoying
+- Pause game on menu is annoying DONE
+- recipe menu shows the same recipe multiple times DONE
 
 # 8. Expand the world
 

@@ -345,6 +345,14 @@ public partial class ExperimentManager : MonoBehaviour
     public Recipe MakeProcRecipe(PlantData plantA, PlantData plantB)
     {
         if (plantA == plantB) return null;
+        foreach (Recipe existing in unlockedRecipes)
+        {
+            if (existing == null || allRecipes.Contains(existing))
+                continue;
+            if ((existing.IngredientA == plantA && existing.IngredientB == plantB) ||
+                existing.IngredientA == plantB && existing.IngredientB == plantA)
+                return existing;
+        }
         Recipe madeRecipe = ScriptableObject.CreateInstance<Recipe>();
         madeRecipe.resultType = ExperimentResultType.NewTypeVarient;
 
