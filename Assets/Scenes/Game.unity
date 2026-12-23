@@ -316070,7 +316070,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 13.999838}
-  m_SizeDelta: {x: 182, y: 34}
+  m_SizeDelta: {x: 120.8, y: 17.8}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &362891610
 MonoBehaviour:
@@ -319885,7 +319885,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 57.94068, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -328384,8 +328384,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 15.999838, y: -68.00187}
-  m_SizeDelta: {x: 182, y: 100}
+  m_AnchoredPosition: {x: 10.13, y: -68.00187}
+  m_SizeDelta: {x: 131.8, y: 71.96}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &984333325
 MonoBehaviour:
@@ -647239,7 +647239,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 53.401703, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -648681,7 +648681,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 214, y: 230}
+  m_SizeDelta: {x: 148.3, y: 176.1}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1913035109
 MonoBehaviour:
@@ -648846,7 +648846,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 57.94068, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
