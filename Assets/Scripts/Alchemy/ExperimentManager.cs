@@ -480,7 +480,7 @@ public partial class ExperimentManager : MonoBehaviour
         if (recipe.IngredientB != null && recipe.craftCostCostB > 0)
             Inventory.instance.RemovePlant(recipe.IngredientB, recipe.craftCostCostB);
 
-        Inventory.instance.AddPlant(output, Mathf.Max(1, recipe.craftOutputAmount));
+        Inventory.instance.AddSeeds(output, Mathf.Max(1, recipe.craftOutputAmount));
         return true;
     }
     public void RebuildRecipeBook()
