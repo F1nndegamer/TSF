@@ -80,7 +80,7 @@ public class GoalPopup : MonoBehaviour
 
             yield return Animate(
                 0.25f,
-                t => popup.localScale = shownPos * (1f + 0.08f * Mathf.Sin(t * Mathf.PI))
+                t => popup.localScale = shownScale * (1f + 0.08f * Mathf.Sin(t * Mathf.PI))
             );
 
             yield return new WaitForSecondsRealtime(holdTime);
