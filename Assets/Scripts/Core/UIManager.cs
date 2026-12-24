@@ -104,6 +104,8 @@ public partial class UIManager : MonoBehaviour
     {
         if (currentPanel == UIPanel.None)
             return;
+        if (currentPanel == UIPanel.Experiment)
+            ExperimentManager.instance.ClearAllSlots();
         GameObject panel = GetPanel(currentPanel);
 
         if (panel != null)
