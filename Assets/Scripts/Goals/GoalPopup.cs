@@ -23,8 +23,10 @@ public class GoalPopup : MonoBehaviour
     private readonly Queue<(GoalData goal, int tier)> queue = new();
     private bool running;
     private Vector2 shownPos;
+    private Vector2 shownScale;
     void Awake()
     {
+        shownScale = popup.localScale;
         shownPos = popup.anchoredPosition;
         popup.gameObject.SetActive(false);
     }
@@ -61,7 +63,7 @@ public class GoalPopup : MonoBehaviour
             {
                 float e = EaseOutBack(t);
                 popup.anchoredPosition = shownPos + Vector2.up * slideDistance * (1f - e);
-                popup.localScale = Vector3.one * Mathf.Lerp(0.85f, 1f, e);
+                popup.localScale = shownScale * Mathf.Lerp(0.85f, 1f, e);
             });
 
             yield return Animate(barTime, t =>
@@ -78,7 +80,7 @@ public class GoalPopup : MonoBehaviour
 
             yield return Animate(
                 0.25f,
-                t => popup.localScale = Vector3.one * (1f + 0.08f * Mathf.Sin(t * Mathf.PI))
+                t => popup.localScale = shownPos * (1f + 0.08f * Mathf.Sin(t * Mathf.PI))
             );
 
             yield return new WaitForSecondsRealtime(holdTime);
