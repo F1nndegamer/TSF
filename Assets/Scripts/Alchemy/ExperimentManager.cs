@@ -2,12 +2,7 @@ using UnityEngine.UI;
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
-using UnityEngine.InputSystem;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime;
-using UnityEngine.InputSystem.Composites;
 using System.Linq;
-using System;
 using Unity.Scripting.LifecycleManagement;
 
 [AutoStaticsCleanup]
@@ -264,6 +259,15 @@ public partial class ExperimentManager : MonoBehaviour
                 break;
             }
         }
+        if (slotA == slotB && slotA != null)
+        {
+            PlantData result = slotA;
+            if (result == null)
+                return;
+            spriteSlot = result.seeds.seedinventorySprite;
+            spriteMod = Inventory.instance.GetModifierIcon(result);
+            spriteColor.a = 0.8f;
+        }
         SlotCIcon.sprite = spriteSlot;
         slotCModIcon.sprite = spriteMod;
         SlotCIcon.color = spriteColor;
@@ -315,7 +319,17 @@ public partial class ExperimentManager : MonoBehaviour
         }
         PlantData usedA = slotA;
         PlantData usedB = slotB;
+        if (usedA == usedB)
+        {
+            ClearAllSlots();
+            Inventory.instance.RemovePlant(usedA, 2);
 
+            slotC = usedA;
+            SetFeedback("You got seeds of: " + slotC.plantName);
+            RefreshSlotsUI();
+            RebuildCropPicker();
+            return;
+        }
         Recipe matched = FindMatchingRecipe(usedA, usedB);
 
         if (matched == null)
@@ -661,10 +675,10 @@ public partial class ExperimentManager : MonoBehaviour
     }
     public PlantData GetPlantFromToken(string token)
     {
-        if(!token.StartsWith("["))
+        if (!token.StartsWith("["))
             return Inventory.instance.allPlants.FirstOrDefault(p => p.plantName == token);
         Recipe recipe = LoadProcRecipe(token.Substring(1, token.Length - 2));
-        if(recipe == null) return null;
+        if (recipe == null) return null;
         return recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
     }
     #endregion
