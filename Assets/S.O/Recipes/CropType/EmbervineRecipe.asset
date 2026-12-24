@@ -17,7 +17,7 @@ MonoBehaviour:
   IngredientA: {fileID: 11400000, guid: 206a3623010c740fd88a4faf03094198, type: 2}
   IngredientB: {fileID: 11400000, guid: ef6d44e01e81fcc46a0e15647576a5d1, type: 2}
   clueHint: Fiery spice trapped inside an autumn giant.
-  resultingSpecies: {fileID: 11400000, guid: b188c6005ebde532ebfaeae68c5e184f, type: 2}
+  resultingSpecies: {fileID: 11400000, guid: bee353ad2cae55dccaf9446c5c90888c, type: 2}
   varientModifier: 1
   VarientPrefix: Swift
   basePlantvarient: {fileID: 0}

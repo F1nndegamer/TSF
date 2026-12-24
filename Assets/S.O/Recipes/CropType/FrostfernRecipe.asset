@@ -15,7 +15,7 @@ MonoBehaviour:
   recipeName: Frostfern
   resultType: 0
   IngredientA: {fileID: 11400000, guid: 779e182ce22593943adad4046a30fd51, type: 2}
-  IngredientB: {fileID: 11400000, guid: acb8dee4eaa78c2ed8524888c9b191a6, type: 2}
+  IngredientB: {fileID: 11400000, guid: c53f6952b85b289bb921247455c40ed1, type: 2}
   clueHint: Chilled leaves twisted into dark fronds.
   resultingSpecies: {fileID: 11400000, guid: 0a31021960f4abd4eb57a4d80f684074, type: 2}
   varientModifier: 1
