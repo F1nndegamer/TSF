@@ -17,7 +17,7 @@ public partial class ProcCrop : MonoBehaviour
         PlantData source = recipe.basePlantvarient != null ? recipe.basePlantvarient : recipe.resultingSpecies;
         if (source == null) return null;
 
-        string key = recipe.GetSaveId() + "_" + source.name + "_" + (int)recipe.varientModifier;
+        string key = recipe.GetSaveId() + "_" + source.name + "_" + (int)recipe.varientModifier + "_" + recipe.IngredientA.name + "_" + recipe.IngredientB.name;
         if (generatedCache.TryGetValue(key, out PlantData cached) && cached != null)
             return cached;
 

@@ -41,10 +41,10 @@ public partial class Coordinator : MonoBehaviour
         }
         GameManager.Money = loaded.money;
         Inventory.instance.RefreshMoney();
-        Inventory.instance.LoadSaveSlots(loaded.inventory);
+        ExperimentManager.instance.LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);
         TileManager.instance.LoadTIleSaves(loaded.tiles);
         Journal.instance.LoadDiscoveredIds(loaded.discoveredCropIds);
-        ExperimentManager.instance.LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);
+        Inventory.instance.LoadSaveSlots(loaded.inventory);
         TileManager.instance.SetAllowed(loaded.allowedTiles);
         GoalManager.instance.LoadSave(loaded.goals);
     }

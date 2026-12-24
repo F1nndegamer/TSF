@@ -1069,7 +1069,8 @@ public partial class Inventory : MonoBehaviour
         }
         if (plantLookup.TryGetValue(id, out PlantData found))
             return found;
-
+        if(id.StartsWith("["))
+            return ExperimentManager.instance.GetPlantFromToken(id);
         string[] plantsSplit = id.Split("|");
         if (plantsSplit.Length == 2)
         {
@@ -1101,7 +1102,7 @@ public partial class Inventory : MonoBehaviour
                 return plant.name;
         }
         if (data.parentPlantA != null && data.parentPlantB != null)
-            return string.Join("|", data.parentPlantA.plantName, data.parentPlantB.plantName);
+            return ExperimentManager.instance.GetPlantToken(data);
         return data.name;
     }
     public List<InventorySlotSave> ExportSaveSlots()

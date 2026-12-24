@@ -498,7 +498,7 @@ public partial class ExperimentManager : MonoBehaviour
     }
     private string GetHelpfulFailureFeedback(PlantData a, PlantData b)
     {
-        if(a == b)
+        if (a == b)
             return "This is on my TODO, but you cannot combine the same crop!";
         return "These plants didnt combine into anything, try more!";
     }
@@ -599,10 +599,16 @@ public partial class ExperimentManager : MonoBehaviour
                 ids.Add(recipe.GetSaveId());
             else
             {
-                ids.Add(string.Join("|", recipe.getBaseNames()));
+                ids.Add(GetPlantToken(recipe.IngredientA) + "|" + GetPlantToken(recipe.IngredientB));
             }
         }
         return ids;
+    }
+    public string GetPlantToken(PlantData plant)
+    {
+        if (plant.basePlantData == null)
+            return plant.plantName;
+        return "[" + GetPlantToken(plant.parentPlantA) + "|" + GetPlantToken(plant.parentPlantB) + "]";
     }
     public void LoadUnlockedRecipeIds(List<string> savedIds)
     {
@@ -623,27 +629,43 @@ public partial class ExperimentManager : MonoBehaviour
         {
             if (string.IsNullOrEmpty(id))
                 continue;
-            if (lookup.TryGetValue(id, out Recipe recipe))
-                unlockedRecipes.Add(recipe);
-            else if (!lookup.TryGetValue(id, out _))
+            if (!lookup.TryGetValue(id, out Recipe recipe))
+                recipe = LoadProcRecipe(id);
+            if (recipe == null)
             {
-                string[] plantNames = id.Split("|");
-                List<PlantData> plantDatas = new List<PlantData>();
-                foreach (PlantData data in Inventory.instance.allPlants)
-                {
-                    if (plantNames.Contains(data.plantName))
-                    {
-                        plantDatas.Add(data);
-                    }
-                }
-                if (plantDatas.Count == 2)
-                {
-                    Recipe procRecipe = MakeProcRecipe(plantDatas[0], plantDatas[1]);
-                    if (procRecipe != null)
-                        unlockedRecipes.Add(procRecipe);
-                }
+                Debug.LogWarning("Could no laod recipe: " + id);
+                continue;
+            }
+            unlockedRecipes.Add(recipe);
+            if (recipe.resultType != ExperimentResultType.NewSpecies)
+                ProcCrop.instance.GetOrCreateVarient(recipe);
+        }
+    }
+    private Recipe LoadProcRecipe(string id)
+    {
+        int depth = 0;
+        for (int i = 0; i < id.Length; i++)
+        {
+            if (id[i] == '[') depth++;
+            else if (id[i] == ']') depth--;
+            else if (id[i] == '|' && depth == 0)
+            {
+                PlantData a = GetPlantFromToken(id.Substring(0, i));
+                PlantData b = GetPlantFromToken(id.Substring(i + 1));
+                if (a == null || b == null)
+                    return null;
+                return FindMatchingRecipe(a, b) ?? MakeProcRecipe(a, b);
             }
         }
+        return null;
+    }
+    public PlantData GetPlantFromToken(string token)
+    {
+        if(!token.StartsWith("["))
+            return Inventory.instance.allPlants.FirstOrDefault(p => p.plantName == token);
+        Recipe recipe = LoadProcRecipe(token.Substring(1, token.Length - 2));
+        if(recipe == null) return null;
+        return recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
     }
     #endregion
 }
