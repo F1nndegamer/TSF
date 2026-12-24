@@ -146,11 +146,13 @@ The first crop will be the turnip: DONE
 - Recipe tab doesnt align DONE
 - Icons should be in experiment tab aswell DONE
 - Icons should be in dragging DONE
-- Goal popup is way too big
-- crop name in inventory
+- Goal popup is way too big DONE
+- crop name in inventory DONE
+- More crafting feedback DONE
+- Crafting doesnt work with modified crops? DONE
+- 2 of the same plant should give seeds of that plant
 - Click drag watering is a bit weird
-- Crafting doesnt work with modified crops?
-- More crafting feedback
+- Modified crops from modiferes are not saved
 
 # 8. Expand the world
 

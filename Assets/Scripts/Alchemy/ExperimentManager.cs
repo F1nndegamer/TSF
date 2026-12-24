@@ -246,22 +246,42 @@ public partial class ExperimentManager : MonoBehaviour
         }
         combineButton.interactable = slotA != null && slotB != null;
 
-        SlotCIcon.sprite = unknownResultSprite;
+        //New logic, set to unknown if not discovered, set both slotcIcon and slotcModIcon corectly if in all recipes
 
-        if (!combineButton.interactable) //If both arent filled, set to null
+        Sprite spriteSlot = SlotCIcon.sprite = combineButton.interactable ? unknownResultSprite : null;
+        Sprite spriteMod = null;
+        Color spriteColor = new Color(slotAIcon.color.r, slotAIcon.color.g, slotAIcon.color.b, 1f);
+        foreach (Recipe recipe in unlockedRecipes)
         {
-            SlotCIcon.sprite = null;
+            if ((slotA == recipe.IngredientA && slotB == recipe.IngredientB) || (slotA == recipe.IngredientB && slotB == recipe.IngredientA))
+            {
+                PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
+                if (result == null)
+                    continue;
+                spriteSlot = result.seeds.seedinventorySprite;
+                spriteMod = Inventory.instance.GetModifierIcon(result);
+                spriteColor.a = 0.8f;
+                break;
+            }
         }
+        SlotCIcon.sprite = spriteSlot;
+        slotCModIcon.sprite = spriteMod;
+        SlotCIcon.color = spriteColor;
+
         if (slotC != null) //If SlotC has plantData, always use that
         {
             SlotCIcon.sprite = slotC.seeds.seedinventorySprite;
+            SlotCIcon.color = Color.white;
         }
         SlotCIcon.enabled = SlotCIcon.sprite != null;
-        SlotCIcon.color = SlotCIcon.enabled ? Color.white : Color.clear;
-
+        if (!SlotCIcon.enabled)
+            SlotCIcon.color = Color.clear;
+        slotCModIcon.enabled = slotCModIcon.sprite != null;
+        slotCModIcon.color = slotCModIcon.enabled ? Color.white : Color.clear;
         SetSlotModifierIcon(slotAModIcon, slotA);
         SetSlotModifierIcon(slotBModIcon, slotB);
-        SetSlotModifierIcon(slotCModIcon, slotC);
+        if (slotC != null)
+            SetSlotModifierIcon(slotCModIcon, slotC);
     }
     private void SetSlotModifierIcon(Image iconImage, PlantData data)
     {
@@ -271,6 +291,7 @@ public partial class ExperimentManager : MonoBehaviour
         Sprite icon = Inventory.instance.GetModifierIcon(data);
         iconImage.sprite = icon;
         iconImage.enabled = icon != null;
+        iconImage.color = iconImage.enabled ? Color.white : Color.clear;
     }
     public void TryCombine()
     {
@@ -297,7 +318,7 @@ public partial class ExperimentManager : MonoBehaviour
 
         Recipe matched = FindMatchingRecipe(usedA, usedB);
 
-        if (matched == null && CloseRecipeExists(usedA, usedB))
+        if (matched == null)
             matched = MakeProcRecipe(usedA, usedB);
 
         if (matched == null)
@@ -477,16 +498,8 @@ public partial class ExperimentManager : MonoBehaviour
     }
     private string GetHelpfulFailureFeedback(PlantData a, PlantData b)
     {
-        foreach (Recipe recipe in allRecipes)
-        {
-            if (recipe == null) continue;
-            if (recipe.IngredientA == a)
-                return "No reaction yet.. But there is potential";
-            if (recipe.IngredientB == b)
-                return "No reaction yet.. But there is some potential in b";
-        }
-        if (a == b)
-            return "Paring these plants didnt do anything.";
+        if(a == b)
+            return "This is on my TODO, but you cannot combine the same crop!";
         return "These plants didnt combine into anything, try more!";
     }
     public bool CraftFromRecipeBook(Recipe recipe)
