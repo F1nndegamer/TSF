@@ -24,6 +24,7 @@ public partial class Inventory : MonoBehaviour
 {
     public TextMeshProUGUI moneyText;
     public GameObject inventoryPanel;
+    public TextMeshProUGUI TitleText;
     public TextMeshProUGUI DetailText;
     public Transform itemParent;
     public Transform containerParent;
@@ -771,6 +772,7 @@ public partial class Inventory : MonoBehaviour
         if (index >= slotData.Count || !slotData[index].HasValue)
         {
             DetailText.text = "";
+            TitleText.text = "";
             SelectedPlantData = null;
             SelectedSeeds = false;
             return;
@@ -779,6 +781,7 @@ public partial class Inventory : MonoBehaviour
         SelectedSeeds = selected.category == Tabs.Seeds;
         SelectedPlantData = selected.data;
         DetailText.text = selected.details;
+        TitleText.text = selected.data.plantName + " " + (SelectedSeeds ? "Seeds" : "Plants"); 
     }
     public void SwitchTabs(Tabs tab)
     {
