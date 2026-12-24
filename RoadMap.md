@@ -152,8 +152,8 @@ The first crop will be the turnip: DONE
 - Crafting doesnt work with modified crops? DONE
 - Modified crops from modiferes are not saved DONE
 - 2 of the same plant should give seeds of that plant DONE
+- Experiments can sometimes not give any boosts DONE
 - Click drag watering is a bit weird
-- Experiments can sometimes not give any boosts
 
 # 8. Expand the world
 

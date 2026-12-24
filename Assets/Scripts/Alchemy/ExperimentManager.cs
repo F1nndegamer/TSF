@@ -494,8 +494,8 @@ public partial class ExperimentManager : MonoBehaviour
                 madeRecipe.varientModifier = VarientModifier.MoreMoney;
                 madeRecipe.VarientPrefix = "Expensive";
                 madeRecipe.sellPriceMultiplier = plantA.sellPrice < plantB.sellPrice
-                ? plantB.sellPrice / plantA.sellPrice
-                : plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
+                ? (float)plantB.sellPrice / plantA.sellPrice
+                : (float)plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
                 break;
             case "grow":
                 madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantA : plantB;

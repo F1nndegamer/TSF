@@ -48,7 +48,7 @@ public partial class ProcCrop : MonoBehaviour
 
         if ((mods & VarientModifier.FastGrow) != 0 && varient.seeds != null)
         {
-            varient.seeds.growthTime = Mathf.Max(1f, Mathf.Round(varient.seeds.growthTime * recipe.growthMultipler));
+            varient.seeds.growthTime = Mathf.Max(1f, Mathf.Min(varient.seeds.growthTime - 0.2f, varient.seeds.growthTime * recipe.growthMultipler));
             notes.Add("faster growth");
         }
         if ((mods & VarientModifier.MoreYield) != 0)
@@ -59,12 +59,12 @@ public partial class ProcCrop : MonoBehaviour
         }
         if ((mods & VarientModifier.MoreMoney) != 0)
         {
-            varient.sellPrice = Mathf.Max(1, Mathf.RoundToInt(varient.sellPrice * recipe.sellPriceMultiplier));
+            varient.sellPrice = Mathf.Max(varient.sellPrice + 1, Mathf.CeilToInt(varient.sellPrice * recipe.sellPriceMultiplier));
             notes.Add("higher value");
         }
         if ((mods & VarientModifier.LessWater) != 0 && varient.seeds != null)
         {
-            varient.seeds.waterCost = Mathf.Max(0.1f, Mathf.Round(varient.seeds.waterCost * recipe.waterCostMultiplier));
+            varient.seeds.waterCost = Mathf.Max(0.1f, Mathf.Min(varient.seeds.waterCost - 0.4f, varient.seeds.waterCost * recipe.waterCostMultiplier));
             notes.Add("less water");
         }
         string modSummary = notes.Count > 0 ? " (" + string.Join(", ", notes) + ")" : "";
