@@ -780,7 +780,7 @@ public partial class Inventory : MonoBehaviour
         SelectedSeeds = selected.category == Tabs.Seeds;
         SelectedPlantData = selected.data;
         DetailText.text = selected.details;
-        TitleText.text = selected.data.plantName + " " + (SelectedSeeds ? "Seeds" : "Plants"); 
+        TitleText.text = selected.data.plantName + " " + (SelectedSeeds ? "Seeds" : "Plants");
     }
     public void SwitchTabs(Tabs tab)
     {
@@ -1068,7 +1068,7 @@ public partial class Inventory : MonoBehaviour
         }
         if (plantLookup.TryGetValue(id, out PlantData found))
             return found;
-        if(id.StartsWith("["))
+        if (id.StartsWith("["))
             return ExperimentManager.instance.GetPlantFromToken(id);
         string[] plantsSplit = id.Split("|");
         if (plantsSplit.Length == 2)

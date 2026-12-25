@@ -207,10 +207,8 @@ public partial class ExperimentManager : MonoBehaviour
         else if (slot == 2)
             slotB = null;
         else if (slot == 3)
-        {
-            if (slotC != null) Inventory.instance.AddSeeds(slotC, 1);
             slotC = null;
-        }
+
         RefreshSlotsUI();
         RebuildCropPicker();
     }
@@ -320,7 +318,7 @@ public partial class ExperimentManager : MonoBehaviour
         {
             ClearAllSlots();
             Inventory.instance.RemovePlant(usedA, 2);
-
+            Inventory.instance.AddSeeds(usedA, 1);
             slotC = usedA;
             SetFeedback("You got seeds of: " + slotC.plantName);
             RefreshSlotsUI();
@@ -411,7 +409,7 @@ public partial class ExperimentManager : MonoBehaviour
 
         madeRecipe.craftCropCostA = 1;
         madeRecipe.craftCostCostB = 1;
-        madeRecipe.craftOutputAmount = 2;
+        madeRecipe.craftOutputAmount = 1;
 
         float waterValue = Mathf.Abs(plantA.seeds.waterCost - plantB.seeds.waterCost);
         float yieldValue = Mathf.Abs(plantA.harvestYield - plantB.harvestYield);

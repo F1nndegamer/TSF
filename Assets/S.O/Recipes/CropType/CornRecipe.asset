@@ -27,4 +27,4 @@ MonoBehaviour:
   waterCostMultiplier: 0.75
   craftCropCostA: 1
   craftCostCostB: 1
-  craftOutputAmount: 2
+  craftOutputAmount: 1
