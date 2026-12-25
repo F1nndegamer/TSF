@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using System.Linq;
 using Unity.Scripting.LifecycleManagement;
+using System.Text.RegularExpressions;
 
 [AutoStaticsCleanup]
 public partial class ExperimentManager : MonoBehaviour
@@ -217,11 +218,7 @@ public partial class ExperimentManager : MonoBehaviour
     {
         slotA = null;
         slotB = null;
-        if (slotC != null)
-        {
-            Inventory.instance.AddSeeds(slotC, 1);
-            slotC = null;
-        }
+        slotC = null;
         RefreshSlotsUI();
         RebuildCropPicker();
     }
@@ -357,7 +354,7 @@ public partial class ExperimentManager : MonoBehaviour
         ClearSlot(2);
         Inventory.instance.RemovePlant(usedA, 1);
         Inventory.instance.RemovePlant(usedB, 1);
-
+        Inventory.instance.AddSeeds(resultPlant, matched.craftOutputAmount);
         bool isNewRecipe = unlockedRecipes.Add(matched);
         if (slotC != null) ClearSlot(3);
 
