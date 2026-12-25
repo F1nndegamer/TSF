@@ -28,8 +28,6 @@ public partial class Recipe : ScriptableObject
     public PlantData IngredientA;
     public PlantData IngredientB;
 
-    public string clueHint = "Hint or smt idk yet";
-
     public PlantData resultingSpecies;
 
     public VarientModifier varientModifier = VarientModifier.FastGrow;

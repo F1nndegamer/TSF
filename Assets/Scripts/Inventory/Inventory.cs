@@ -179,7 +179,6 @@ public partial class Inventory : MonoBehaviour
         Image iconImage = dragCurorImage.transform.GetChild(0)?.GetComponent<Image>();
 
         Sprite icon = GetModifierIcon(data);
-        Debug.Log(icon.name);
         iconImage.sprite = icon;
         iconImage.enabled = icon != null;
         iconImage.raycastTarget = false;

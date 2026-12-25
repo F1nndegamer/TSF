@@ -38,7 +38,7 @@ public partial class ProcCrop : MonoBehaviour
             varient.seeds = seedClone;
         }
 
-        string prefix = string.IsNullOrWhiteSpace(recipe.VarientPrefix) ? "" : recipe.VarientPrefix;
+        string prefix = string.IsNullOrWhiteSpace(recipe.VarientPrefix) ? "" : recipe.VarientPrefix + " ";
         Debug.Log("Proc" + prefix);
         Debug.Log("Proc" + source.plantName);
         varient.plantName = prefix + source.plantName;
