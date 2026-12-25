@@ -225,6 +225,8 @@ public partial class Inventory : MonoBehaviour
     {
         string formatted = GameManager.Money.ToString("D3");
         moneyText.text = formatted + "G";
+        if(UIManager.instance.IsOpen(UIPanel.Shop))
+            Shop.instance.RefreshMoneyUI();
     }
     private struct InventorySlotEntry
     {

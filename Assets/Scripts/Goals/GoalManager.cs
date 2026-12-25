@@ -164,7 +164,6 @@ public partial class GoalManager : MonoBehaviour
         if(save == null)
         {
             lastMoney = GameManager.Money;
-            CheckAll();
             OnProgressChanged?.Invoke();
             return;
         }

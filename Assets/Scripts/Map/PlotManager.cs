@@ -289,6 +289,7 @@ public partial class PlotManager : MonoBehaviour
             }
         }
         GameManager.Money -= cost.gold;
+        Inventory.instance.RefreshMoney();
         owned.Add(plot);
         TileManager.instance.AddAllowedTiles(TilesOfPlot(plot), true);
 

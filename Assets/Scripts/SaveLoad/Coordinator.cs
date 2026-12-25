@@ -11,6 +11,7 @@ public partial class Coordinator : MonoBehaviour
 {
     public static Coordinator instance;
     [SerializeField] private float autoSaveInterval = 30f;
+    public int StartMoney = 20;
     private float autoSaveTimer;
     void Awake()
     {
@@ -34,7 +35,7 @@ public partial class Coordinator : MonoBehaviour
     {
         if (!SaveSystem.TryLoad(out SaveData loaded))
         {
-            GameManager.Money = 20;
+            GameManager.Money = StartMoney;
             Inventory.instance.RefreshMoney();
             GoalManager.instance.SyncMoney();
             return;
