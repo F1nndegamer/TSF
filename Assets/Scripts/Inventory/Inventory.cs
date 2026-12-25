@@ -221,11 +221,11 @@ public partial class Inventory : MonoBehaviour
         }
 
     }
-    public void RefreshMoney()
+    public void RefreshMoney(bool refreshshop = true)
     {
         string formatted = GameManager.Money.ToString("D3");
         moneyText.text = formatted + "G";
-        if(UIManager.instance.IsOpen(UIPanel.Shop))
+        if (UIManager.instance.IsOpen(UIPanel.Shop) && refreshshop)
             Shop.instance.RefreshMoneyUI();
     }
     private struct InventorySlotEntry

@@ -355,6 +355,6 @@ public partial class Shop : MonoBehaviour
         if (moneyText != null)
             moneyText.text = formatted;
 
-        Inventory.instance.RefreshMoney();
+        Inventory.instance.RefreshMoney(false);
     }
 }
