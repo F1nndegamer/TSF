@@ -131,7 +131,6 @@ public class MainMenu : MonoBehaviour
     }
     private void AcceptTutorial()
     {
-        if (!ResetSave()) return;
         LoadScene(tutorialSceneName);
     }
     private void DeclineTutorial()
