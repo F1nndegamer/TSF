@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using System.Linq;
 using Unity.Scripting.LifecycleManagement;
-using System.Text.RegularExpressions;
+using System.Collections;
 
 [AutoStaticsCleanup]
 public partial class ExperimentManager : MonoBehaviour
@@ -54,6 +54,8 @@ public partial class ExperimentManager : MonoBehaviour
     public float growthTimeThreshokd = 0.5f;
     public float yieldThreshold = 0.01f; //If yield is different, it should always default to this
     public float moneyThreshold = 10;
+
+    private Coroutine feedbackCoroutine;
     void Awake()
     {
         instance = this;
@@ -296,7 +298,7 @@ public partial class ExperimentManager : MonoBehaviour
     {
         if (slotA == null || slotB == null)
         {
-            SetFeedback("Select 2 crops to experiment :)");
+            ShowFeedback("Select 2 crops to experiment :)");
             return;
         }
         int countA = Inventory.instance.TryGetPlant(slotA);
@@ -305,7 +307,7 @@ public partial class ExperimentManager : MonoBehaviour
         bool hasEnough = (slotA == slotB) ? (countA >= 2) : (countA >= 1 && countB >= 1);
         if (!hasEnough)
         {
-            SetFeedback("You dont have enough in your inventory.. Get more!");
+            ShowFeedback("You dont have enough in your inventory.. Get more!");
             slotA = null;
             slotB = null;
             RefreshSlotsUI();
@@ -320,7 +322,7 @@ public partial class ExperimentManager : MonoBehaviour
             Inventory.instance.RemovePlant(usedA, 2);
             Inventory.instance.AddSeeds(usedA, 1);
             slotC = usedA;
-            SetFeedback("You got seeds of: " + slotC.plantName);
+            ShowFeedback("You got seeds of: " + slotC.plantName);
             RefreshSlotsUI();
             RebuildCropPicker();
             return;
@@ -332,7 +334,7 @@ public partial class ExperimentManager : MonoBehaviour
 
         if (matched == null)
         {
-            SetFeedback(GetHelpfulFailureFeedback(usedA, usedB));
+            ShowFeedback(GetHelpfulFailureFeedback(usedA, usedB));
             RefreshSlotsUI();
             RebuildCropPicker();
             return;
@@ -342,7 +344,7 @@ public partial class ExperimentManager : MonoBehaviour
 
         if (resultPlant == null)
         {
-            SetFeedback("Uhh Dev f*cked up");
+            ShowFeedback("Uhh Dev f*cked up");
             RefreshSlotsUI();
             RebuildCropPicker();
             return;
@@ -359,7 +361,7 @@ public partial class ExperimentManager : MonoBehaviour
         slotC = resultPlant;
 
         string Label = matched.resultType == ExperimentResultType.NewSpecies ? "New Species" : "New Type";
-        SetFeedback(isNewRecipe ? "Success! Unlocked " + Label + ": " + resultPlant.plantName : "Combined again into " + resultPlant.plantName);
+        ShowFeedback(isNewRecipe ? "Success! Unlocked " + Label + ": " + resultPlant.plantName : "Combined again into " + resultPlant.plantName);
         Debug.Log(resultPlant.plantName);
         RefreshSlotsUI();
         RebuildCropPicker();
@@ -590,10 +592,35 @@ public partial class ExperimentManager : MonoBehaviour
             noRecipeText.gameObject.SetActive(false);
         }
     }
-    private void SetFeedback(string message)
+    private void ShowFeedback(string message)
     {
-        if (feedbackText != null)
-            feedbackText.text = message;
+        if (feedbackCoroutine != null)
+            StopCoroutine(feedbackCoroutine);
+        feedbackCoroutine = StartCoroutine(SetFeedback(message));
+    }
+    private IEnumerator SetFeedback(string message)
+    {
+        float charDelay = 0.01f;
+        float displayTime = 3f;
+
+        while (feedbackText.text.Length > 0)
+        {
+            feedbackText.text = feedbackText.text[..^1];
+            yield return new WaitForSecondsRealtime(charDelay);
+        }
+        foreach (char c in message)
+        {
+            feedbackText.text += c;
+            yield return new WaitForSecondsRealtime(charDelay);
+        }
+
+        yield return new WaitForSecondsRealtime(displayTime);
+
+        while (feedbackText.text.Length > 0)
+        {
+            feedbackText.text = feedbackText.text[..^1];
+            yield return new WaitForSecondsRealtime(charDelay);
+        }
     }
     #region SaveSystem
 
