@@ -190,7 +190,7 @@ public partial class TileManager : MonoBehaviour
     public void WaterTile(Vector3Int position)
     {
         TileData data = GetorCreateTile(position);
-        if (data == null || data.groundType != GroundType.Tilled)
+        if (data == null || data.groundType != GroundType.Tilled && data.groundType != GroundType.Watered)
             return;
 
         data.groundType = GroundType.Watered;
