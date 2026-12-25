@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45cc9b4a37090382eb10305f33d355dd, type: 3}
   m_Name: EggplantRecipe
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
-  recipeName: Beetroot
+  recipeName: Eggplant
   resultType: 0
   IngredientA: {fileID: 11400000, guid: f59d256a911ad9fb2b053b8a9f180a11, type: 2}
   IngredientB: {fileID: 11400000, guid: 3213bab7347b5b1c78521c9617dfdc23, type: 2}
