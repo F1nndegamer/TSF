@@ -106,6 +106,16 @@
                     "initialStateCheck": false,
                     "priority": 0
                 },
+                {
+                    "name": "TogglePause",
+                    "type": "Button",
+                    "id": "05d4549b-6b5d-4395-a605-b34822b3b132",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
             ],
             "bindings": [
                 {
@@ -262,6 +272,17 @@
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
+                {
+                    "name": "",
+                    "id": "0b74a089-3042-4e03-ab00-fcd0c872d356",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TogglePause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
             ]
         },
         {

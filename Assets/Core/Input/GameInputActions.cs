@@ -191,6 +191,16 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""TogglePause"",
+                    ""type"": ""Button"",
+                    ""id"": ""05d4549b-6b5d-4395-a605-b34822b3b132"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -345,6 +355,17 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ToggleGoal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0b74a089-3042-4e03-ab00-fcd0c872d356"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TogglePause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -581,9 +602,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         m_Player_Close = m_Player.FindAction("Close", throwIfNotFound: true);
         m_Player_ToggleShop = m_Player.FindAction("ToggleShop", throwIfNotFound: true);
         m_Player_ToggleMap = m_Player.FindAction("ToggleMap", throwIfNotFound: true);
-
         m_Player_SnapToFarm = m_Player.FindAction("SnapToFarm", throwIfNotFound: true);
         m_Player_ToggleGoal = m_Player.FindAction("ToggleGoal", throwIfNotFound: true);
+        m_Player_TogglePause = m_Player.FindAction("TogglePause", throwIfNotFound: true);
         // Hotbar
         m_Hotbar = asset.FindActionMap("Hotbar", throwIfNotFound: true);
         m_Hotbar_Slot1 = m_Hotbar.FindAction("Slot1", throwIfNotFound: true);
@@ -687,6 +708,7 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleMap;
     private readonly InputAction m_Player_SnapToFarm;
     private readonly InputAction m_Player_ToggleGoal;
+    private readonly InputAction m_Player_TogglePause;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -738,6 +760,10 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ToggleGoal".
         /// </summary>
         public InputAction @ToggleGoal => m_Wrapper.m_Player_ToggleGoal;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/TogglePause".
+        /// </summary>
+        public InputAction @TogglePause => m_Wrapper.m_Player_TogglePause;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -794,6 +820,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleGoal.started += instance.OnToggleGoal;
             @ToggleGoal.performed += instance.OnToggleGoal;
             @ToggleGoal.canceled += instance.OnToggleGoal;
+            @TogglePause.started += instance.OnTogglePause;
+            @TogglePause.performed += instance.OnTogglePause;
+            @TogglePause.canceled += instance.OnTogglePause;
         }
 
         /// <summary>
@@ -835,6 +864,9 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
             @ToggleGoal.started -= instance.OnToggleGoal;
             @ToggleGoal.performed -= instance.OnToggleGoal;
             @ToggleGoal.canceled -= instance.OnToggleGoal;
+            @TogglePause.started -= instance.OnTogglePause;
+            @TogglePause.performed -= instance.OnTogglePause;
+            @TogglePause.canceled -= instance.OnTogglePause;
         }
 
         /// <summary>
@@ -1140,6 +1172,13 @@ public partial class @GameInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToggleGoal(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "TogglePause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTogglePause(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Hotbar" which allows adding and removing callbacks.

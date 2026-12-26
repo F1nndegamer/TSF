@@ -97,6 +97,11 @@ public partial class SettingsUI : MonoBehaviour
         {
             settingsPanel.SetActive(false);
         }
+        InputManager.instance.TogglePause += ToggleSettings;
+    }
+    void OnDestroy()
+    {
+        InputManager.instance.TogglePause -= ToggleSettings;
     }
     public void ToggleSettings()
     {
