@@ -16,7 +16,7 @@ MonoBehaviour:
   id: dry_well
   title: Dry well
   description: Watering a dried out grown plant
-  icon: {fileID: 0}
+  icon: {fileID: -5503934931565271460, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 6
   customKey: dry
   hidden: 1

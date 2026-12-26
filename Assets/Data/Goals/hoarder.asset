@@ -16,7 +16,7 @@ MonoBehaviour:
   id: hoarder
   title: Hoarder
   description: Keep 999 of an item in your inventory
-  icon: {fileID: 0}
+  icon: {fileID: -5518861612070028105, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 6
   customKey: hoarder
   hidden: 1

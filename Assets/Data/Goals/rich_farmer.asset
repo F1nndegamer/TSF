@@ -16,7 +16,7 @@ MonoBehaviour:
   id: rich_farmer
   title: Rich Farmer
   description: Hold gold at once
-  icon: {fileID: 0}
+  icon: {fileID: -56615106, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 0
   customKey: 
   hidden: 0

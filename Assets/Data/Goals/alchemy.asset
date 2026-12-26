@@ -16,7 +16,7 @@ MonoBehaviour:
   id: alchemy
   title: Alchemist
   description: Experiment with plants!
-  icon: {fileID: 0}
+  icon: {fileID: 7522418190717438949, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 5
   customKey: 
   hidden: 0

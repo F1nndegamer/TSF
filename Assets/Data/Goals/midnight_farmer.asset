@@ -16,7 +16,7 @@ MonoBehaviour:
   id: midnight_farmer
   title: Midnight Farmer
   description: You should go to bed
-  icon: {fileID: 0}
+  icon: {fileID: -517031010, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 6
   customKey: midnight
   hidden: 1

@@ -16,7 +16,7 @@ MonoBehaviour:
   id: botanist
   title: Botanist
   description: Discover new plants
-  icon: {fileID: 0}
+  icon: {fileID: -5256885790346541743, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 3
   customKey: 
   hidden: 0

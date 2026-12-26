@@ -16,7 +16,7 @@ MonoBehaviour:
   id: green_thumb
   title: Green Thumb
   description: Harvest plants
-  icon: {fileID: 0}
+  icon: {fileID: 6711337702470696371, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 2
   customKey: 
   hidden: 0

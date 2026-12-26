@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6016d451315ffa89804d88105630a6b, type: 3}
   m_Name: landowner
   m_EditorClassIdentifier: Assembly-CSharp::GoalData
+  privateDesc: 
   id: landowner
   title: Landowner
   description: Buy plot expansions
-  icon: {fileID: 0}
+  icon: {fileID: 2308370942602106781, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 4
   customKey: 
   hidden: 0

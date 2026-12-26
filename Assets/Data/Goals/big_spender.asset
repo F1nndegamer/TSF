@@ -16,7 +16,7 @@ MonoBehaviour:
   id: big_spender
   title: Big Spender
   description: Gold spend in the shop
-  icon: {fileID: 0}
+  icon: {fileID: 4338389628676613146, guid: 329bf9fb6a28c679db8474c5cabb6092, type: 3}
   stat: 6
   customKey: spender
   hidden: 0
