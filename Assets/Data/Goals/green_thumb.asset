@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6016d451315ffa89804d88105630a6b, type: 3}
   m_Name: green_thumb
   m_EditorClassIdentifier: Assembly-CSharp::GoalData
+  privateDesc: harvest plants
   id: green_thumb
   title: Green Thumb
   description: Harvest plants

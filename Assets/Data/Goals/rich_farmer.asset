@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6016d451315ffa89804d88105630a6b, type: 3}
   m_Name: rich_farmer
   m_EditorClassIdentifier: Assembly-CSharp::GoalData
+  privateDesc: Max gold held at once
   id: rich_farmer
   title: Rich Farmer
   description: Hold gold at once

@@ -186,6 +186,7 @@ public partial class TileManager : MonoBehaviour
         grassTilemap.SetTile(position, null);
         groundTilemap.SetTile(position, tilledTile);
         SpawnSoilUnder(position);
+        CheckMidnight();
     }
     public void WaterTile(Vector3Int position)
     {
@@ -193,10 +194,14 @@ public partial class TileManager : MonoBehaviour
         if (data == null || data.groundType != GroundType.Tilled && data.groundType != GroundType.Watered)
             return;
 
+        PlantInstance plant = PlantManager.instance.GetPlant(position);
+        if (data.groundType == GroundType.Watered && plant != null && plant.IsFullyGrown())
+            GoalManager.instance.ReportCustoms("dry");
         data.groundType = GroundType.Watered;
         data.waterAmount = 1f;
         groundTilemap.SetTile(position, wateredTile);
         SpawnSoilUnder(position);
+        CheckMidnight();
     }
     public void PlantTile(Vector3Int position, PlantData plantData)
     {
@@ -207,6 +212,7 @@ public partial class TileManager : MonoBehaviour
 
         if (PlantManager.instance.SpawnPlant(position, plantData))
             data.hasCrop = true;
+        CheckMidnight();
     }
     public void HarvestTile(Vector3Int position)
     {
@@ -214,6 +220,7 @@ public partial class TileManager : MonoBehaviour
         if (data == null || !data.hasCrop)
             return;
         PlantManager.instance.HarvestPlant(position);
+        CheckMidnight();
     }
     public void UntillTile(Vector3Int position)
     {
@@ -230,6 +237,7 @@ public partial class TileManager : MonoBehaviour
         groundTilemap.SetTile(position, null);
         grassTilemap.SetTile(position, grassTile);
         SpawnSoilUnder(position);
+        CheckMidnight();
     }
     public void UnWaterTile(Vector3Int position, float amount)
     {
@@ -313,6 +321,13 @@ public partial class TileManager : MonoBehaviour
         }
         return ((Vector2)min + (Vector2)max) / 2f;
 
+    }
+    public void CheckMidnight()
+    {
+        if (DateTime.Now.Hour >= 0 && DateTime.Now.Hour < 5)
+        {
+            GoalManager.instance.ReportCustoms("midnight");
+        }
     }
     #region SaveSystem
     public List<FarmTileSave> ExportTileSaves()

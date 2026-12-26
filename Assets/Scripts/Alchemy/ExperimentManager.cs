@@ -365,6 +365,10 @@ public partial class ExperimentManager : MonoBehaviour
         Debug.Log(resultPlant.plantName);
         RefreshSlotsUI();
         RebuildCropPicker();
+        if(isNewRecipe)
+        {
+            GoalManager.instance.Report(GoalStat.ExperimentsCompleted);
+        }
     }
     private Recipe FindMatchingRecipe(PlantData a, PlantData b)
     {

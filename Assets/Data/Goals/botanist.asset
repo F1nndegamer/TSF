@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6016d451315ffa89804d88105630a6b, type: 3}
   m_Name: botanist
   m_EditorClassIdentifier: Assembly-CSharp::GoalData
+  privateDesc: Discover plants unique
   id: botanist
   title: Botanist
   description: Discover new plants

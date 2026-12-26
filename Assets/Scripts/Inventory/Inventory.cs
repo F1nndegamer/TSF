@@ -914,6 +914,8 @@ public partial class Inventory : MonoBehaviour
     {
         plants.TryGetValue(data, out int current);
         plants[data] = current + amount;
+        if (plants[data] >= 999)
+            GoalManager.instance.ReportCustoms("hoarder");
         if (current <= 0)
         {
             data.location = Location.Inventory;
@@ -953,6 +955,8 @@ public partial class Inventory : MonoBehaviour
             MarkAcquired(data, true);
         }
         seeds[data] = current + amount;
+        if (plants[data] >= 999)
+            GoalManager.instance.ReportCustoms("hoarder");
         TileUpdater.instance.DrawHotBar();
     }
     public void RemoveSeeds(PlantData data, int amount)

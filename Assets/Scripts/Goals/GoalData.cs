@@ -8,6 +8,7 @@ public enum GoalStat
     PlantsHarvested,
     PlantsDiscovered,
     PlotsBought,
+    ExperimentsCompleted,
     Custom,
 }
 [Serializable]
@@ -22,6 +23,7 @@ public class GoalTier
 [CreateAssetMenu(menuName = "Goal/Goal")]
 public class GoalData : ScriptableObject
 {
+    public string privateDesc;
     public string id;
     public string title;
     [TextArea] public string description;

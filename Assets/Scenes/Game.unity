@@ -1027,6 +1027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coordinator
   autoSaveInterval: 30
+  StartMoney: 20
 --- !u!1 &49986442
 GameObject:
   m_ObjectHideFlags: 0
@@ -311469,8 +311470,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0d34986a206447817b7a197e8fce8e8c, type: 2}
   - {fileID: 11400000, guid: 10187ee74a64c72b8a6c8e65a333f482, type: 2}
   - {fileID: 11400000, guid: 291bba870f63b0b38bade4e981534610, type: 2}
+  - {fileID: 11400000, guid: ab51cc2b529b8749790843311a2640bf, type: 2}
   - {fileID: 11400000, guid: 30bbd608ce43b6a029c4dc250a1ae0c6, type: 2}
+  - {fileID: 11400000, guid: 69624aefe0f6a28f781d4826685a8b5c, type: 2}
+  - {fileID: 11400000, guid: 4d4746288fa651fa69509e9320485f8a, type: 2}
+  - {fileID: 11400000, guid: 9ef8cbb5e3c7a68fe83e6485a32b9dc7, type: 2}
   - {fileID: 11400000, guid: 9f3889a1dbee6815ca0586ebfda11534, type: 2}
+  - {fileID: 11400000, guid: dff3d9951923fd3da8076c555ed2ce00, type: 2}
 --- !u!4 &137611068
 Transform:
   m_ObjectHideFlags: 0

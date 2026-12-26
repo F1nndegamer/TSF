@@ -177,10 +177,10 @@ The first crop will be the turnip: DONE
 - Make the ground and soil tiles look good. DONE
 - Varient names should have a space DONE
 - Add P for pause hotkey DONE
-- Every save load rewards goals
+- Every save load rewards goals DONE
+- Add secret achievemnts DONE
 - Make goal icons
 - Make leek cooler
-- Add secret achievemnts
 - Make SFX
 - UI Updating, align everything and new assets ONGOING
 - Add sound effects for planting, watering, and harvesting. NEXT

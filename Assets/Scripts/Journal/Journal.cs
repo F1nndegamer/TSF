@@ -95,6 +95,8 @@ public partial class Journal : MonoBehaviour
             return;
 
         discoveredCrops.Add(plata);
+        if (plata.plantName == "Awenbloom")
+            GoalManager.instance.ReportCustoms("secret_gardener");
         GoalManager.instance.Report(GoalStat.PlantsDiscovered, 1);
         if (showPopup && discoveryPopup != null)
         {

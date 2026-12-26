@@ -292,7 +292,7 @@ public partial class Shop : MonoBehaviour
             if (GameManager.Money < cost)
                 return;
             GameManager.Money -= cost;
-
+            GoalManager.instance.ReportCustoms("spender", cost);
             if (SelectedIsSeed)
                 Inventory.instance.AddSeeds(pData, Quantity);
             else
