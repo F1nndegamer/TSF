@@ -40,6 +40,7 @@ public partial class Coordinator : MonoBehaviour
             GoalManager.instance.SyncMoney();
             return;
         }
+        GoalManager.instance.BeginLoad();
         GameManager.Money = loaded.money;
         Inventory.instance.RefreshMoney();
         ExperimentManager.instance.LoadUnlockedRecipeIds(loaded.unlockedRecipeIds);

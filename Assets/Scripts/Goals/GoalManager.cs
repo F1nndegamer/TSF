@@ -29,6 +29,7 @@ public partial class GoalManager : MonoBehaviour
     private readonly List<string> hints = new();
     private int lastMoney;
 
+    private bool isLoading;
     void Awake()
     {
         instance = this;
@@ -60,11 +61,13 @@ public partial class GoalManager : MonoBehaviour
     }
     private void Add(string key, int amount)
     {
+        if (isLoading) return;
         stats[key] = GetStat(key) + amount;
         Check(key);
     }
     private void SetMax(string key, int value)
     {
+        if (isLoading) return;
         if (value <= GetStat(key)) return;
         stats[key] = value;
         Check(key);
@@ -138,16 +141,20 @@ public partial class GoalManager : MonoBehaviour
             OnTierCompleted?.Invoke(goal, index);
         }
     }
+    public void BeginLoad()
+    {
+        isLoading = true;
+    }
     public GoalSave ExportSave()
     {
         GoalSave save = new();
 
-        foreach(var stat in stats)
+        foreach (var stat in stats)
         {
             save.statKeys.Add(stat.Key);
             save.statValues.Add(stat.Value);
         }
-        foreach(var tier in tiersDone)
+        foreach (var tier in tiersDone)
         {
             save.goalIds.Add(tier.Key);
             save.goalTiers.Add(tier.Value);
@@ -157,30 +164,32 @@ public partial class GoalManager : MonoBehaviour
     }
     public void LoadSave(GoalSave save)
     {
+        isLoading = false;
         stats.Clear();
         tiersDone.Clear();
         hints.Clear();
 
-        if(save == null)
+        if (save == null)
         {
             lastMoney = GameManager.Money;
+            SetMax(GoalStat.GoldHeld.ToString(), GameManager.Money);
             OnProgressChanged?.Invoke();
             return;
         }
 
         int statCount = Mathf.Min(save.statKeys.Count, save.statValues.Count);
 
-        for(int i = 0; i < statCount; i++)
+        for (int i = 0; i < statCount; i++)
             stats[save.statKeys[i]] = save.statValues[i];
-        
+
         int goalCount = Mathf.Min(save.goalIds.Count, save.goalTiers.Count);
 
-        for(int i = 0; i < goalCount; i++)
+        for (int i = 0; i < goalCount; i++)
             tiersDone[save.goalIds[i]] = Mathf.Max(0, save.goalTiers[i]);
 
         hints.AddRange(save.hints);
         lastMoney = GameManager.Money;
-
+        SetMax(GoalStat.GoldHeld.ToString(), GameManager.Money);
         CheckAll();
         OnProgressChanged?.Invoke();
     }
