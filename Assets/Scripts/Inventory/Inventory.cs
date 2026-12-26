@@ -955,7 +955,7 @@ public partial class Inventory : MonoBehaviour
             MarkAcquired(data, true);
         }
         seeds[data] = current + amount;
-        if (plants[data] >= 999)
+        if (seeds[data] >= 999)
             GoalManager.instance.ReportCustoms("hoarder");
         TileUpdater.instance.DrawHotBar();
     }
