@@ -518,24 +518,24 @@ public partial class ExperimentManager : MonoBehaviour
             return "This is on my TODO, but you cannot combine the same crop!";
         return "These plants didnt combine into anything, try more!";
     }
-    public bool CraftFromRecipeBook(Recipe recipe)
+    public bool CraftFromRecipeBook(Recipe recipe, int amount = 1)
     {
         if (recipe == null || !unlockedRecipes.Contains(recipe))
             return false;
-        if (recipe.IngredientA != null && Inventory.instance.TryGetPlant(recipe.IngredientA) < recipe.craftCropCostA)
+        if (recipe.IngredientA != null && Inventory.instance.TryGetPlant(recipe.IngredientA) < recipe.craftCropCostA * amount)
             return false;
-        if (recipe.IngredientB != null && Inventory.instance.TryGetPlant(recipe.IngredientB) < recipe.craftCostCostB)
+        if (recipe.IngredientB != null && Inventory.instance.TryGetPlant(recipe.IngredientB) < recipe.craftCostCostB * amount)
             return false;
         PlantData output = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
 
         if (output == null) return false;
 
         if (recipe.IngredientA != null && recipe.craftCropCostA > 0)
-            Inventory.instance.RemovePlant(recipe.IngredientA, recipe.craftCropCostA);
+            Inventory.instance.RemovePlant(recipe.IngredientA, recipe.craftCropCostA * amount);
         if (recipe.IngredientB != null && recipe.craftCostCostB > 0)
-            Inventory.instance.RemovePlant(recipe.IngredientB, recipe.craftCostCostB);
+            Inventory.instance.RemovePlant(recipe.IngredientB, recipe.craftCostCostB * amount);
 
-        Inventory.instance.AddSeeds(output, Mathf.Max(1, recipe.craftOutputAmount));
+        Inventory.instance.AddSeeds(output, Mathf.Max(1, recipe.craftOutputAmount * amount));
         return true;
     }
     public void RebuildRecipeBook()
@@ -554,7 +554,7 @@ public partial class ExperimentManager : MonoBehaviour
             hasrecipes = true;
             GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);
             RecipeRow row = rowObj.GetComponent<RecipeRow>();
-            
+
             if (row.btn != null)
             {
                 Recipe captured = recipe;
@@ -563,19 +563,17 @@ public partial class ExperimentManager : MonoBehaviour
                 (recipe.IngredientB == null || Inventory.instance.TryGetPlant(recipe.IngredientB) >= recipe.craftCostCostB);
                 row.btn.onClick.AddListener(() =>
                 {
-                    CraftFromRecipeBook(captured);
+                    CraftFromRecipeBook(captured, row.amount);
                     RebuildRecipeBook();
                 });
                 row.btn.enabled = true;
             }
-            
-            string costStr = recipe.craftCropCostA + "x " + (recipe.IngredientA ? recipe.IngredientA.plantName : "None") + " + " +
-                            recipe.craftCostCostB + "x " + (recipe.IngredientB ? recipe.IngredientB.plantName : "None");
+
+            row.ReMakeDescription(recipe);
 
             PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
 
             row.titleText.text = result.plantName;
-            row.recipeText.text = costStr;
 
             row.image.sprite = result.seeds.seedinventorySprite;
         }
