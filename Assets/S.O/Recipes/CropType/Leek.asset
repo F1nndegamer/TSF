@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Leek
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
   recipeName: Leek
-  resultType: -1
+  resultType: 0
   IngredientA: {fileID: 11400000, guid: 0f721670e639c4134a47d8ab0fd224d4, type: 2}
   IngredientB: {fileID: 11400000, guid: 01b5a8551b7944615b3c46391aa0810a, type: 2}
   clueHint: Two sharp greens combine into a milder, sweeter stalk.
@@ -25,6 +25,6 @@ MonoBehaviour:
   bonusYield: 1
   sellPriceMultiplier: 1.35
   waterCostMultiplier: 0.75
-  craftCropCostA: 0
-  craftCostCostB: 0
+  craftCropCostA: 1
+  craftCostCostB: 1
   craftOutputAmount: 1
