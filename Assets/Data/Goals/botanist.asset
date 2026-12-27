@@ -30,6 +30,6 @@ MonoBehaviour:
     goldReward: 120
     recipeHint: 'Placeholder hint: new plants hide new recipes.'
   - tierName: Gold
-    target: 30
+    target: 31
     goldReward: 400
     recipeHint: 'Placeholder hint: ask the old gardener.'

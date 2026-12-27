@@ -22,14 +22,14 @@ MonoBehaviour:
   hidden: 0
   tiers:
   - tierName: Bronze
-    target: 1
-    goldReward: 50
-    recipeHint: 
-  - tierName: Silver
-    target: 4
+    target: 3
     goldReward: 200
     recipeHint: 
+  - tierName: Silver
+    target: 6
+    goldReward: 1000
+    recipeHint: 
   - tierName: Gold
-    target: 8
-    goldReward: 500
+    target: 15
+    goldReward: 10000
     recipeHint: 
