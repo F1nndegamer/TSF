@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Reflection.Metadata.Ecma335;
+using Unity.Collections;
 using Unity.Mathematics;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
@@ -289,6 +290,11 @@ public partial class PlotManager : MonoBehaviour
             }
         }
         GameManager.Money -= cost.gold;
+        if (GameManager.Money <= 4)
+        {
+            if (Inventory.instance.EmptyInv())
+                GameManager.Money += 5;
+        }
         Inventory.instance.RefreshMoney();
         owned.Add(plot);
         TileManager.instance.AddAllowedTiles(TilesOfPlot(plot), true);
