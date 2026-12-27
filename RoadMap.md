@@ -159,10 +159,10 @@ The first crop will be the turnip: DONE
 # Feedback batch 4
 - After crafting combine buttons flicker DONE
 - SnapToFarm not perfect center NEXT
-- Music slider is hard
+- Music slider is hard DONE
+- Recipe viewport doesnt align DONE
 - Scroller goes slow
 - Crafting hold
-- Recipe viewport doesnt align
 - Experiment 3 digits overlap
 - Top right slot isnt selectable
 - Achievement position
