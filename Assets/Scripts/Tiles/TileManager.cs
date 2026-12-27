@@ -319,7 +319,11 @@ public partial class TileManager : MonoBehaviour
             min = Vector2Int.Min(min, tile);
             max = Vector2Int.Max(max, tile);
         }
-        return ((Vector2)min + (Vector2)max) / 2f;
+
+        Vector3 minWorld = groundTilemap.GetCellCenterWorld((Vector3Int)min);
+        Vector3 maxWorld = groundTilemap.GetCellCenterWorld((Vector3Int)max);
+        
+        return (minWorld + maxWorld) / 2f;
 
     }
     public void CheckMidnight()
