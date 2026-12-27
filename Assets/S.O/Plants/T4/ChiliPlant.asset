@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aab9d1b7541eb65bfbc1606d3757931d, type: 3}
   m_Name: ChiliPlant
   m_EditorClassIdentifier: Assembly-CSharp::PlantData
-  plantName: Chioli
+  plantName: Chilli
   inventorySprite: {fileID: 290885055, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   location: 0
   HotBarSlot: -1
@@ -21,3 +21,7 @@ MonoBehaviour:
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 17063fc1a2945687a8228b654b395fea, type: 2}
   sellPrice: 55
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}
