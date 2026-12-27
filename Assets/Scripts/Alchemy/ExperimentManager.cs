@@ -5,6 +5,7 @@ using TMPro;
 using System.Linq;
 using Unity.Scripting.LifecycleManagement;
 using System.Collections;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 
 [AutoStaticsCleanup]
 public partial class ExperimentManager : MonoBehaviour
@@ -365,7 +366,7 @@ public partial class ExperimentManager : MonoBehaviour
         Debug.Log(resultPlant.plantName);
         RefreshSlotsUI();
         RebuildCropPicker();
-        if(isNewRecipe)
+        if (isNewRecipe)
         {
             GoalManager.instance.Report(GoalStat.ExperimentsCompleted);
         }
@@ -541,7 +542,7 @@ public partial class ExperimentManager : MonoBehaviour
     {
         if (recipeListParent == null || recipeRowPrefab == null)
             return;
-
+        ClearAllSlots();
         for (int i = recipeListParent.childCount - 1; i >= 0; i--)
         {
             GameObject oldRow = recipeListParent.GetChild(i).gameObject;
@@ -553,16 +554,7 @@ public partial class ExperimentManager : MonoBehaviour
             hasrecipes = true;
             GameObject rowObj = Instantiate(recipeRowPrefab, recipeListParent);
             RecipeRow row = rowObj.GetComponent<RecipeRow>();
-
-            string costStr = recipe.craftCropCostA + "x " + (recipe.IngredientA ? recipe.IngredientA.plantName : "None") + " + " +
-                            recipe.craftCostCostB + "x " + (recipe.IngredientB ? recipe.IngredientB.plantName : "None");
-
-            PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
-
-            row.titleText.text = result.plantName;
-            row.recipeText.text = costStr;
-
-            row.image.sprite = result.seeds.seedinventorySprite;
+            
             if (row.btn != null)
             {
                 Recipe captured = recipe;
@@ -574,7 +566,18 @@ public partial class ExperimentManager : MonoBehaviour
                     CraftFromRecipeBook(captured);
                     RebuildRecipeBook();
                 });
+                row.btn.enabled = true;
             }
+            
+            string costStr = recipe.craftCropCostA + "x " + (recipe.IngredientA ? recipe.IngredientA.plantName : "None") + " + " +
+                            recipe.craftCostCostB + "x " + (recipe.IngredientB ? recipe.IngredientB.plantName : "None");
+
+            PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
+
+            row.titleText.text = result.plantName;
+            row.recipeText.text = costStr;
+
+            row.image.sprite = result.seeds.seedinventorySprite;
         }
         if (!hasrecipes)
         {
