@@ -155,6 +155,23 @@ The first crop will be the turnip: DONE
 - Experiments can sometimes not give any boosts DONE
 - Click drag watering is a bit weird
 
+
+# Feedback batch 4
+- After crafting combine buttons flicker DONE
+- SnapToFarm not perfect center NEXT
+- Music slider is hard
+- Scroller goes slow
+- Crafting hold
+- Recipe viewport doesnt align
+- Experiment 3 digits overlap
+- Top right slot isnt selectable
+- Achievement position
+- Slider in shop doesnt work
+- Search oprion recipe
+- Money amount overflows
+- Modifier in hotbar renders under
+- Make goal hints useful
+
 # 8. Expand the world
 
 - Combined crops should go to output, not inv first DONE
@@ -168,7 +185,6 @@ The first crop will be the turnip: DONE
 - Tutorial
 - Story
 - I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
-- Create the world layout.
 
 # 9. Improve the visuals and sound
  
@@ -179,13 +195,10 @@ The first crop will be the turnip: DONE
 - Add P for pause hotkey DONE
 - Every save load rewards goals DONE
 - Add secret achievemnts DONE
-- Make goal icons
-- Make leek cooler
-- Make SFX
+- Make goal icons DONE
 - UI Updating, align everything and new assets ONGOING
+- Make leek cooler
 - Add sound effects for planting, watering, and harvesting. NEXT
-- Add background music. NEXT
-- Add small visual details that make the world feel alive.
 
 # 10. Saving and finishing the game
 
@@ -220,26 +233,7 @@ The first crop will be the turnip: DONE
 - A simple botanical journal. DONE
 - Saving and loading. DONE
 
-# A few things to keep in mind
-
-- I'm building this myself, so I should avoid making things unnecessarily complicated.
-- I should get individual features working before combining them.
-- I shouldn't add systems just because they might be useful someday.
-- I should test things as I go instead of leaving all testing until the end.
-- I should commit working changes to Git regularly.
-- If something becomes too complicated, I should stop and figure out whether there's a simpler way to do it.
-- I should focus on making the game enjoyable, not just getting tasks checked off.
-
-**Most importantly: I want to finish a small, playable game before I start trying to make the huge version in my head.**
-
-# Adition brainstorm
-- Goal system,
-    - Pop up animtion,
-    - Animation for the progress,
-    - Basically pop up with progress bar,
-    - Different tiers of achievements for money, plant amount
-    - Also hidden achievements,
-    - Should also be in a seperate UI panel aswell as the popup,
-    - Gold rewards gold and recipe hints or smt,
-    -
-
+What needs to be in tutoral
+- Start with a seed in hotbar, tell user to till and water it.
+- tell user to sell it, and let user only buy 2 crops from the money, user should grow and harvest, and experiment with it
+- Force user to find out which 2 crops
