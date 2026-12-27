@@ -890,9 +890,10 @@ public partial class Inventory : MonoBehaviour
     public void RefreshHotbarModifierIcons()
     {
         var bars = TileUpdater.instance.barslots;
-        for (int i = 0; i < hotbarpParent.childCount && i < bars.Count; i++)
+        Transform parent = TileUpdater.instance.hotBaritemParent;
+        for (int i = 0; i < parent.childCount && i < bars.Count; i++)
         {
-            Image iconImage = hotbarpParent.GetChild(i).Find("Mod")?.GetComponent<Image>();
+            Image iconImage = parent.GetChild(i).Find("Mod")?.GetComponent<Image>();
             Debug.Log(iconImage == null);
             if (iconImage == null)
                 continue;
@@ -1004,14 +1005,14 @@ public partial class Inventory : MonoBehaviour
     }
     public bool EmptyInv()
     {
-        foreach(var kvp in plants)
+        foreach (var kvp in plants)
         {
-            if(kvp.Value != 0)
+            if (kvp.Value != 0)
                 return false;
         }
-        foreach(var kvp in seeds)
+        foreach (var kvp in seeds)
         {
-            if(kvp.Value != 0)
+            if (kvp.Value != 0)
                 return false;
         }
         return true;

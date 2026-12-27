@@ -161,15 +161,15 @@ The first crop will be the turnip: DONE
 - SnapToFarm not perfect center NEXT
 - Music slider is hard DONE
 - Recipe viewport doesnt align DONE
+- Top right slot isnt selectable DONE
+- Modifier in hotbar renders under DONE
 - Scroller goes slow
 - Crafting hold
 - Experiment 3 digits overlap
-- Top right slot isnt selectable
 - Achievement position
 - Slider in shop doesnt work
 - Search oprion recipe
 - Money amount overflows
-- Modifier in hotbar renders under
 - Make goal hints useful
 
 # 8. Expand the world
