@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Scripting.LifecycleManagement;
-[Flags]
 public enum ExperimentResultType
 {
     NewSpecies,
