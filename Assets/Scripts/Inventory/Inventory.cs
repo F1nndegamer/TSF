@@ -1002,6 +1002,20 @@ public partial class Inventory : MonoBehaviour
         }
         return -1;
     }
+    public bool EmptyInv()
+    {
+        foreach(var kvp in plants)
+        {
+            if(kvp.Value != 0)
+                return false;
+        }
+        foreach(var kvp in seeds)
+        {
+            if(kvp.Value != 0)
+                return false;
+        }
+        return true;
+    }
     #region Movement
     public void MoveSeedToHotBar(PlantData data)
     {
