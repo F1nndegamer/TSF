@@ -163,13 +163,13 @@ The first crop will be the turnip: DONE
 - Recipe viewport doesnt align DONE
 - Top right slot isnt selectable DONE
 - Modifier in hotbar renders under DONE
+- Slider in shop doesnt work DONE
+- Crafting hold ALT DONE
+- Experiment 3 digits overlap DONE
+- Money amount overflows DONE
 - Scroller goes slow
-- Crafting hold
-- Experiment 3 digits overlap
 - Achievement position
-- Slider in shop doesnt work
 - Search oprion recipe
-- Money amount overflows
 - Make goal hints useful
 
 # 8. Expand the world
