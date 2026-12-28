@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine.UIElements;
 
 [AutoStaticsCleanup]
 public partial class InputManager : MonoBehaviour
@@ -35,7 +36,7 @@ public partial class InputManager : MonoBehaviour
         if (!string.IsNullOrEmpty(savedBindings))
             input.asset.LoadBindingOverridesFromJson(savedBindings);
     }
-    public void RebindAction(string actionPath, Action<string> onComplete = null)
+    public void RebindAction(string actionPath, Action<string> onComplete = null, int bindingIndex = -1)
     {
         InputAction action = input.asset.FindAction(actionPath);
 
@@ -48,13 +49,13 @@ public partial class InputManager : MonoBehaviour
         rebindingOperation?.Cancel();
         action.Disable();
 
-        rebindingOperation = action.PerformInteractiveRebinding()
+        rebindingOperation = action.PerformInteractiveRebinding(bindingIndex)
         .WithCancelingThrough("<Keyboard>/escape")
         .OnComplete(operation =>
         {
             action.Enable();
 
-            string binding = action.GetBindingDisplayString();
+            string binding = bindingIndex < 0 ? action.GetBindingDisplayString() : action.GetBindingDisplayString(bindingIndex);
 
             input.asset.SaveBindingOverridesAsJson();
 
@@ -79,9 +80,10 @@ public partial class InputManager : MonoBehaviour
         rebindingOperation.Start();
     }
 
-    public string GetBinding(string actionPath)
+    public string GetBinding(string actionPath, int bindingIndex = -1)
     {
-        return input.asset.FindAction(actionPath)?.GetBindingDisplayString();
+        InputAction action = input.asset.FindAction(actionPath);
+        return bindingIndex < 0 ? action?.GetBindingDisplayString() : action?.GetBindingDisplayString(bindingIndex);
     }
     public void ResetBinding()
     {

@@ -150,13 +150,23 @@ public partial class SettingsUI : MonoBehaviour
         List<InputRebind> spawnedRows = new();
         foreach (InputAction action in InputManager.instance.Getactions())
         {
-            GameObject rowObj = Instantiate(hotkeyRowPrefab, hotkeyContentParent);
-            InputRebind rebind = rowObj.GetComponentInChildren<InputRebind>();
+            List<int> indexes = new();
+            for (int i = 0; i < action.bindings.Count; i++)
+                if (action.bindings[i].isPartOfComposite && action.bindings[i].path.StartsWith("<Keyboard>"))
+                    indexes.Add(i);
+            if (indexes.Count == 0)
+                indexes.Add(-1);
+            foreach (int index in indexes)
+            {
+                GameObject rowObj = Instantiate(hotkeyRowPrefab, hotkeyContentParent);
+                InputRebind rebind = rowObj.GetComponentInChildren<InputRebind>();
 
-            rebind.actionPath = action.actionMap.name + "/" + action.name;
-            rebind.labelName = action.name;
-            rebind.RefreshUI();
-            spawnedRows.Add(rebind);
+                rebind.actionPath = action.actionMap.name + "/" + action.name;
+                rebind.bindingIndex = index;
+                rebind.labelName = index < 0 ? action.name : action.name + " " + action.bindings[index].name;
+                rebind.RefreshUI();
+                spawnedRows.Add(rebind);
+            }
         }
         hotkeyRows = spawnedRows.ToArray();
         //I honestly have no clue what the next lines do, but a stranger online suggested it and it works, so.... idc

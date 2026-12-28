@@ -15,6 +15,7 @@ public partial class InputRebind : MonoBehaviour
     public TextMeshProUGUI keycapText;
     public string waitingText = "...";
     private bool isRebinding;
+    public int bindingIndex = -1;
 
     private void Awake()
     {
@@ -29,7 +30,7 @@ public partial class InputRebind : MonoBehaviour
 
         if (keycapText != null)
         {
-            string binding = InputManager.instance.GetBinding(actionPath);
+            string binding = InputManager.instance.GetBinding(actionPath, bindingIndex);
             keycapText.text = string.IsNullOrEmpty(binding) ? "?" : binding;
         }
     }
@@ -49,6 +50,6 @@ public partial class InputRebind : MonoBehaviour
             isRebinding = false;
             if (keycapText != null)
                 keycapText.text = string.IsNullOrEmpty(newBinding) ? previousText : newBinding;
-        });
+        }, bindingIndex);
     }
 }
