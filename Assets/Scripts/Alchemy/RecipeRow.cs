@@ -58,7 +58,7 @@ public class RecipeRow : MonoBehaviour
     {
         SetAmount(GetMax());
     }
-    private void SetAmount(int value)
+    public void SetAmount(int value)
     {
         int maxAllowed = Mathf.Max(1, GetMax());
         amount = Mathf.Clamp(value, 1, maxAllowed);

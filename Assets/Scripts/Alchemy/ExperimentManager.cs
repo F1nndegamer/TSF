@@ -50,7 +50,7 @@ public partial class ExperimentManager : MonoBehaviour
     public GameObject recipeRowPrefab;
 
     private HashSet<Recipe> unlockedRecipes = new();
-
+    private Dictionary<Recipe, int> recipeAmounts = new();
     public float waterThreshold = 0.6f;
     public float growthTimeThreshokd = 0.5f;
     public float yieldThreshold = 0.01f; //If yield is different, it should always default to this
@@ -563,6 +563,7 @@ public partial class ExperimentManager : MonoBehaviour
                 (recipe.IngredientB == null || Inventory.instance.TryGetPlant(recipe.IngredientB) >= recipe.craftCostCostB);
                 row.btn.onClick.AddListener(() =>
                 {
+                    recipeAmounts[captured] = row.amount;
                     CraftFromRecipeBook(captured, row.amount);
                     RebuildRecipeBook();
                 });
@@ -571,6 +572,9 @@ public partial class ExperimentManager : MonoBehaviour
 
             row.ReMakeDescription(recipe);
 
+            if (recipeAmounts.TryGetValue(recipe, out int savedAmount))
+                row.SetAmount(savedAmount);
+            
             PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
 
             row.titleText.text = result.plantName;
