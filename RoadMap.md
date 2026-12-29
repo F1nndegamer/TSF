@@ -167,9 +167,9 @@ The first crop will be the turnip: DONE
 - Crafting hold ALT DONE
 - Experiment 3 digits overlap DONE
 - Money amount overflows DONE
+- Search oprion recipe DONE
 - Scroller goes slow
 - Achievement position
-- Search oprion recipe
 - Make goal hints useful
 
 # 8. Expand the world

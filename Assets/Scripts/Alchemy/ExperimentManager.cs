@@ -48,14 +48,15 @@ public partial class ExperimentManager : MonoBehaviour
     public TextMeshProUGUI noRecipeText;
     public Transform recipeListParent;
     public GameObject recipeRowPrefab;
-
+    public TMP_InputField searchbar;
     private HashSet<Recipe> unlockedRecipes = new();
     private Dictionary<Recipe, int> recipeAmounts = new();
     public float waterThreshold = 0.6f;
     public float growthTimeThreshokd = 0.5f;
     public float yieldThreshold = 0.01f; //If yield is different, it should always default to this
     public float moneyThreshold = 10;
-
+    private readonly List<(GameObject row, string searchText)> searchRow = new();
+    private string noRecipeDefaultText;
     private Coroutine feedbackCoroutine;
     void Awake()
     {
@@ -87,11 +88,13 @@ public partial class ExperimentManager : MonoBehaviour
         if (experimentPanel != null) experimentPanel.SetActive(false);
 
         InputManager.instance.ToggleExperiment += ToggleExperiment;
-
+        noRecipeDefaultText = noRecipeText.text;
+        searchbar.onValueChanged.AddListener(_ => OnSearchChanged());
         RefreshSlotsUI();
     }
     public void ToggleExperiment()
     {
+        if (searchbar.isFocused) return;
         if (UIManager.instance.TogglePanel(UIPanel.Experiment))
         {
             SwitchSubTab(showRecipeBook: false);
@@ -131,7 +134,11 @@ public partial class ExperimentManager : MonoBehaviour
             recipeTabImage.sprite = showRecipeBook ? activeSprite : inactiveSprite;
 
         if (showRecipeBook)
+        {
+            searchbar.SetTextWithoutNotify("");
             RebuildRecipeBook();
+        }
+
         else
             RebuildCropPicker();
     }
@@ -543,6 +550,7 @@ public partial class ExperimentManager : MonoBehaviour
         if (recipeListParent == null || recipeRowPrefab == null)
             return;
         ClearAllSlots();
+        searchRow.Clear();
         for (int i = recipeListParent.childCount - 1; i >= 0; i--)
         {
             GameObject oldRow = recipeListParent.GetChild(i).gameObject;
@@ -574,12 +582,13 @@ public partial class ExperimentManager : MonoBehaviour
 
             if (recipeAmounts.TryGetValue(recipe, out int savedAmount))
                 row.SetAmount(savedAmount);
-            
+
             PlantData result = recipe.resultType == ExperimentResultType.NewSpecies ? recipe.resultingSpecies : ProcCrop.instance.GetOrCreateVarient(recipe);
 
             row.titleText.text = result.plantName;
 
             row.image.sprite = result.seeds.seedinventorySprite;
+            searchRow.Add((rowObj, BuildSearchText(recipe, result)));
         }
         if (!hasrecipes)
         {
@@ -600,6 +609,8 @@ public partial class ExperimentManager : MonoBehaviour
         {
             noRecipeText.gameObject.SetActive(false);
         }
+
+        FilterRecipeRows();
     }
     private void ShowFeedback(string message)
     {
@@ -631,6 +642,41 @@ public partial class ExperimentManager : MonoBehaviour
             yield return new WaitForSecondsRealtime(charDelay);
         }
     }
+    #region Search
+    private string BuildSearchText(Recipe recipe, PlantData result)
+    {
+        string type = recipe.resultType == ExperimentResultType.NewSpecies ? "new species" : "new type";
+        string IngredientA = recipe.IngredientA.plantName;
+        string IngredientB = recipe.IngredientB.plantName;
+
+        return string.Join(" ", result.plantName, recipe.recipeName, IngredientA, IngredientB, type).ToLowerInvariant();
+    }
+    private void OnSearchChanged()
+    {
+        FilterRecipeRows();
+
+        ScrollRect scroll = recipeListParent.GetComponentInParent<ScrollRect>();
+        scroll.verticalNormalizedPosition = 1f;
+    }
+    private void FilterRecipeRows()
+    {
+        string query = searchbar.text.Trim();
+        string[] words = query.ToLowerInvariant().Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+        int visible = 0;
+
+        foreach (var (row, searchText) in searchRow)
+        {
+            bool match = words.All(word => searchText.Contains(word));
+            row.SetActive(match);
+            if (match) visible++;
+        }
+        if (noRecipeText != null)
+        {
+            noRecipeText.text = searchRow.Count > 0 && visible == 0 ? $"No recipes match \"{query}\"" : noRecipeDefaultText;
+            noRecipeText.gameObject.SetActive(visible == 0);
+        }
+    }
+    #endregion
     #region SaveSystem
     public List<string> GetUnlockedRecipeIds()
     {

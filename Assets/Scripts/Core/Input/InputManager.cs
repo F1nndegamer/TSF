@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 using Unity.Scripting.LifecycleManagement;
-using UnityEngine.UIElements;
-
+using TMPro;
+using UnityEngine.EventSystems;
 [AutoStaticsCleanup]
 public partial class InputManager : MonoBehaviour
 {
@@ -25,6 +25,7 @@ public partial class InputManager : MonoBehaviour
     public Vector2 Movemenent => input.Player.Move.ReadValue<Vector2>();
     public bool IsSprinting => input.Player.Sprint.IsPressed();
     private InputActionRebindingExtensions.RebindingOperation rebindingOperation;
+    private bool isTyping;
 
     void Awake()
     {
@@ -35,6 +36,25 @@ public partial class InputManager : MonoBehaviour
 
         if (!string.IsNullOrEmpty(savedBindings))
             input.asset.LoadBindingOverridesFromJson(savedBindings);
+    }
+    void Update()
+    {
+        GameObject selected = EventSystem.current.currentSelectedGameObject;
+        bool typing = selected != null && selected.TryGetComponent(out TMP_InputField field) && field.isFocused;
+
+        if (typing == isTyping) return;
+        isTyping = typing;
+
+        if (typing)
+        {
+            input.Player.Disable();
+            input.Hotbar.Disable();
+        }
+        else
+        {
+            input.Player.Enable();
+            input.Hotbar.Enable();
+        }
     }
     public void RebindAction(string actionPath, Action<string> onComplete = null, int bindingIndex = -1)
     {
