@@ -52,7 +52,7 @@ public class GoalRowUI : MonoBehaviour
         }
         tierText.text = tier.tierName + "  (" + goalManager.TiersDone(goal) + "/" + goal.tiers.Count + ")";
         progressText.text = goalManager.GetProgress(goal) + " / " + tier.target;
-        rewardText.text = (tier.goldReward > 0 ? "+" + tier.goldReward + "G" : "") + (!string.IsNullOrEmpty(tier.recipeHint) ? "  + hint" : "");
+        rewardText.text = (tier.goldReward > 0 ? "+" + tier.goldReward + "G" : "") + (tier.givesHint ? "  + hint" : "");
         fillBar.fillAmount = goalManager.TierRatio(goal);
     }
 }

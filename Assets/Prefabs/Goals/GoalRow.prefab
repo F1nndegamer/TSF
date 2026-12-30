@@ -405,8 +405,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -14.2400055, y: -20.3}
-  m_SizeDelta: {x: -180.5, y: 20.19}
+  m_AnchoredPosition: {x: 15.66, y: -22.01}
+  m_SizeDelta: {x: -120.7, y: 24.46}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &3672414833212793707
 CanvasRenderer:
@@ -735,7 +735,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -98.96375, w: 0}
+  m_margin: {x: 0, y: 0, z: -112.57559, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

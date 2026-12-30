@@ -74,7 +74,7 @@ public class GoalPopup : MonoBehaviour
             });
 
             string reward = tier.goldReward > 0 ? "+" + tier.goldReward + "G" : "";
-            if (!string.IsNullOrEmpty(tier.recipeHint))
+            if (!string.IsNullOrEmpty(GoalManager.instance.GetHint(tier)))
                 reward += (reward != "" ? "  " : "") + "New recipe hint!";
             rewardText.text = reward;
 

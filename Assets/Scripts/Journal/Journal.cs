@@ -176,6 +176,15 @@ public partial class Journal : MonoBehaviour
         }
         ;
     }
+    public PlantData GetNextUndiscovered()
+    {
+        foreach(PlantData data in allCrops)
+        {
+            if(!isDiscovered(data))
+                return data;
+        }
+        return null;
+    }
     #region SaveSystem
     private PlantData GetCropById(string id)
     {

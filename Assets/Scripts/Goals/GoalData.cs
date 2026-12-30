@@ -17,7 +17,7 @@ public class GoalTier
     public string tierName = "Bronze";
     public int target = 10;
     public int goldReward = 50;
-    [TextArea] public string recipeHint;
+    public bool givesHint;
 }
 
 [CreateAssetMenu(menuName = "Goal/Goal")]

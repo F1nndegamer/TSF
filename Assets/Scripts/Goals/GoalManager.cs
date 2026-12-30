@@ -27,6 +27,8 @@ public partial class GoalManager : MonoBehaviour
     private readonly Dictionary<string, int> stats = new();
     private readonly Dictionary<string, int> tiersDone = new();
     private readonly List<string> hints = new();
+    public List<Recipe> recipes = new();
+    private readonly Dictionary<GoalTier, string> tierHints = new();
     private int lastMoney;
 
     private bool isLoading;
@@ -135,11 +137,22 @@ public partial class GoalManager : MonoBehaviour
                 GameManager.Money += tier.goldReward;
                 Inventory.instance.RefreshMoney();
             }
-            if (!string.IsNullOrEmpty(tier.recipeHint))
-                hints.Add(tier.recipeHint);
+            if (tier.givesHint)
+            {
+                string hint = HintPicker.Pick(recipes, hints);
+                if(hint != null)
+                {
+                    hints.Add(hint);
+                    tierHints[tier] = hint;
+                }
+            }
 
             OnTierCompleted?.Invoke(goal, index);
         }
+    }
+    public string GetHint(GoalTier tier)
+    {
+        return tierHints.TryGetValue(tier, out string hint) ? hint : "";
     }
     public void BeginLoad()
     {
@@ -168,6 +181,7 @@ public partial class GoalManager : MonoBehaviour
         stats.Clear();
         tiersDone.Clear();
         hints.Clear();
+        tierHints.Clear();
 
         if (save == null)
         {
