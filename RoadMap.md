@@ -41,7 +41,7 @@ Now that the grid works, I can start making the actual farm.
 - Make watering speed up growth. DONE- Only grow with water
 - Make crops grow even when I'm not actively interacting with them. DONE
 - Add harvesting. DONE
-- Give the player the correct amount of produce after harvesting. DONE 
+- Give the player the correct amount of produce after harvesting. DONE
 - Make sure harvested crops leave the soil in the correct state. DONE
 
 The first crop will be the turnip: DONE
@@ -101,6 +101,7 @@ The first crop will be the turnip: DONE
 - UI overlay (?) I forgot, so done!
 
 # 7. Add crop experimentation and alchemy DONE
+
 - Decide how crop combinations should work. DONE
 - Create a system for defining combinations. DONE
 - Add a way to combine or experiment with crops. DONE
@@ -117,13 +118,13 @@ The first crop will be the turnip: DONE
 
 # Playtester feedback P2
 
-- Scroll wheel for inventory  DONE
+- Scroll wheel for inventory DONE
 - Gold doesnt match between Overlay and shop DONE
 - Duplicate shop items DONE
 - Inventory count wraps DONE
 - Inventory shift click DONE
 - Display always swift DONE
-- Input number at shop  DONE
+- Input number at shop DONE
 - Shop should not shop selling items before unlocked DONE
 - You cannot sell modified crops.. DONE
 - You cannot experiment to types with modified crops DONE
@@ -155,8 +156,8 @@ The first crop will be the turnip: DONE
 - Experiments can sometimes not give any boosts DONE
 - Click drag watering is a bit weird
 
-
 # Feedback batch 4
+
 - After crafting combine buttons flicker DONE
 - SnapToFarm not perfect center NEXT
 - Music slider is hard DONE
@@ -168,7 +169,7 @@ The first crop will be the turnip: DONE
 - Experiment 3 digits overlap DONE
 - Money amount overflows DONE
 - Search oprion recipe DONE
-- Scroller goes slow
+- Scroller goes slow DONE
 - Achievement position
 - Make goal hints useful
 
@@ -177,7 +178,7 @@ The first crop will be the turnip: DONE
 - Combined crops should go to output, not inv first DONE
 - Make hack club Readme (DONE, for a bit)
 - Hint for Journal items, like BuyInShop or a sweet veggetable DONE
-- Make tile store water amount, not just binary (could be another mutation) DONE 
+- Make tile store water amount, not just binary (could be another mutation) DONE
 - Pause menu, DONE
 - Goals are needed. DONE
 - Create GridLock system DONE
@@ -187,7 +188,7 @@ The first crop will be the turnip: DONE
 - I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
 
 # 9. Improve the visuals and sound
- 
+
 - Add sprites for the crops and their growth stages. DONE
 - Improve the inventory and journal interfaces. DONE
 - Make the ground and soil tiles look good. DONE
@@ -234,6 +235,7 @@ The first crop will be the turnip: DONE
 - Saving and loading. DONE
 
 What needs to be in tutoral
+
 - Start with a seed in hotbar, tell user to till and water it.
 - tell user to sell it, and let user only buy 2 crops from the money, user should grow and harvest, and experiment with it
 - Force user to find out which 2 crops
