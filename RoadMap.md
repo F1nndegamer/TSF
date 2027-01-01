@@ -159,7 +159,7 @@ The first crop will be the turnip: DONE
 # Feedback batch 4
 
 - After crafting combine buttons flicker DONE
-- SnapToFarm not perfect center NEXT
+- SnapToFarm not perfect center DONE
 - Music slider is hard DONE
 - Recipe viewport doesnt align DONE
 - Top right slot isnt selectable DONE
@@ -185,7 +185,7 @@ The first crop will be the turnip: DONE
 - Icon for crop modifier DONE needs polishing
 - Tutorial DONE
 - Story- SCRAPPED
-- I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
+- I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all, for if Im geeked)
 
 # 9. Improve the visuals and sound
 

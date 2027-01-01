@@ -522,7 +522,6 @@ public partial class ExperimentManager : MonoBehaviour
                 : plantA.seeds.growthTime / plantB.seeds.growthTime; //example plant has 2 and 1, should be 1,5
                 break;
         }
-
         return madeRecipe;
     }
     private string GetHelpfulFailureFeedback(PlantData a, PlantData b)
