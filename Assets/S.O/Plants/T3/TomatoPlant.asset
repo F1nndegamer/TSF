@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: 1 plant for the red color, and one for the golden taste
   harvestYield: 3
   seeds: {fileID: 11400000, guid: 27fcfe1e084a405ab92785bfca3b677b, type: 2}
-  sellPrice: 28
+  sellPrice: 19
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

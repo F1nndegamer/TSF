@@ -16,8 +16,12 @@ MonoBehaviour:
   inventorySprite: {fileID: 1366377429, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   location: 0
   HotBarSlot: -1
-  plantDetails: Heavy high-value autumn crop
-  journalHint: 'Gold like the sun and with a tasty vegetable. '
+  plantDetails: Legend says that this plant points to the sun
+  journalHint: Gold like the sun and with a tasty vegetable.
   harvestYield: 2
   seeds: {fileID: 11400000, guid: f4c80c16a1081bd29b037e7355eedf19, type: 2}
-  sellPrice: 68
+  sellPrice: 46
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

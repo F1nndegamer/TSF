@@ -6,6 +6,7 @@ using System.Linq;
 using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using Unity.VisualScripting.Antlr3.Runtime.Tree;
+using UnityEngine.Rendering.PostProcessing;
 
 [AutoStaticsCleanup]
 public partial class ExperimentManager : MonoBehaviour
@@ -507,9 +508,9 @@ public partial class ExperimentManager : MonoBehaviour
                 madeRecipe.recipeName = "More expensive " + madeRecipe.basePlantvarient.plantName;
                 madeRecipe.varientModifier = VarientModifier.MoreMoney;
                 madeRecipe.VarientPrefix = "Expensive";
-                madeRecipe.sellPriceMultiplier = plantA.sellPrice < plantB.sellPrice
-                ? (float)plantB.sellPrice / plantA.sellPrice
-                : (float)plantA.sellPrice / plantB.sellPrice; //example A 10 B 50
+                float ratio = (float)Mathf.Max(plantA.sellPrice, plantB.sellPrice) / Mathf.Max(1, Mathf.Min(plantA.sellPrice, plantB.sellPrice));
+
+                madeRecipe.sellPriceMultiplier = Mathf.Clamp(1f + (ratio - 1f) * 0.25f, 1.10f, 1.35f);
                 break;
             case "grow":
                 madeRecipe.basePlantvarient = plantA.seeds.growthTime > plantB.seeds.growthTime ? plantA : plantB;

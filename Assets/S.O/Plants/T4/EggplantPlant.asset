@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Purple is kinda red right? And this tastes like salad IMO
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 1df6b49010c133a0dab2f11683be982e, type: 2}
-  sellPrice: 52
+  sellPrice: 45
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

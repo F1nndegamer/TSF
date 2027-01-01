@@ -16,8 +16,12 @@ MonoBehaviour:
   inventorySprite: {fileID: -1143898320, guid: e2a62b0174319e50a80254654bdc3f87, type: 3}
   location: 0
   HotBarSlot: -1
-  plantDetails: Earthy root hybrid
+  plantDetails: Crunchy sweet root, bright orange
   journalHint: Take a look in the shop!
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 46c5cd8363374e2afa9745ef6610c5e8, type: 2}
-  sellPrice: 12
+  sellPrice: 15
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

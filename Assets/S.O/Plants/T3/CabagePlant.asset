@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Hmm a leafy onion should do the trick
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 4e6fd2e38a1db2e6191c8dee4bc5bec0, type: 2}
-  sellPrice: 33
+  sellPrice: 30
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

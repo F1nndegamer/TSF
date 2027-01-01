@@ -59,7 +59,10 @@ public partial class ProcCrop : MonoBehaviour
         }
         if ((mods & VarientModifier.MoreMoney) != 0)
         {
-            varient.sellPrice = Mathf.Max(varient.sellPrice + 1, Mathf.CeilToInt(varient.sellPrice * recipe.sellPriceMultiplier));
+            PlantData root = source;
+            while (root.basePlantData != null)
+                root = root.basePlantData;
+            varient.sellPrice = Mathf.Max(varient.sellPrice + 1, Mathf.CeilToInt(root.sellPrice * recipe.sellPriceMultiplier));
             notes.Add("higher value");
         }
         if ((mods & VarientModifier.LessWater) != 0 && varient.seeds != null)

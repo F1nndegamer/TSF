@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Noo, this actually feels like an onion.
   harvestYield: 3
   seeds: {fileID: 11400000, guid: 5db44d47537e94434ba4045f5f696d27, type: 2}
-  sellPrice: 32
+  sellPrice: 18
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

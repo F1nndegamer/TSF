@@ -20,7 +20,7 @@ MonoBehaviour:
   journalHint: Intense taste meets intense taste.
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 17063fc1a2945687a8228b654b395fea, type: 2}
-  sellPrice: 55
+  sellPrice: 40
   varientModifier: 0
   parentPlantA: {fileID: 0}
   parentPlantB: {fileID: 0}

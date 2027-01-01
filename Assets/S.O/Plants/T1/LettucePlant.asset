@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Take a look in the shop!
   harvestYield: 3
   seeds: {fileID: 11400000, guid: 7dc7d9da809f6654ab12d7f7ed86ed52, type: 2}
-  sellPrice: 5
+  sellPrice: 4
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

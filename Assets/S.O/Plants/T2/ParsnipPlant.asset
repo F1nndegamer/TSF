@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Something red and something orange make this crop.
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 9c7317d6cd3526962a757424d62751ce, type: 2}
-  sellPrice: 22
+  sellPrice: 17
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

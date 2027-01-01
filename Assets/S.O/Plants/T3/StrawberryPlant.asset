@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Wow! A golden carrot
   harvestYield: 3
   seeds: {fileID: 11400000, guid: 153f13d2cf6abd738afa6f81c48441d1, type: 2}
-  sellPrice: 36
+  sellPrice: 18
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

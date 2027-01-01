@@ -18,6 +18,10 @@ MonoBehaviour:
   HotBarSlot: -1
   plantDetails: Heavy high-value autumn crop
   journalHint: Golden color with the dimensions of something green
-  harvestYield: 1
+  harvestYield: 2
   seeds: {fileID: 11400000, guid: 22d1e361f391a76f4ac7f387a8f2032d, type: 2}
-  sellPrice: 65
+  sellPrice: 50
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

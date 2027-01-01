@@ -316064,95 +316064,95 @@ MonoBehaviour:
   costTable:
   - gold: 200
     crops: []
-  - gold: 450
+  - gold: 350
+    crops: []
+  - gold: 550
     crops: []
   - gold: 800
-    crops: []
-  - gold: 1300
     crops:
     - crop: {fileID: 11400000, guid: f6072dd5a16805a7b88684bb850ff6c8, type: 2}
       count: 8
-  - gold: 2000
+  - gold: 1100
     crops:
     - crop: {fileID: 11400000, guid: b188c6005ebde532ebfaeae68c5e184f, type: 2}
       count: 8
-  - gold: 3000
+  - gold: 1500
     crops:
     - crop: {fileID: 11400000, guid: 5edab4bda75747831ae83a4d35a698a5, type: 2}
       count: 9
-  - gold: 4300
+  - gold: 2000
     crops:
     - crop: {fileID: 11400000, guid: f59d256a911ad9fb2b053b8a9f180a11, type: 2}
       count: 6
-  - gold: 6000
+  - gold: 2600
     crops:
     - crop: {fileID: 11400000, guid: ee5645d0d6dd454ff8dac7774b439607, type: 2}
       count: 6
-  - gold: 8000
+  - gold: 3300
     crops:
     - crop: {fileID: 11400000, guid: acb8dee4eaa78c2ed8524888c9b191a6, type: 2}
       count: 6
-  - gold: 10500
+  - gold: 4100
     crops:
     - crop: {fileID: 11400000, guid: 3213bab7347b5b1c78521c9617dfdc23, type: 2}
       count: 6
-  - gold: 13500
+  - gold: 5000
     crops:
     - crop: {fileID: 11400000, guid: ef6d44e01e81fcc46a0e15647576a5d1, type: 2}
       count: 4
-  - gold: 17000
+  - gold: 6000
     crops:
     - crop: {fileID: 11400000, guid: c53f6952b85b289bb921247455c40ed1, type: 2}
       count: 4
-  - gold: 21000
+  - gold: 7200
     crops:
     - crop: {fileID: 11400000, guid: 40080566d439a21398fcd82e1d71355d, type: 2}
       count: 4
-  - gold: 26000
+  - gold: 8500
     crops:
     - crop: {fileID: 11400000, guid: 206a3623010c740fd88a4faf03094198, type: 2}
       count: 4
-  - gold: 32000
+  - gold: 10000
     crops:
     - crop: {fileID: 11400000, guid: 99126ad31e16c1a34a0a37eac8d772df, type: 2}
       count: 4
-  - gold: 39000
+  - gold: 12000
     crops:
     - crop: {fileID: 11400000, guid: a4af17be245571a5da980ada42bd0ce2, type: 2}
       count: 3
-  - gold: 47000
+  - gold: 14000
     crops:
     - crop: {fileID: 11400000, guid: 1a2120242d4971f6abd361401b72d817, type: 2}
       count: 3
-  - gold: 56000
+  - gold: 16500
     crops:
     - crop: {fileID: 11400000, guid: 0a31021960f4abd4eb57a4d80f684074, type: 2}
       count: 3
-  - gold: 67000
+  - gold: 19000
     crops:
     - crop: {fileID: 11400000, guid: 74d6eaa6fc0ebb5a6bc6b7c241f6c225, type: 2}
       count: 3
-  - gold: 80000
+  - gold: 22000
     crops:
     - crop: {fileID: 11400000, guid: 3d763d392ce6bfe2da1ba97b86056d37, type: 2}
       count: 3
-  - gold: 95000
+  - gold: 25000
     crops:
     - crop: {fileID: 11400000, guid: bee353ad2cae55dccaf9446c5c90888c, type: 2}
       count: 2
-  - gold: 112000
+  - gold: 29000
     crops:
     - crop: {fileID: 11400000, guid: bee353ad2cae55dccaf9446c5c90888c, type: 2}
       count: 2
-  - gold: 130000
+  - gold: 33000
     crops:
     - crop: {fileID: 11400000, guid: 618c68cdbcaa18e7cae397fb4b28a1c0, type: 2}
       count: 2
-  - gold: 150000
+  - gold: 38000
     crops:
     - crop: {fileID: 11400000, guid: 618c68cdbcaa18e7cae397fb4b28a1c0, type: 2}
       count: 2
-  goldGrow: 1.15
+  goldGrow: 1.1
 --- !u!4 &353718074
 Transform:
   m_ObjectHideFlags: 0
@@ -320968,6 +320968,7 @@ Transform:
   - {fileID: 463732044}
   - {fileID: 49561962}
   - {fileID: 1966958136}
+  - {fileID: 1592525196}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &563818851
@@ -325545,7 +325546,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1106754658}
   m_HandleRect: {fileID: 1106754657}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -339047,12 +339048,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1592525194}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6.93985, y: 0, z: 4.54306}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 557041634}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1593535430
 GameObject:
@@ -655629,4 +655630,3 @@ SceneRoots:
   - {fileID: 799585980}
   - {fileID: 557041634}
   - {fileID: 932726725}
-  - {fileID: 1592525196}

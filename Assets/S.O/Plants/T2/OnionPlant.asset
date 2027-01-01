@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: 2 Ground crops, make this plant
   harvestYield: 2
   seeds: {fileID: 11400000, guid: b3f7ddffcd03641ac8efe3009b7d99ae, type: 2}
-  sellPrice: 16
+  sellPrice: 14
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

@@ -18,6 +18,10 @@ MonoBehaviour:
   HotBarSlot: -1
   plantDetails: Signature endgame blossom
   journalHint: The 2 most special plants, in one
-  harvestYield: 1
+  harvestYield: 2
   seeds: {fileID: 11400000, guid: edc672e3e31105014bb2eaf3b0d29f79, type: 2}
-  sellPrice: 180
+  sellPrice: 105
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

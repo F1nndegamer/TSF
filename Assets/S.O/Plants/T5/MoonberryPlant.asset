@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Round like the moon, and sweet like berries
   harvestYield: 2
   seeds: {fileID: 11400000, guid: b4489924dcb4d5403948c60bbcd5a66f, type: 2}
-  sellPrice: 95
+  sellPrice: 69
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

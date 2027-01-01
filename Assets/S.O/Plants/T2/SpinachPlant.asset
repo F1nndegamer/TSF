@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: You'll definetly need some leaves for this one!
   harvestYield: 2
   seeds: {fileID: 11400000, guid: fdcc960924d359bbe8cdda3591323a14, type: 2}
-  sellPrice: 22
+  sellPrice: 11
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

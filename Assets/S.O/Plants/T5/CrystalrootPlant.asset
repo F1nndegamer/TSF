@@ -18,6 +18,10 @@ MonoBehaviour:
   HotBarSlot: -1
   plantDetails: Crystalline mineral root
   journalHint: This always reminds me of midnight, with an amazing sky.
-  harvestYield: 1
+  harvestYield: 2
   seeds: {fileID: 11400000, guid: 2a7abb847d4a8037094280f5f3c7b354, type: 2}
-  sellPrice: 110
+  sellPrice: 73
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

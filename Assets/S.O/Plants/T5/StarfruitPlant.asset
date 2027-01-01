@@ -18,6 +18,10 @@ MonoBehaviour:
   HotBarSlot: -1
   plantDetails: Star-shaped rare crop
   journalHint: Oeh! Some sun will be needed for this.
-  harvestYield: 1
+  harvestYield: 2
   seeds: {fileID: 11400000, guid: 0ecdeabcaeae31408a6a409f0fd10e0d, type: 2}
-  sellPrice: 115
+  sellPrice: 75
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}

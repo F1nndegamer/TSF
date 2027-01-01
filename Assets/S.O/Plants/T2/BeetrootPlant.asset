@@ -20,4 +20,8 @@ MonoBehaviour:
   journalHint: Hmm, what would you do with a carrot and a Turnip?
   harvestYield: 2
   seeds: {fileID: 11400000, guid: 5f0bb3ac2b8388b3bbc98b335819bec7, type: 2}
-  sellPrice: 18
+  sellPrice: 16
+  varientModifier: 0
+  parentPlantA: {fileID: 0}
+  parentPlantB: {fileID: 0}
+  basePlantData: {fileID: 0}
