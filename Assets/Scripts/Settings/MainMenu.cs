@@ -8,7 +8,6 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     public string gameSceneName = "Game";
-    public string tutorialSceneName = "Tutorial";
 
     public GameObject mainPanel;
     public GameObject confirmNewGamePanel;
@@ -131,7 +130,9 @@ public class MainMenu : MonoBehaviour
     }
     private void AcceptTutorial()
     {
-        LoadScene(tutorialSceneName);
+        if(!ResetSave()) return;
+        TutorialFlag.MarkActive();
+        LoadScene(gameSceneName);
     }
     private void DeclineTutorial()
     {

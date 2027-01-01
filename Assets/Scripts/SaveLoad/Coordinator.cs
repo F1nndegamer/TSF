@@ -19,6 +19,7 @@ public partial class Coordinator : MonoBehaviour
     }
     void Update()
     {
+        if (TutorialManager.IsRunning) return;
         autoSaveTimer += Time.unscaledDeltaTime;
         if (autoSaveTimer >= autoSaveInterval)
         {
@@ -52,6 +53,7 @@ public partial class Coordinator : MonoBehaviour
     }
     public void AutoSave()
     {
+        if (TutorialManager.IsRunning) return;
         SaveData data = new SaveData
         {
             money = GameManager.Money,

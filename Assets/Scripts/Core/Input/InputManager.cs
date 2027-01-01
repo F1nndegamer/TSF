@@ -15,6 +15,7 @@ public partial class InputManager : MonoBehaviour
     public event Action ToggleExperiment;
     public event Action ToggleInventory;
     public event Action ToggleJournal;
+    public event Action SkipTutorial;
     public event Action TogglePause;
     public event Action ToggleShop;
     public event Action SnapToFarm;
@@ -23,6 +24,7 @@ public partial class InputManager : MonoBehaviour
     public event Action Close;
     public event Action<int> SelectHotbarSlot;
     public Vector2 Movemenent => input.Player.Move.ReadValue<Vector2>();
+    public bool IsSkippingTutorial => input.Player.SkipTutorial.IsPressed();
     public bool IsSprinting => input.Player.Sprint.IsPressed();
     private InputActionRebindingExtensions.RebindingOperation rebindingOperation;
     private bool isTyping;
@@ -121,6 +123,7 @@ public partial class InputManager : MonoBehaviour
         input.Player.ToggleExperiment.performed += OnToggleExperiment;
         input.Player.ToggleInventory.performed += OnToggleInventory;
         input.Player.ToggleJournal.performed += OnToggleJournal;
+        input.Player.SkipTutorial.performed += OnSkipTutorial;
         input.Player.TogglePause.performed += OnTogglePause;
         input.Player.ToggleShop.performed += OnToggleShop;
         input.Player.ToggleGoal.performed += OnToggleGoal;
@@ -158,6 +161,7 @@ public partial class InputManager : MonoBehaviour
         input.Player.SnapToFarm.performed -= OnSnapToFarm;
         input.Player.ToggleShop.performed -= OnToggleShop;
         input.Player.TogglePause.performed -= OnTogglePause;
+        input.Player.SkipTutorial.performed -= OnSkipTutorial;
         input.Player.ToggleJournal.performed -= OnToggleJournal;
         input.Player.ToggleInventory.performed -= OnToggleInventory;
         input.Player.ToggleExperiment.performed -= OnToggleExperiment;
@@ -182,6 +186,7 @@ public partial class InputManager : MonoBehaviour
         yield return input.Player.SnapToFarm;
         yield return input.Player.ToggleShop;
         yield return input.Player.TogglePause;
+        yield return input.Player.SkipTutorial;
         yield return input.Player.ToggleJournal;
         yield return input.Player.ToggleInventory;
         yield return input.Player.ToggleExperiment;
@@ -189,6 +194,7 @@ public partial class InputManager : MonoBehaviour
     private void OnToggleExperiment(InputAction.CallbackContext ctx) => ToggleExperiment?.Invoke();
     private void OnToggleInventory(InputAction.CallbackContext ctx) => ToggleInventory?.Invoke();
     private void OnToggleJournal(InputAction.CallbackContext ctx) => ToggleJournal?.Invoke();
+    private void OnSkipTutorial(InputAction.CallbackContext ctx) => SkipTutorial?.Invoke();
     private void OnTogglePause(InputAction.CallbackContext ctx) => TogglePause?.Invoke();
     private void OnSlot1(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(1);
     private void OnSlot2(InputAction.CallbackContext ctx) => SelectHotbarSlot?.Invoke(2);

@@ -324,6 +324,11 @@ public partial class ExperimentManager : MonoBehaviour
         }
         PlantData usedA = slotA;
         PlantData usedB = slotB;
+        if (usedA == usedB && TutorialManager.IsRunning)
+        {
+            ShowFeedback("This works in the main game, but not in the tutorial");
+            return;
+        }
         if (usedA == usedB)
         {
             ClearAllSlots();

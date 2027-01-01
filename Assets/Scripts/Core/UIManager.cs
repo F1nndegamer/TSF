@@ -73,6 +73,8 @@ public partial class UIManager : MonoBehaviour
 
         if (target == null || panel == UIPanel.None)
             return false;
+        if (TutorialManager.BlocksPanel(panel))
+            return false;
         if (currentPanel == panel)
             return true;
 
