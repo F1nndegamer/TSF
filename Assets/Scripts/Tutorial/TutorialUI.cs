@@ -1,7 +1,5 @@
-using System.Xml.Serialization;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class TutorialUI : MonoBehaviour
 {

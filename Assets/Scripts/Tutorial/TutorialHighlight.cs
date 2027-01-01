@@ -1,8 +1,5 @@
 using UnityEngine.UI;
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityPipeline.Microsoft.CodeAnalysis.FlowAnalysis;
-using UnityEngine.U2D;
 
 public class TutorialHighlight : MonoBehaviour
 {
