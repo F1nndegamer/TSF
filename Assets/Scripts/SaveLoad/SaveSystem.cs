@@ -21,9 +21,24 @@ public static class SaveSystem
         data = null;
         if (!File.Exists(SavePath)) return false;
 
-        string json = File.ReadAllText(SavePath);
-        data = JsonUtility.FromJson<SaveData>(json);
-        return data != null;
+        try
+        {
+            string json = File.ReadAllText(SavePath);
+            data = JsonUtility.FromJson<SaveData>(json);
+            return data != null;
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("Load failed");
+            Debug.LogWarning(e.Message);
+            try
+            {
+                File.Copy(SavePath, SavePath + ".broken", true);
+            }
+            catch { }
+            data = null;
+            return false;
+        }
     }
     public static void Reset()
     {

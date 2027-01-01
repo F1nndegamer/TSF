@@ -133,7 +133,7 @@ The first crop will be the turnip: DONE
 - Experiment tab gets cluttered aswell DONE(For now)
 - Sort Modes, value, quantity, type, date etc. (Not a big deal, and complicated) DONE
 - Tutorial needed Moved to main roadmap NEXT
-- ADD LEEK (Will do when I have art motivation)
+- ADD LEEK DONE
 
 # Playtester feedback Batch3
 
@@ -154,7 +154,7 @@ The first crop will be the turnip: DONE
 - Modified crops from modiferes are not saved DONE
 - 2 of the same plant should give seeds of that plant DONE
 - Experiments can sometimes not give any boosts DONE
-- Click drag watering is a bit weird
+- Click drag watering is a bit weird- Maybe for next version not for now
 
 # Feedback batch 4
 
@@ -171,7 +171,7 @@ The first crop will be the turnip: DONE
 - Search oprion recipe DONE
 - Scroller goes slow DONE
 - Achievement position
-- Make goal hints useful
+- Make goal hints useful NEEDS TESTING
 
 # 8. Expand the world
 
@@ -183,8 +183,8 @@ The first crop will be the turnip: DONE
 - Goals are needed. DONE
 - Create GridLock system DONE
 - Icon for crop modifier DONE needs polishing
-- Tutorial
-- Story
+- Tutorial DONE
+- Story- SCRAPPED
 - I want to make a massive tree graph of all plants, multiple combinations can give same result, (Not important at all for if Im geeked)
 
 # 9. Improve the visuals and sound
@@ -197,8 +197,8 @@ The first crop will be the turnip: DONE
 - Every save load rewards goals DONE
 - Add secret achievemnts DONE
 - Make goal icons DONE
-- UI Updating, align everything and new assets ONGOING
-- Make leek cooler
+- UI Updating, align everything and new assets DONE(Enough)
+- Make leek cooler DONE
 - Add sound effects for planting, watering, and harvesting. NEXT
 
 # 10. Saving and finishing the game
@@ -233,9 +233,3 @@ The first crop will be the turnip: DONE
 - Basic crop definitions. DONE
 - A simple botanical journal. DONE
 - Saving and loading. DONE
-
-What needs to be in tutoral
-
-- Start with a seed in hotbar, tell user to till and water it.
-- tell user to sell it, and let user only buy 2 crops from the money, user should grow and harvest, and experiment with it
-- Force user to find out which 2 crops
